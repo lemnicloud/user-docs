@@ -22,6 +22,13 @@ const config = {
   themeConfig: {
     navbar: {
       title: 'angelcloud / docs',
+      logo: {
+        alt: 'angelcloud mascot',
+        src: 'img/mascot.svg',
+        srcDark: 'img/mascot-dark.svg',
+        width: 40,
+        height: 26,
+      },
       items: [{ type: 'html', position: 'right', value: '<a class="navbar__item navbar__link" href="/app/">Open console</a>' }],
     },
     colorMode: { respectPrefersColorScheme: true },
