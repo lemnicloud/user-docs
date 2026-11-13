@@ -77,7 +77,7 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 | Persistent storage | Attach, detach and browse volumes. | [Storage](../storage.md) |
 | Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |
 | Routes | Send a path on this service's address to another service. Web services only. | [Domains and private networks](../domains-and-networks.md#route-a-path-to-another-service) |
-| Public traffic | Request handling options set up by your administrator. Web services only, and only when some are offered. | |
+| Public traffic | HTTP middlewares for your web service. | |
 | Danger zone | **Delete service**. | |
 
 ![Lower part of the Settings tab with Routes, Public traffic and the Danger zone](/img/services/service-settings-traffic.png)
