@@ -86,22 +86,27 @@ See the official [Docusaurus deployment guide](https://docusaurus.io/docs/deploy
 
 ## Search
 
-The navbar search uses `@easyops-cn/docusaurus-search-local`. It indexes page
-titles, headings, and body content during the production build, and searches in
-the browser with section links and matching-term highlighting. Click the navbar
-search button or use Cmd+K / Ctrl+K to open the popup. Escape, the Close button,
-or a click on the backdrop dismisses it. Selecting a result closes the popup.
-The native dialog traps focus and makes the page behind it inert. Search colors
-and fonts use the existing console palette.
+The navbar search uses [Pagefind](https://pagefind.app/). `bun run build` first
+builds Docusaurus, then indexes the generated guide HTML into `build/pagefind/`.
+`pagefind.yml` limits indexing to articles, excluding navigation, popup UI, and
+the 404 page. Titles, headings, paragraphs, tables, and code are searchable.
 
-The index has a content hash in its filename to avoid stale cached results.
-`make deploy` publishes the index and search worker assets with the static site;
-no backend or Caddy changes are needed. To test search locally, use a production
-build and `bun run serve`; development mode does not provide the built index.
+Click the navbar search button or use Cmd+K / Ctrl+K to open the popup. Arrow
+keys select a result and Enter opens its matching section. Escape, Close, or a
+click on the backdrop dismisses it. The native dialog traps focus and makes the
+page behind it inert. Search colors and fonts use the console palette. Results
+include highlighted excerpts; quoted queries support exact phrase matching.
 
-Run `bun run check:search` after `bun run build` to verify body-only queries,
-section anchors, and `/docs/` result URLs. CI runs this check too. If the sample
-wording in the guides changes, update the content-only test queries accordingly.
+Pagefind searches in the browser and loads index chunks on demand. `make deploy`
+publishes the entire search bundle alongside the static site; no backend or
+Caddy changes are needed. To test locally, use `bun run build` followed by
+`bun run serve`. Development mode does not generate the search bundle.
+
+Run `bun run check:search` after building. It executes the generated Pagefind
+JavaScript and WASM against the built index, checking domain fragments such as
+`lemniskett`, full domains, quoted terms, environment variables, body-only text,
+section anchors, and `/docs/` result URLs. CI and `make deploy` run this check too.
+If guide wording changes, update the content-only examples accordingly.
 
 ## Content conventions
 

@@ -1,45 +1,74 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
+const fs = require('node:fs/promises');
 const path = require('node:path');
-const { createRequire } = require('node:module');
-
-// Exercise the same Lunr engine and serialized indexes the browser worker uses.
-const pluginRequire = createRequire(require.resolve('@easyops-cn/docusaurus-search-local'));
-const lunr = pluginRequire('lunr');
+const { pathToFileURL, fileURLToPath } = require('node:url');
 const { baseUrl } = require('../docusaurus.config.js');
-const build = path.join(__dirname, '../build');
-const files = fs.readdirSync(build).filter((name) => /^search-index-[a-f\d]+\.json$/.test(name));
-assert.equal(files.length, 1, 'Build must produce one content-hashed search index');
-const groups = JSON.parse(fs.readFileSync(path.join(build, files[0]), 'utf8'));
-const indexes = groups.map((group) => lunr.Index.load(group.index));
 
-function matches(term, types) {
-  return types.flatMap((type) => indexes[type].search(term).map((hit) =>
-    groups[type].documents.find((doc) => String(doc.i) === hit.ref)));
-}
+async function main() {
+  const build = path.resolve(__dirname, '../build');
+  const bundle = path.join(build, 'pagefind');
+  const originalFetch = globalThis.fetch;
+  let pagefind;
+  try {
+    // Run the built browser module and its actual WASM index without a browser
+    // or network server. Only transport is replaced: fetch reads build files.
+    globalThis.fetch = async (input) => {
+      const file = fileURLToPath(new URL(input));
+      assert(file.startsWith(`${bundle}${path.sep}`), `Unexpected search asset: ${file}`);
+      return new Response(await fs.readFile(file));
+    };
+    const source = await fs.readFile(path.join(bundle, 'pagefind.js'), 'utf8');
+    pagefind = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+    await pagefind.options({ basePath: `${pathToFileURL(bundle).href}/`, baseUrl });
 
-// These terms occur inside paragraphs/table cells, not page or section titles.
-for (const [term, expected] of [
-  ['quiescing', 'snapshots/'],
-  ['SigV4', 'troubleshooting/'],
-]) {
-  assert.equal(matches(term, [0, 1]).length, 0, `${term} must remain a content-only test`);
-  assert(matches(term, indexes.map((_, i) => i).filter((i) => i > 1))
-    .some((doc) => doc.u === `${baseUrl}${expected}`), `${term} must find its guide through body content`);
-}
-assert(matches('PORT', indexes.map((_, i) => i).filter((i) => i > 1))
-  .some((doc) => doc.u === `${baseUrl}services/build-and-run/` && doc.h), 'Body matches should link to a section');
-
-for (const group of groups) {
-  for (const doc of group.documents) {
-    assert(doc.u.startsWith(baseUrl), `Result escapes docs base URL: ${doc.u}`);
-    const html = path.join(build, decodeURIComponent(doc.u.slice(baseUrl.length)), 'index.html');
-    assert(fs.existsSync(html), `Search result page does not exist: ${doc.u}`);
-    if (doc.h) {
-      const id = decodeURIComponent(doc.h.slice(1));
-      assert(fs.readFileSync(html, 'utf8').includes(`id="${id}"`), `Missing section: ${doc.u}${doc.h}`);
+    async function search(term) {
+      const { results } = await pagefind.search(term);
+      return Promise.all(results.map((hit) => hit.data()));
     }
+
+    for (const [term, expected] of [
+      ['lemniskett', ['Introduction', 'Create a service']],
+      ['angelcloud.lemniskett.moe', ['Introduction', 'Create a service']],
+      ['PORT', ['Build and run']],
+      ['ANGEL_', ['Environment and secrets']],
+      ['quiescing', ['Snapshots and schedules']],
+      ['SigV4', ['Troubleshooting']],
+      ['"lemniskett"', ['Introduction', 'Create a service']],
+      ['"public HTTPS address"', ['Introduction']],
+    ]) {
+      const hits = await search(term);
+      for (const title of expected) {
+        assert(hits.some((hit) => hit.meta.title === title), `${term} must find ${title}`);
+      }
+    }
+    assert.equal((await search('"address HTTPS public"')).length, 0, 'Quoted phrases must preserve word order');
+    assert.equal((await search('zzznomatchingwordzzz')).length, 0, 'Unmatched terms must return no results');
+    const ports = await search('PORT');
+    assert(ports.some((hit) => hit.sub_results.some((section) =>
+      section.url === `${baseUrl}services/build-and-run/#ports-and-service-types`)), 'Body matches must provide section links');
+
+    const pages = await search(null);
+    assert(pages.length > 0, 'Search index must contain documentation');
+    for (const page of pages) {
+      assert(page.meta.title && !page.meta.title.includes('Page Not Found'), 'Error pages must not be indexed');
+      for (const result of [page, ...page.sub_results]) {
+        assert(result.url.startsWith(baseUrl), `Result escapes docs base URL: ${result.url}`);
+        const url = new URL(result.url, 'https://docs.test');
+        const html = await fs.readFile(path.join(build, decodeURIComponent(url.pathname.slice(baseUrl.length)), 'index.html'), 'utf8');
+        if (url.hash) {
+          const id = decodeURIComponent(url.hash.slice(1));
+          assert(html.includes(`id="${id}"`), `Missing section: ${result.url}`);
+        }
+      }
+    }
+    const home = await fs.readFile(path.join(build, 'index.html'), 'utf8');
+    assert(home.includes('docs-search-trigger'), 'Navbar search trigger must render');
+    assert(home.includes('role="combobox"'), 'Search input must render');
+    console.log(`Search checks passed: ${pages.length} pages; domain fragments, full domains, quoted terms, environment variables, body text, section links, and ${baseUrl} URLs verified.`);
+  } finally {
+    if (pagefind) await pagefind.destroy();
+    globalThis.fetch = originalFetch;
   }
 }
-assert(fs.readFileSync(path.join(build, 'index.html'), 'utf8').includes('navbar__search-input'), 'Search input must render in the navbar');
-console.log(`Search checks passed: ${groups[0].documents.length} pages; body-only matches, section anchors, and ${baseUrl} URLs verified.`);
+
+main().catch((error) => { console.error(error); process.exitCode = 1; });

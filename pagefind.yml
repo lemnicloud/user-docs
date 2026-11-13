@@ -1,0 +1,5 @@
+# Index only guide content, excluding navigation, the popup, and the 404 page.
+root_selector: article
+exclude_selectors:
+  - button
+  - .hash-link
