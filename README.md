@@ -70,6 +70,12 @@ ssh edge.lemniskett.moe 'sudo service caddy configtest && sudo service caddy rel
 
 Normal documentation updates only require `make deploy`; they do not change or reload Caddy.
 
+### Sitemap and crawler discovery
+
+Docusaurus generates `build/sitemap.xml` from the documentation routes, with the public landing page added through the standard sitemap plugin. It excludes the console, API, and error pages. No deployment timestamps are presented as content modification dates. The `plugins/robots.js` build hook generates `robots.txt` using `SITE_URL` and points crawlers to the root sitemap.
+
+The Caddy discovery handler serves `/sitemap.xml` and `/robots.txt` from the docs build directory at the site root. Keep this handler when updating the host configuration. New documentation pages enter the sitemap automatically on the next build and deploy.
+
 ### Verify a release
 
 Check `/docs` redirects to `/docs/`, `/docs/` returns 200, `/docs/get-started/first-deploy/` works when opened directly, an asset under `/docs/assets/` returns the correct content type, and an unknown documentation path returns 404. Confirm `/app/`, API requests, and interactive shell connections still work through the existing proxy.

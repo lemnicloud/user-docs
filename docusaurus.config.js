@@ -16,9 +16,19 @@ const config = {
       docs: { routeBasePath: '/', sidebarPath: './sidebars.js' },
       blog: false,
       pages: false,
+      sitemap: {
+        changefreq: null,
+        priority: null,
+        ignorePatterns: ['/docs/404.html'],
+        createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
+          const items = await defaultCreateSitemapItems(params);
+          return [{ url: new URL('/', params.siteConfig.url).href }, ...items];
+        },
+      },
       theme: { customCss: './src/css/custom.css' },
     }],
   ],
+  plugins: ['./plugins/robots.js'],
   themeConfig: {
     navbar: {
       title: 'angelcloud / docs',

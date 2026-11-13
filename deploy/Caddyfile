@@ -3,6 +3,12 @@
 # reverse_proxy with these directives. This is not a standalone Caddyfile.
 redir /docs /docs/ 308
 
+@discovery path /sitemap.xml /robots.txt
+handle @discovery {
+    root * /data/srv/apps/angelcloud-backend.service/www/docs
+    file_server
+}
+
 handle_path /docs/* {
     root * /data/srv/apps/angelcloud-backend.service/www/docs
     file_server
