@@ -1,0 +1,87 @@
+---
+title: The service page
+---
+
+Click a service on the **Services** page to open it. The header shows its status, source and type. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
+
+**Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag or commit once.
+
+Some tabs only show up when they apply: **Logs & Monitoring** when the platform has monitoring set up, **Shell** when the runtime supports it, and **Custom Domains** for web services.
+
+## Overview
+
+![Overview tab of a repository service, showing Connectivity, Repository and Compute](/img/services/service-overview.png)
+
+The top row has three cards:
+
+- **Connectivity**: the public address, custom domains and, if the service is in a private network, its private hostname.
+- **Repository**, **Editor source** or **Application**: where the code comes from, the runtime, the branch or current release, and the start and build commands.
+- **Compute**: the model, tier and cell count, with total CPU and memory. **Adjust scale** jumps to Settings.
+
+Below that:
+
+- **Source editor**, for services created from the code editor. See [Source editor](source-editor.md).
+- **Branches**, for repository services. See [Branch services](branches.md).
+- **Cells**, one row per running copy with its slot, state, release and start time. If a cell exited, the **Note** column says why.
+- **Latest activity**, the most recent deployment with its events and build log.
+
+## Logs & Monitoring
+
+![Logs & Monitoring tab with the Source filter and the Overview charts](/img/services/service-logs-monitoring.png)
+
+A dashboard with CPU, memory, network, request and volume charts, HTTP requests and the service's logs. Use **Source** to filter between application, HTTP and build logs, and **Search** to filter log lines. Times follow the time zone in your [profile](../get-started/console-tour.md#profile).
+
+Your application's logs are whatever it writes to stdout and stderr.
+
+## Deployments
+
+![Deployments tab with the latest deployment's events expanded](/img/services/service-deployments.png)
+
+The history of deployments, newest first. The latest one shows its events with timestamps, and a **Build log** section if it ran a build. The build log opens by itself when a build fails.
+
+| State | Meaning |
+| --- | --- |
+| Queued | Waiting to start. |
+| Checking out | Fetching the source and running the build. |
+| Rolling out | Starting cells on the new release. |
+| Ready | Finished. |
+| Failed | Stopped with an error. The previous release keeps running. |
+
+Entries labelled "Environment variables changed" come from saving the **Environment** tab. They reuse the running build.
+
+## Environment
+
+![Environment tab with several variables, one of them secret, and the Set by the platform panel](/img/services/service-environment.png)
+
+The service's run-time variables and the variables the platform sets for you. See [Environment and secrets](environment.md).
+
+## Shell
+
+![Shell tab before connecting, with the Connect button](/img/services/service-shell.png)
+
+Choose **Connect** to open a terminal on a running cell. If the session ends, **Reconnect** starts a new one. The source under `/srv` is read-only. Files on a mounted volume are live data, so be careful what you change there.
+
+## Custom Domains
+
+![Custom Domains tab with the default address and one custom domain](/img/services/service-domains.png)
+
+Serve a web service on your own domain, with HTTPS. Your default address keeps working. Setting up DNS is covered in [Domains and private networks](../domains-and-networks.md#add-a-custom-domain).
+
+## Settings
+
+![Settings tab showing Deployment workflow and Compute & scale](/img/services/service-settings.png)
+
+| Section | What it does | More |
+| --- | --- | --- |
+| Deployment workflow | Repository, branch, build script, build variables and start command. Applies on the next deploy. | [Build and run](build-and-run.md) |
+| Compute & scale | Tier and number of running cells. Applies immediately. | [Scaling](scaling.md) |
+| Automatic deploys | **Stay Current** and webhooks. | [Scaling](scaling.md#automatic-runtime-updates), [Webhooks](webhooks.md) |
+| Persistent storage | Attach, detach and browse volumes. | [Storage](../storage.md) |
+| Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |
+| Routes | Send a path on this service's address to another service. Web services only. | [Domains and private networks](../domains-and-networks.md#route-a-path-to-another-service) |
+| Public traffic | Request handling options set up by your administrator. Web services only, and only when some are offered. | |
+| Danger zone | **Delete service**. | |
+
+![Lower part of the Settings tab with Routes, Public traffic and the Danger zone](/img/services/service-settings-traffic.png)
+
+Deleting a service stops every cell and removes its releases, deployments and environment variables. A service with branches can't be deleted until its branches are gone.

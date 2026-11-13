@@ -1,0 +1,62 @@
+---
+title: Deploy your first service
+---
+
+This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a verified account and some credit in the namespace.
+
+The **New service** form has four steps: Service, Source, Resources and Compute. Each step shows what's still missing next to its **Next** button.
+
+## 1. Name it and pick a runtime
+
+1. Open **Services** in the sidebar and choose **New service**.
+2. Under **Service identity**, enter a name such as `hello-world`. Use 3 to 50 lowercase letters, digits or dashes. The public address appears under the field. Services can't be renamed later.
+3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime. This guide uses Go, which comes with an editor starter.
+4. Leave **Stay Current** on and choose **Next**.
+
+![The first step of Create a service, with the Go runtime selected](/img/get-started/new-service-runtime.png)
+
+## 2. Use the starter code
+
+1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
+2. Keep the starter file. For Go it's `main.go`, a small HTTP server that reads its port from `PORT`.
+3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in. Grey text in an empty field is only a hint and isn't saved.
+4. **Port** already has a random free port. Keep it; the platform passes it to your code as `PORT`.
+5. Choose **Next**.
+
+![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)
+
+## 3. Skip the extras
+
+For this service you don't need storage, a network or variables. Leave **Persistent storage** on **None** and **Private network** empty. If the runtime lists required variables under **Environment variables**, fill them in. Choose **Next**.
+
+## 4. Choose a size and deploy
+
+1. Pick a **Model**. The smallest tier that fits the runtime is selected, which is enough here.
+2. Keep one cell.
+3. Check the estimate on the right. It shows the monthly cost for 720 hours of running, and the hourly rate.
+4. Choose **Create & deploy**.
+
+## Check that it's running
+
+The console opens the service page. Under **Latest activity** you can follow the deployment as it goes from Queued to Checking out, Rolling out and Ready. The build output is under **Build log**.
+
+Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The Go starter answers with `Hello from angelcloud!`.
+
+<!-- screenshot: first-deploy-overview — /app/ns/<ns>/services/<new editor service>/overview, status Ready, Editor source card and Source editor visible -->
+
+If the deployment fails, open its **Build log** first. [Build and run](../services/build-and-run.md) explains what happens during a deploy, and [Troubleshooting](../troubleshooting.md) covers common errors.
+
+## Change the code
+
+The **Source editor** is on the service's **Overview** tab.
+
+1. Edit the response text.
+2. Choose **Save & deploy**.
+
+**Save** on its own stores the file for the next deploy but leaves the running service alone. See [Source editor](../services/source-editor.md) for the details.
+
+## Stop or delete it
+
+To stop paying for compute, open **Settings**, set **Running cells** to 0 under **Compute & scale** and choose **Apply scaling**. Stored source files and build caches are still billed while the service is stopped. Raise the count again to start it.
+
+To remove the service completely, use **Delete service** at the bottom of **Settings** and type the service name to confirm.

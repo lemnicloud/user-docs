@@ -1,0 +1,19 @@
+# Site-block excerpt for the existing angelcloud console host.
+# Keep the host's TLS, logging, and access restrictions; replace its bare
+# reverse_proxy with these directives. This is not a standalone Caddyfile.
+redir /docs /docs/ 308
+
+handle_path /docs/* {
+    root * /data/srv/apps/angelcloud-backend.service/www/docs
+    file_server
+}
+
+handle {
+    reverse_proxy 127.0.0.1:3000
+}
+
+handle_errors 404 {
+    root * /data/srv/apps/angelcloud-backend.service/www/docs
+    rewrite * /404.html
+    file_server
+}

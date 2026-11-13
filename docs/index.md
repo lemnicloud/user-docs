@@ -1,0 +1,52 @@
+---
+slug: /
+title: Introduction
+---
+
+angelcloud runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and the platform builds it, starts it and puts it behind HTTPS.
+
+These docs assume you know your way around Git, environment variables, builds and ports. They explain the parts that are specific to angelcloud.
+
+## Concepts
+
+### Namespace
+
+A namespace holds services, volumes, networks, secrets and a credit balance. Signing up creates a personal namespace named after your handle. Shared namespaces have members, so a team can work on the same services. Credits and resource limits are tracked per namespace.
+
+### Service
+
+A service is one thing you deploy. Its type depends on its port:
+
+- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.<platform domain>`.
+- A worker has no port. It runs in the background and receives no traffic.
+- A private service is a ready-to-use application, such as a database, whose port is only reachable inside a private network.
+
+### Runtime and application
+
+A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. Your platform administrator decides which runtimes and applications are offered.
+
+### Cell
+
+A cell is one running copy of a service. Traffic to a web service is balanced across its cells. A service with a volume runs a single cell.
+
+### Tier and model
+
+A tier is the size of each cell: CPU and memory, plus disk and network limits on some tiers. Tiers are grouped into models, which describe the kind of machine they run on, such as general purpose or high disk throughput. You pay per cell per hour, so two cells cost twice as much as one.
+
+### Release and deployment
+
+Each deploy creates a release, a numbered snapshot of your code and settings (v1, v2, and so on). A deployment checks out the code, builds it and moves the cells onto the new release. Saving environment variables also creates a release, without rebuilding.
+
+### Volume
+
+A volume is persistent storage mounted into a service under `/srv/`. Anything a service writes outside a volume is gone after the next deploy or restart.
+
+### Branch
+
+A branch is a second service that deploys another Git branch of a repository-backed service, for example `staging`. It has its own address, variables, data and cost.
+
+## Next steps
+
+- [Create an account](get-started/create-account.md)
+- [Deploy your first service](get-started/first-deploy.md)
+- [Find your way around the console](get-started/console-tour.md)

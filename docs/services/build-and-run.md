@@ -1,0 +1,83 @@
+---
+title: Build and run
+---
+
+Every deploy goes through the same three stages, which match the numbered parts of **Settings > Deployment workflow**:
+
+1. Source: angelcloud fetches the configured branch or tag, or takes the current editor file.
+2. Build: your build script runs, if you have one.
+3. Run: cells start with your start command and are put behind the load balancer once they're up.
+
+Changes to the workflow are saved with **Save workflow** and take effect on the next deploy. They don't touch what's running.
+
+## Ports and service types
+
+A web service needs a port. The platform sets `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
+
+Leave **Port** empty to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
+
+When creating a service, the form fills in a random free port. You can change it there, but the port can't be changed from Settings afterwards.
+
+## The build script
+
+The script runs after checkout, from the working directory, with your environment variables and build variables set. Write it as you would in a shell:
+
+```sh
+npm ci
+npm run build
+```
+
+- If any command fails, the deploy stops and the previous release keeps running.
+- A build can take up to 30 minutes.
+- Common package managers and compilers (npm, Yarn, pnpm, Bun, pip, uv, Poetry, Cargo, Go and others) already keep their caches in the build cache, so you don't need to configure them.
+- For anything else, `$ANGEL_BUILD_CACHE` points to a directory that survives between builds. Put custom caches there, for example `$ANGEL_BUILD_CACHE/my-tool`.
+- Leave the script empty if your app needs no build step.
+
+The output is in the **Build log** on the [Deployments](service-page.md#deployments) tab.
+
+### Build cache
+
+The build cache's size is shown under the build script. **Clear** empties it, and the next build downloads and compiles everything again. A service and its [branches](branches.md) share one cache.
+
+## Build output and the file system
+
+The checked-out source, including everything the build produced, is mounted read-only at `/srv` in the running service. The start command runs from the working directory inside it.
+
+So:
+
+- Install dependencies and generate assets in the build script, not at startup.
+- Write data you want to keep to a [volume](../storage.md). Volumes are mounted under `/srv/<mount path>`.
+- Use `/tmp` or `/var/tmp` for scratch files. They're gone when the cell is replaced.
+
+## Compiled binary
+
+Runtimes that compile to a single executable offer **Compiled binary**. When it's on, only the file at **Binary path** is shipped to the running service, not the rest of the source. This can make startup faster and storage cheaper.
+
+The path is relative to the working directory. For example, a build that runs `go build -o target .` pairs with **Binary path** `target` and the start command `./target`.
+
+Leave it off if your app needs other files at run time, such as templates, static assets or shared libraries.
+
+## The start command
+
+The **Run** field (**Command** in the New service form) is the command that starts your service, run from the working directory. Keep the process in the foreground. A command that starts a daemon and exits leaves nothing running.
+
+## Deploy another ref
+
+On repository services, the arrow next to **Deploy** opens **Deploy a branch, tag or commit**. Use it to deploy a one-off ref, for example to roll back to a commit you know works. The service's configured branch doesn't change.
+
+Rolling back code doesn't undo database migrations or restore volume data.
+
+## How cells are replaced
+
+Without a volume, new cells start on the new release before the old ones stop, so there's no downtime. A volume can only be mounted by one cell at a time, so a service with a volume stops its old cell before the new one starts. Expect a short interruption when you deploy a stateful service.
+
+## Reset the stored repository
+
+angelcloud keeps its own clone of your repository. If checkouts keep failing because that clone is in a bad state, open the **...** menu on **Deployment workflow** and choose **Reset repository**. The clone is deleted and the current branch is downloaded again. Running cells keep serving their files. For a service with branches, the whole family is reset.
+
+## Change the repository
+
+You can change the repository URL, credentials and branch under **Source** in the workflow. Two exceptions:
+
+- A service with branches keeps its repository. Its credentials can still change, and the branches use the new ones.
+- A branch always builds from its parent's repository with its parent's credentials.
