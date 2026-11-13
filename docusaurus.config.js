@@ -39,6 +39,7 @@ const config = {
       indexPages: false,
       highlightSearchTermsOnTargetPage: true,
       explicitSearchResultPath: true,
+      searchBarShortcut: false,
     }],
   ],
   themeConfig: {

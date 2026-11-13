@@ -88,8 +88,11 @@ See the official [Docusaurus deployment guide](https://docusaurus.io/docs/deploy
 
 The navbar search uses `@easyops-cn/docusaurus-search-local`. It indexes page
 titles, headings, and body content during the production build, and searches in
-the browser with section links and matching-term highlighting. Use Cmd+K or
-Ctrl+K to focus it. Search colors and fonts use the existing console palette.
+the browser with section links and matching-term highlighting. Click the navbar
+search button or use Cmd+K / Ctrl+K to open the popup. Escape, the Close button,
+or a click on the backdrop dismisses it. Selecting a result closes the popup.
+The native dialog traps focus and makes the page behind it inert. Search colors
+and fonts use the existing console palette.
 
 The index has a content hash in its filename to avoid stale cached results.
 `make deploy` publishes the index and search worker assets with the static site;

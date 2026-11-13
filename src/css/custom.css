@@ -134,3 +134,168 @@
 .navbar__search-input {
   font-family: var(--ifm-font-family-base);
 }
+
+.docs-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--ifm-global-radius);
+  background: var(--docs-muted);
+  color: var(--docs-muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.docs-search-trigger:hover {
+  color: var(--docs-foreground);
+  border-color: var(--ifm-color-primary);
+}
+
+.docs-search-trigger kbd {
+  font-size: 0.7rem;
+}
+
+.docs-search-dialog {
+  position: fixed;
+  inset: min(12vh, 6rem) 0 auto;
+  margin: 0 auto;
+  width: min(640px, calc(100vw - 2rem));
+  max-height: calc(100dvh - min(12vh, 6rem) - 1rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+  background: var(--docs-background);
+  color: var(--docs-foreground);
+  font-family: var(--ifm-font-family-base);
+  white-space: normal;
+  box-shadow: 0 16px 64px rgb(0 0 0 / 20%);
+  --search-local-modal-width: 100%;
+  --search-local-modal-width-sm: 100%;
+  --search-local-hit-active-color: var(--docs-foreground);
+}
+
+.docs-search-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.docs-search-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+}
+
+.docs-search-dialog__header h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.docs-search-dialog__header button {
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: var(--docs-muted-foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.docs-search-dialog .navbar__search {
+  position: relative;
+  width: auto;
+  margin: 0 1rem 0.75rem;
+  padding: 0;
+}
+
+.docs-search-dialog .navbar__search > span {
+  width: 100%;
+}
+
+.docs-search-dialog .navbar__search-input,
+.docs-search-dialog .navbar__search-input:not(:focus) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.75rem 0 2.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* The plugin normally centers this icon against the entire dropdown. */
+.docs-search-dialog .navbar__search > svg {
+  top: 1.375rem;
+  left: 0.875rem;
+}
+
+.docs-search-dialog .navbar__search [class*='searchBarLoadingRing_'] {
+  top: 0.875rem;
+  left: 0.875rem;
+}
+
+.docs-search-dialog .navbar__search [role='listbox'] {
+  position: static !important;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  max-height: min(480px, calc(100dvh - min(12vh, 6rem) - 12rem));
+  margin: 0.75rem 0 0;
+  padding: 0;
+  overflow: hidden auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.docs-search-dialog .navbar__search [role='option'] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 3.75rem;
+  margin-bottom: 2px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.docs-search-dialog .navbar__search [role='option'][aria-selected='true'] {
+  background: var(--docs-muted);
+  color: var(--docs-foreground);
+}
+
+.docs-search-dialog [role='option'][aria-selected='true'] span,
+.docs-search-dialog [role='option'][aria-selected='true'] svg {
+  color: inherit;
+}
+
+.docs-search-dialog [class*='hitWrapper_'] {
+  min-width: 0;
+  width: 0;
+  line-height: 1.5;
+}
+
+.docs-search-dialog [class*='hitIcon_'],
+.docs-search-dialog [class*='hitAction_'] {
+  flex-shrink: 0;
+}
+
+.docs-search-dialog__help {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--docs-border);
+  color: var(--docs-muted-foreground);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 576px) {
+  .docs-search-trigger > span,
+  .docs-search-trigger > kbd {
+    display: none;
+  }
+}
