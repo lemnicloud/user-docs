@@ -23,9 +23,9 @@ Root domains require TXT verification because flattening hides the original CNAM
 
 ### Proxies and HTTPS
 
-CNAME verification requires a directly visible CNAME. When using a DNS proxy, choose TXT verification and keep the provided TXT record in place. Switching verification methods clears verification until the new record is checked.
+CNAME verification requires a directly visible CNAME. When using Cloudflare, choose TXT verification and keep the provided TXT record in place. Switching verification methods clears verification until the new record is checked.
 
-Automatic HTTPS requires DNS to point directly to the platform. For a proxied setup, use an uploaded certificate as appropriate. Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
+Automatic HTTPS requires DNS to point directly to angelcloud's load balancer. For Cloudflare-proxied setup, using [Origin Certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is recommended. Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
 
 Uploaded certificates are not automatically renewed. Monitor expiry, replace them before they expire, and check that your proxy trusts the origin certificate. Switching back to automatic HTTPS removes the uploaded pair.
 

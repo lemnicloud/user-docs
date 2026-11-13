@@ -10,8 +10,6 @@ The tier sets the resources of each cell. The slider shows the CPU and memory pe
 
 Tiers the runtime is too small for are greyed out, with a note saying what the runtime needs.
 
-If the platform offers more than one model on the machines your service runs on, you can switch between them here. Moving a service to a different kind of machine isn't possible from this page, because its volumes and source are stored there.
-
 ## Cells
 
 **Running cells** is the number of copies to run, from 0 to 20. Web traffic is spread across them. The total CPU and memory are shown under the count, and cost grows with it.

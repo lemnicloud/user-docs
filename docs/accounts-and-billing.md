@@ -4,7 +4,7 @@ title: Accounts, namespaces, and billing
 
 ## Personal and shared namespaces
 
-Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a shared namespace for team projects. If **Create namespace** is unavailable, your platform administrator may have disabled shared namespace creation for your account.
+Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a shared namespace for team projects, contact us for enabling shared namespace creation.
 
 In a shared namespace, open **Members**, choose **Add member**, and enter an existing user's handle and role.
 

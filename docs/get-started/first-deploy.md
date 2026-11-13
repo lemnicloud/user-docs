@@ -20,7 +20,7 @@ The **New service** form has four steps: Service, Source, Resources and Compute.
 1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
 2. Keep the starter file. For Go it's `main.go`, a small HTTP server that reads its port from `PORT`.
 3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in. Grey text in an empty field is only a hint and isn't saved.
-4. **Port** already has a random free port. Keep it; the platform passes it to your code as `PORT`.
+4. **Port** already has a random free port. Keep it.
 5. Choose **Next**.
 
 ![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)

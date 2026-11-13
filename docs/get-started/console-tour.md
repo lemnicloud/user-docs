@@ -8,7 +8,7 @@ The console lives at `/app/`. Every page has the same frame: the sidebar on the 
 
 ## Namespace switcher
 
-The box at the top of the sidebar shows the namespace you're in and whether it's personal or shared. Click it to switch to another namespace. **Create namespace** at the bottom of the list makes a new shared namespace, if your platform allows it.
+The box at the top of the sidebar shows the namespace you're in and whether it's personal or shared. Click it to switch to another namespace. **Create namespace** at the bottom of the list makes a new shared namespace, contact us if you need namespace creation for collaboration with other users.
 
 ## Sidebar
 

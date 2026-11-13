@@ -27,7 +27,6 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | Snapshot retention reports an error | Check for snapshots used by unfinished restores and ensure there is room for a new capture. Paused schedules do not run retention. |
 | Domain is not Ready | Confirm the exact DNS target and verification record, wait for DNS propagation, and check HTTPS settings. TXT verification records must remain in place. |
 | Private hostname does not resolve | Join both services to the same network and namespace. Check the target service has healthy running cells. |
-| Logs & Monitoring is absent | Monitoring may not be configured by your platform administrator. Deployment events are still available. |
 | Out of credits | Check the affected namespace's balance. |
 
-When contacting your administrator, include the namespace, service or volume name, deployment or schedule time, and exact error message. Remove passwords, tokens, and private keys from copied logs. Do not send secret values to diagnose repository or storage access.
+When contacting us, include the namespace, service or volume name, deployment or schedule time, and exact error message. Remove passwords, tokens, and private keys from copied logs. Do not send secret values to diagnose repository or storage access.

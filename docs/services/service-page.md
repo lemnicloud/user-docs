@@ -6,8 +6,6 @@ Click a service on the **Services** page to open it. The header shows its status
 
 **Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag or commit once.
 
-Some tabs only show up when they apply: **Logs & Monitoring** when the platform has monitoring set up, **Shell** when the runtime supports it, and **Custom Domains** for web services.
-
 ## Overview
 
 ![Overview tab of a repository service, showing Connectivity, Repository and Compute](/img/services/service-overview.png)

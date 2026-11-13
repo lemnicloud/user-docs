@@ -17,7 +17,7 @@ Saving creates a new release from the code that's already running and rolls the 
 
 Keys are uppercase letters, digits and underscores. Lowercase letters and other characters are converted as you type.
 
-![Environment tab with a secret variable hidden and the Set by the platform panel](/img/services/service-environment.png)
+![Environment tab with a secret variable hidden and the Set by the angelcloud](/img/services/service-environment.png)
 
 ## Secrets
 
