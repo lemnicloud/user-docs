@@ -9,6 +9,11 @@
 @import '@fontsource/geist-mono/latin-600.css';
 @import '@fontsource/geist-mono/latin-ext-600.css';
 
+/* Keep page width stable when the search dialog locks scrolling. */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Palette and font families match frontend/src/styles/theme.css. Fonts are
    self-hosted here; Docusaurus still owns spacing and component shapes. */
 :root {
