@@ -29,6 +29,18 @@ const config = {
     }],
   ],
   plugins: ['./plugins/robots.js'],
+  themes: [
+    [require.resolve('@easyops-cn/docusaurus-search-local'), {
+      hashed: 'filename',
+      language: 'en',
+      docsRouteBasePath: '/',
+      indexDocs: true,
+      indexBlog: false,
+      indexPages: false,
+      highlightSearchTermsOnTargetPage: true,
+      explicitSearchResultPath: true,
+    }],
+  ],
   themeConfig: {
     navbar: {
       title: 'angelcloud / docs',

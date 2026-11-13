@@ -113,3 +113,24 @@
 :focus-visible {
   outline-color: var(--docs-ring);
 }
+
+/* Use the console palette for local search in both themes. */
+:root,
+[data-theme='dark'] {
+  --search-local-modal-background: var(--docs-background);
+  --search-local-hit-background: var(--docs-card);
+  --search-local-hit-color: var(--docs-foreground);
+  --search-local-muted-color: var(--docs-muted-foreground);
+  --search-local-highlight-color: var(--ifm-color-primary);
+  --search-local-input-active-border-color: var(--docs-ring);
+  --search-local-hit-active-color: var(--docs-background);
+  --search-local-modal-shadow: 0 0 0 1px var(--docs-border);
+  --search-local-hit-shadow: 0 0 0 1px var(--docs-border);
+  --ifm-navbar-search-input-background-color: var(--docs-muted);
+  --ifm-navbar-search-input-color: var(--docs-foreground);
+  --ifm-navbar-search-input-placeholder-color: var(--docs-muted-foreground);
+}
+
+.navbar__search-input {
+  font-family: var(--ifm-font-family-base);
+}

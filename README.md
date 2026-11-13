@@ -84,6 +84,22 @@ For CI, `.github/workflows/build.yml` installs the locked dependencies, builds t
 
 See the official [Docusaurus deployment guide](https://docusaurus.io/docs/deployment) for the static build and base URL conventions, and [Caddy proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) for proxy headers and trusted proxies.
 
+## Search
+
+The navbar search uses `@easyops-cn/docusaurus-search-local`. It indexes page
+titles, headings, and body content during the production build, and searches in
+the browser with section links and matching-term highlighting. Use Cmd+K or
+Ctrl+K to focus it. Search colors and fonts use the existing console palette.
+
+The index has a content hash in its filename to avoid stale cached results.
+`make deploy` publishes the index and search worker assets with the static site;
+no backend or Caddy changes are needed. To test search locally, use a production
+build and `bun run serve`; development mode does not provide the built index.
+
+Run `bun run check:search` after `bun run build` to verify body-only queries,
+section anchors, and `/docs/` result URLs. CI runs this check too. If the sample
+wording in the guides changes, update the content-only test queries accordingly.
+
 ## Content conventions
 
 Write instructions for people using the console. Use its current labels, show when a change takes effect, explain data-loss consequences at the relevant step, and avoid internal schema or protocol details. Describe shipped functionality, not proposals from the internal design repository. Check changes against the console and backend before publication. Never include real credentials.
