@@ -14,7 +14,7 @@ Changes to the workflow are saved with **Save workflow** and take effect on the 
 
 A web service needs a port. angelcloud sets environment variable `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
 
-Leave **Primary port** empty to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
+Turn off **Public HTTP** in the creation form’s **Traffic** step to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
 
 When creating a public web service, the form starts with the runtime’s default port (3000 for your own code). You can change it during creation or later under **Traffic → Ports**. Save changes, then deploy to apply them. Existing cells keep their deployed ports until they are replaced.
 

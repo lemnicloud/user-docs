@@ -4,7 +4,7 @@ title: Deploy your first service
 
 This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a verified account and some credit in the namespace.
 
-The **New service** form has four steps: Service, Source, Resources and Compute. Each step shows what's still missing next to its **Next** button.
+The **New service** form has five steps for public services: Service, Source, Traffic, Resources and Compute. Private applications skip Traffic. Each step shows what's still missing next to its **Next** button.
 
 ## 1. Name it and pick a runtime
 

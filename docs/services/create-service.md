@@ -2,7 +2,7 @@
 title: Create a service
 ---
 
-Open **Services** and choose **New service**. The form has four steps, and the cost estimate and **Create & deploy** button appear on the last one. Creating the service starts its first deployment straight away.
+Open **Services** and choose **New service**. Public services follow Service → Source → Traffic → Resources → Compute. Private applications skip Traffic, and the cost estimate and **Create & deploy** button appear on the last one. Creating the service starts its first deployment straight away.
 
 You can deploy three kinds of source:
 
@@ -56,23 +56,35 @@ These fields apply to both repository and editor sources:
 - **Compiled binary** (offered by some runtimes) ships a single file to the running service instead of the whole source tree. Set **Binary path** to the file your build produces.
 - **Build variables** are variables that exist only during the build.
 - **Command** is the start command, run from the working directory. For example `node dist/server.js`.
-- **Primary port** is where your app listens, exposed as `PORT`. Leave it empty for a background worker.
-- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Inside the same collapsible section, namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s primary or additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
-
-The box under the port tells you which type of service you're creating. [Build and run](build-and-run.md) covers these fields in depth.
 
 ### From a ready-to-use application
 
-On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. For public applications, **Primary port** starts at the application’s default and can be edited; Additional ports is also available. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
+On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
 
 ![The Application tab with PocketBase selected](/img/services/new-service-application.png)
 
-## Step 3: Resources
+## Step 3: Traffic
+
+For your own code and public applications, ports and routes have their own step, separate from Source. Private applications such as PostgreSQL skip this step and keep their internal listener.
+
+**Public HTTP** gives the service a public HTTPS address. Turn it off to create a background worker for queues, bots, or scheduled work. Turning it back on restores the listener value you entered.
+
+**Primary port** is where your app listens, exposed as `PORT`. The Default destination panel shows the public address and the listener that receives unmatched requests.
+
+- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Inside the same collapsible section, namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s primary or additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
+
+The Public HTTP switch chooses whether your own code runs as a web service or worker. [Build and run](build-and-run.md) covers these fields in depth.
+
+When a route targets another service, Destination port is greyed out and locked to primary, with an explanation. This service’s own primary and additional ports remain selectable.
+
+## Step 4: Resources
+
+For private applications, Resources is step 3 and Compute is step 4.
 
 **Persistent storage** is optional for your own code and starts as **New volume** for applications, since most of them keep data.
 
 - **New volume**: give it a name and size. You're billed for the data actually written, up to the size. Volumes can grow later but never shrink.
-- **Existing volume**: attach a volume that isn't attached to any service. Only volumes on the model you pick in step 4 are listed.
+- **Existing volume**: attach a volume that isn't attached to any service. Only volumes on the model you pick in Compute are listed.
 - **Mount path**: the volume is mounted at `/srv/<path>`. For your own code this is a directory in the repository, and anything the repository has there is hidden while the volume is mounted. Applications set their own path.
 
 A service with a volume runs exactly one cell.
@@ -81,7 +93,7 @@ A service with a volume runs exactly one cell.
 
 **Environment variables** are passed to the build and the running service. If the runtime or application requires variables, they're listed first with a suggested value where there is one, and they can't be removed. A **Variable reference** link points to the application's own documentation when it has one. See [Environment and secrets](environment.md).
 
-## Step 4: Compute
+## Step 5: Compute
 
 1. Pick a **Model**. Models that don't offer the runtime, or have no tier big enough for it, can't be selected.
 2. Slide to a tier. The CPU and memory shown are per cell.

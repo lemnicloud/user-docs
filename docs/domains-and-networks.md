@@ -33,7 +33,7 @@ Uploaded certificates are not automatically renewed. Monitor expiry, replace the
 
 Owners and admins can use **Traffic → Routes** on a web service to send paths to its own primary or additional ports, or another public web service’s primary port in the same namespace. Other services’ additional ports and private applications cannot be selected.
 
-Choose **Add route**, enter a path such as `/api`, and select the target service and destination port. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
+Choose **Add route**, enter a path such as `/api`, and select the target service and destination port. Selecting another service locks and greys out Destination port: only its primary port can be reached. For this service, primary and additional ports stay selectable. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
 
 Under **Options**, choose **Strip path** if the target expects `/users` instead. Choose **Exact** if only the single path should match. More specific paths take priority. Traffic that matches no route stays with the original service.
 
