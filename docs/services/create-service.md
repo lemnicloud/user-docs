@@ -57,7 +57,7 @@ These fields apply to both repository and editor sources:
 - **Build variables** are variables that exist only during the build.
 - **Command** is the start command, run from the working directory. For example `node dist/server.js`.
 - **Primary port** is where your app listens, exposed as `PORT`. Leave it empty for a background worker.
-- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. After creation, use the Traffic tab to route paths to these ports.
+- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Inside the same collapsible section, namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s primary or additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
 
 The box under the port tells you which type of service you're creating. [Build and run](build-and-run.md) covers these fields in depth.
 

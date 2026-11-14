@@ -20,7 +20,7 @@ When creating a public web service, the form starts with the runtime’s default
 
 Expand **Additional ports** to define up to nine more HTTP listeners. Each has a stable slot, a port number, and an optional label. The app receives `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9` for configured slots only. Port numbers must be unique within the service and between 1 and 65535. Listen on all interfaces for these ports too.
 
-A port definition does not create a public route automatically. Under **Traffic → Routes**, send a path to this service’s primary or additional ports, or to another web service’s primary port in the same namespace. Remove a route before deleting the additional port it uses. The default `/` destination remains this service’s primary port. The primary port determines deployment readiness; an unused additional listener does not block deployment.
+A port definition does not create a public route automatically. Add routes inside **Additional ports** during creation, or later under **Traffic → Routes**. You can send a path to this service’s primary or additional ports, or to another web service’s primary port in the same namespace. Remove a route before deleting the additional port it uses. The default `/` destination remains this service’s primary port. The primary port determines deployment readiness; an unused additional listener does not block deployment.
 
 Private applications such as PostgreSQL and background workers have no Traffic tab.
 
