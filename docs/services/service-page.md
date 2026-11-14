@@ -70,7 +70,7 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
 
 - **Ports:** edit the primary port (`PORT`) or expand Additional ports to configure up to nine stable slots (`ADDITIONAL_PORT_1`–`ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
-- **Routes:** send paths to this service’s primary or additional ports, or another web service’s primary port in the same namespace. Existing routes target primary by default.
+- **Routes:** numbered path cards use the same layout as service creation: match → service → port, with exact/prefix and strip-path summaries. New rules can target this service’s additional ports or another web service’s primary port in the same namespace. The default-route panel shows where unmatched requests go. Use **Add route** to configure a rule and the remove button to delete one.
 - **Public traffic:** configure available HTTP middleware, such as Cache and WAF.
 
 Route and middleware changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).
