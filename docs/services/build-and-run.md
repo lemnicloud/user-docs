@@ -14,9 +14,15 @@ Changes to the workflow are saved with **Save workflow** and take effect on the 
 
 A web service needs a port. angelcloud sets environment variable `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
 
-Leave **Port** empty to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
+Leave **Primary port** empty to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
 
-When creating a service, the form fills in a random free port. You can change it there, but the port can't be changed from Settings afterwards.
+When creating a public web service, the form starts with the runtime’s default port (3000 for your own code). You can change it during creation or later under **Traffic → Ports**. Save changes, then deploy to apply them. Existing cells keep their deployed ports until they are replaced.
+
+Expand **Additional ports** to define up to nine more HTTP listeners. Each has a stable slot, a port number, and an optional label. The app receives `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9` for configured slots only. Port numbers must be unique within the service and between 1 and 65535. Listen on all interfaces for these ports too.
+
+A port definition does not create a public route automatically. Under **Traffic → Routes**, send a path to this service’s primary or additional ports, or to another web service’s primary port in the same namespace. Remove a route before deleting the additional port it uses. The default `/` destination remains this service’s primary port. The primary port determines deployment readiness; an unused additional listener does not block deployment.
+
+Private applications such as PostgreSQL and background workers have no Traffic tab.
 
 ## The build script
 

@@ -56,13 +56,14 @@ These fields apply to both repository and editor sources:
 - **Compiled binary** (offered by some runtimes) ships a single file to the running service instead of the whole source tree. Set **Binary path** to the file your build produces.
 - **Build variables** are variables that exist only during the build.
 - **Command** is the start command, run from the working directory. For example `node dist/server.js`.
-- **Port** is where your app listens. Leave it empty for a background worker.
+- **Primary port** is where your app listens, exposed as `PORT`. Leave it empty for a background worker.
+- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. After creation, use the Traffic tab to route paths to these ports.
 
 The box under the port tells you which type of service you're creating. [Build and run](build-and-run.md) covers these fields in depth.
 
 ### From a ready-to-use application
 
-On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command, and **Port** is filled in with the port it listens on. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
+On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. For public applications, **Primary port** starts at the application’s default and can be edited; Additional ports is also available. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
 
 ![The Application tab with PocketBase selected](/img/services/new-service-application.png)
 

@@ -31,9 +31,9 @@ Uploaded certificates are not automatically renewed. Monitor expiry, replace the
 
 ## Route a path to another service
 
-Owners and admins can use **Settings → Routes** on a web service to send part of its traffic to another web service in the same namespace.
+Owners and admins can use **Traffic → Routes** on a web service to send paths to its own primary or additional ports, or another public web service’s primary port in the same namespace. Other services’ additional ports and private applications cannot be selected.
 
-Choose **Add route**, enter a path such as `/api`, and select the target service. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
+Choose **Add route**, enter a path such as `/api`, and select the target service and destination port. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
 
 Under **Options**, choose **Strip path** if the target expects `/users` instead. Choose **Exact** if only the single path should match. More specific paths take priority. Traffic that matches no route stays with the original service.
 

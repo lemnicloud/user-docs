@@ -41,7 +41,8 @@ These are always present and can't be overridden:
 
 | Variable | Value |
 | --- | --- |
-| `PORT` | The service's port. Only set when the service has one. |
+| `PORT` | The deployed primary port. Only set when the service has one. |
+| `ADDITIONAL_PORT_1`–`ADDITIONAL_PORT_9` | Deployed additional ports for configured slots. Slots remain stable when another port is removed. |
 | `ANGEL_SERVICE_ID` | The service's ID. |
 | `ANGEL_SERVICE_NAME` | The service's name. |
 | `ANGEL_RELEASE_VERSION` | The release number. |

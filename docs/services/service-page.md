@@ -65,6 +65,16 @@ Choose **Connect** to open a terminal on a running cell. If the session ends, **
 
 Serve a web service on your own domain, with HTTPS. Your default address keeps working. Setting up DNS is covered in [Domains and private networks](../domains-and-networks.md#add-a-custom-domain).
 
+## Traffic
+
+Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
+
+- **Ports:** edit the primary port (`PORT`) or expand Additional ports to configure up to nine stable slots (`ADDITIONAL_PORT_1`–`ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
+- **Routes:** send paths to this service’s primary or additional ports, or another web service’s primary port in the same namespace. Existing routes target primary by default.
+- **Public traffic:** configure available HTTP middleware, such as Cache and WAF.
+
+Route and middleware changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).
+
 ## Settings
 
 ![Settings tab showing Deployment workflow and Compute & scale](/img/services/service-settings.png)
@@ -76,10 +86,7 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 | Automatic deploys | **Stay Current** and webhooks. | [Scaling](scaling.md#automatic-runtime-updates), [Webhooks](webhooks.md) |
 | Persistent storage | Attach, detach and browse volumes. | [Storage](../storage.md) |
 | Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |
-| Routes | Send a path on this service's address to another service. Web services only. | [Domains and private networks](../domains-and-networks.md#route-a-path-to-another-service) |
-| Public traffic | HTTP middlewares for your web service. | |
 | Danger zone | **Delete service**. | |
 
-![Lower part of the Settings tab with Routes, Public traffic and the Danger zone](/img/services/service-settings-traffic.png)
 
 Deleting a service stops every cell and removes its releases, deployments and environment variables. A service with branches can't be deleted until its branches are gone.
