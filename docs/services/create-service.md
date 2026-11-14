@@ -71,11 +71,11 @@ For your own code and public applications, ports and routes have their own step,
 
 **Primary port** is where your app listens, exposed as `PORT`. The Default destination panel shows the public address and the listener that receives unmatched requests.
 
-- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Inside the same collapsible section, namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s primary or additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
+- **Additional ports** is collapsed by default, like Build variables. Expand it to add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Inside the same collapsible section, namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
 
 The Public HTTP switch chooses whether your own code runs as a web service or worker. [Build and run](build-and-run.md) covers these fields in depth.
 
-When a route targets another service, Destination port is greyed out and locked to primary, with an explanation. This service’s own primary and additional ports remain selectable.
+When a route targets another service, Destination port is greyed out and locked to primary, with an explanation. Only this service’s additional ports are offered; primary remains the default for unmatched paths.
 
 ## Step 4: Resources
 
