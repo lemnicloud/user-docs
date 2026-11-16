@@ -71,7 +71,7 @@ Available only for public web services, including public packaged applications. 
 
 - **Ports:** edit the primary port (`PORT`) or expand Additional ports to configure up to nine stable slots (`ADDITIONAL_PORT_1`–`ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
 - **Routes:** numbered path cards use the same layout as service creation: match → service → port, with exact/prefix and strip-path summaries. New rules can target this service’s additional ports or another web service’s primary port in the same namespace. The default-route panel shows where unmatched requests go. Use **Add route** to configure a rule and the remove button to delete one.
-- **Public traffic:** configure available HTTP middleware, such as Cache and WAF.
+- **Public traffic:** choose from the HTTP protection profiles configured by your operator, such as CrowdSec IP protection and AppSec request inspection. Each card shows whether the serving edges support it. Choosing another profile of the same kind replaces the current choice. Unavailable selections can be removed; only namespace writers can change selections.
 
 Route and middleware changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).
 
