@@ -91,6 +91,8 @@ A service with a volume runs exactly one cell.
 
 **Private network** lets the service reach other services in the network by name, and be reached by them. See [Domains and private networks](../domains-and-networks.md#connect-services-privately).
 
+Some applications ask for a private network that already contains another service, such as MariaDB. The form names what is missing. Pick a matching network, or choose **Ignore requirements** to continue. That choice applies only to this creation.
+
 **Environment variables** are passed to the build and the running service. If the runtime or application requires variables, they're listed first with a suggested value where there is one, and they can't be removed. A **Variable reference** link points to the application's own documentation when it has one. See [Environment and secrets](environment.md).
 
 ## Step 5: Compute
