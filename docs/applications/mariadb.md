@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open TCP until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account. Save the password.
+On a fresh volume, MariaDB doesn't start until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account. Save the password.
 
 The first successful submission initializes the data directory, then starts MariaDB. Skipping the action leaves the service waiting. On an already initialized volume, the same action changes the `root` password without restarting the database and without asking for the old password. Every existing `root` host account gets that password; `root`@`%` is created when needed.
 
