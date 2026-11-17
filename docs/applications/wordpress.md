@@ -10,13 +10,11 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## Set up a site
 
-1. Create a [MariaDB](mariadb.md) service and use **Set admin password** on its **Actions** tab.
-2. In MariaDB's Actions, create a dedicated user with **Create matching database** enabled. Save the password.
-3. Create a [private network](../domains-and-networks.md#connect-services-privately), or use one you already have.
-4. Create WordPress from the **Application** tab, join that network, and attach a volume. The form warns if MariaDB isn't on the network.
-5. On the WordPress service's **Actions** tab, use **Connect database**. Select the MariaDB service and enter the database name, username, and the password you saved. The connection is checked before it is saved.
-6. Use **Install WordPress**. Enter the site title, public site address, and the administrator username, email, and password. Change the address if you use a custom domain. Save the administrator password, then install.
-7. Open **Your WordPress dashboard** and continue. You can come back to these steps later on the **Actions** tab.
+1. Prepare [MariaDB](./mariadb.md#wordpress): set the admin password, create a user with a matching database, and put MariaDB and WordPress on the same private network.
+2. Create WordPress from the **Application** tab, join that network, and attach a volume. The form warns if MariaDB isn't on the network.
+3. On the WordPress service's **Actions** tab, use **Connect database**. Select the MariaDB service and enter the database name, username, and the password you saved. The connection is checked before it is saved.
+4. Use **Install WordPress**. Enter the site title, public site address, and the administrator username, email, and password. Change the address if you use a custom domain. Save the administrator password, then install.
+5. Open **Your WordPress dashboard** and continue. You can come back to these steps later on the **Actions** tab.
 
 The site stays unavailable until installation finishes.
 
