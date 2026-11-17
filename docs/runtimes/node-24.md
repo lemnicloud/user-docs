@@ -2,7 +2,7 @@
 title: Node.js 24
 ---
 
-Node.js 24 is a JavaScript runtime for servers, web apps, and scripts. The image is FreeBSD 15.1 with the `node24`, `npm-node24`, and `yarn-node24` packages.
+Node.js 24 is a JavaScript runtime for servers, web apps, and scripts. npm and yarn are included.
 
 ## Build and start
 

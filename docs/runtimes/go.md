@@ -2,9 +2,9 @@
 title: Go
 ---
 
-Go is an open source language for networked services. The image is built on FreeBSD 15.1. When that image is built, the setup script reads the current version from `https://go.dev/VERSION?m=text` and installs that FreeBSD amd64 toolchain; the catalog does not pin a minor version.
+Go is an open source language for networked services. This runtime provides the latest Go.
 
-The runtime sets `CGO_ENABLED=0`. **Compiled binary** is on by default, and the create form prefills the example build script. Each cell needs at least 0.5 vCPU and 512 MB of memory.
+The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default, and the create form prefills the example build script. Each cell needs at least 0.5 vCPU and 512 MB of memory.
 
 ## Build and start
 
@@ -36,6 +36,21 @@ if port == "" {
 | --- | --- |
 | `CGO_ENABLED` | `0` |
 | `PORT` | Set from the service port |
+
+
+## CGO limitations
+
+The runtime sets `CGO_ENABLED=0`, so `go build` never invokes a C compiler. Packages that use cgo will not build. There is also no C compiler available, so setting `CGO_ENABLED=1` on the service is not enough.
+
+In practice that means:
+
+- Cgo wrappers such as `github.com/mattn/go-sqlite3` will not compile. Use a pure-Go alternative, for example `modernc.org/sqlite`.
+- You cannot link C libraries into the binary.
+- The standard library uses its pure-Go DNS resolver and `os/user` implementations, not libc.
+
+A `go build` with `CGO_ENABLED=0` produces a static FreeBSD amd64 binary, which is what this runtime is meant to run.
+
+If you need cgo, build a statically linked FreeBSD amd64 binary somewhere that has a C compiler, then deploy it with the [None](none.md) runtime, which runs statically linked binaries.
 
 ## Starter
 

@@ -2,7 +2,7 @@
 title: PHP
 ---
 
-The PHP runtime serves your application with Apache 2.4 and PHP-FPM 8.5 on FreeBSD 15.1. The package set includes common extensions such as mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, and imagick.
+The PHP runtime serves your application with Apache 2.4 and PHP-FPM 8.5. It includes common extensions such as mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, and imagick.
 
 The start command is `angelcloud-php-apache <docroot>`. The document root is resolved against the service's working directory. A typical value, and the editor default, is `angelcloud-php-apache /srv`. The editor starter file is `index.php`.
 

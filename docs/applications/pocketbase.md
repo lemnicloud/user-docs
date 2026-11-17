@@ -2,7 +2,7 @@
 title: PocketBase
 ---
 
-PocketBase is an open source backend in a single binary. It is a public web service. The image is FreeBSD 15.1; when it is built, the setup script installs the latest FreeBSD amd64 build, so the catalog does not pin a PocketBase version. The default port is 8090.
+PocketBase is an open source backend in a single binary. This application is the latest PocketBase. It is a public web service on port 8090.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. A service with a volume runs one cell.
 

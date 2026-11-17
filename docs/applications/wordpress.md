@@ -2,7 +2,7 @@
 title: WordPress
 ---
 
-WordPress 7.1.4 runs on the PHP 8.5 / Apache 2.4 runtime, with WP-CLI 2.12.0, on FreeBSD 15.1. It is a public web service on port 8080. There is no database in this image: connect a private [MariaDB](mariadb.md) service on the same [private network](../domains-and-networks.md#connect-services-privately).
+WordPress 7.1.4 runs on the PHP 8.5 / Apache 2.4 runtime, with WP-CLI 2.12.0. It is a public web service on port 8080. There is no database in this application: connect a private [MariaDB](mariadb.md) service on the same [private network](../domains-and-networks.md#connect-services-privately).
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `wp-content`, mounted at `/srv/wp-content`. The form warns if a MariaDB service is missing from the network.
 
@@ -47,4 +47,4 @@ Passwords may contain quotes and backslashes. Leading or trailing whitespace and
 
 ## Backups and limits
 
-Back up MariaDB and the `wp-content` volume together, using [Snapshots](../snapshots.md) and [Scheduled jobs](../scheduled-jobs.md) as needed. Core files change only when the runtime image is deployed; WordPress's own core file updater and built-in file editors are disabled. Apache uses fixed permalink rules and `AllowOverride None` for core and the content mount, so uploaded `.htaccess` files do not change server behavior. Plugin and theme PHP still runs.
+Back up MariaDB and the `wp-content` volume together, using [Snapshots](../snapshots.md) and [Scheduled jobs](../scheduled-jobs.md) as needed. Core files change only when a new WordPress runtime version is deployed; WordPress's own core file updater and built-in file editors are disabled. Apache uses fixed permalink rules and `AllowOverride None` for core and the content mount, so uploaded `.htaccess` files do not change server behavior. Plugin and theme PHP still runs.

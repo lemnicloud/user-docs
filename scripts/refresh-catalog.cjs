@@ -13,72 +13,6 @@ function sortItems(a, b) {
   return a.display_name.localeCompare(b.display_name);
 }
 
-function setupScript(dir) {
-  const file = path.join(dir, 'setup/000.sh');
-  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-}
-
-function versionInfo(name, packages, setupText) {
-  const pkgs = packages || [];
-  const has = (prefix) => pkgs.some((p) => p === prefix || p.startsWith(`${prefix}-`) || p.startsWith(prefix));
-
-  if (name === 'wordpress') {
-    const wp = setupText.match(/wordpress-(\d+\.\d+\.\d+)\.tar\.gz/);
-    const cli = setupText.match(/wp-cli-(\d+\.\d+\.\d+)\.phar/);
-    if (wp) {
-      const detail = cli ? `WordPress ${wp[1]}, WP-CLI ${cli[1]}` : `WordPress ${wp[1]}`;
-      return { version_label: wp[1], version_detail: detail };
-    }
-  }
-  if (has('postgresql18') && name === 'postgresql') {
-    return { version_label: '18', version_detail: 'PostgreSQL 18' };
-  }
-  if (has('mariadb118')) {
-    return { version_label: '11.8', version_detail: 'MariaDB 11.8' };
-  }
-  if (has('node24')) {
-    return { version_label: '24', version_detail: 'Node.js 24' };
-  }
-  if (has('python314')) {
-    return { version_label: '3.14', version_detail: 'Python 3.14' };
-  }
-  if (has('php85')) {
-    const apache = has('apache24') ? ' with Apache 2.4' : '';
-    return { version_label: '8.5', version_detail: `PHP 8.5${apache}` };
-  }
-  if (/go\.dev\/VERSION|releases\/latest|api\.github\.com\/repos\/[^/\s]+\/[^/\s]+\/releases\/latest/.test(setupText)) {
-    return { version_label: 'Latest', version_detail: 'Latest release when the image is built' };
-  }
-  return { version_label: '', version_detail: '' };
-}
-
-function exampleBuildScript(dir, raw) {
-  const fromJson = (raw.runtime.example_build_script || '').trim();
-  if (fromJson) return fromJson;
-  const file = path.join(dir, 'examples/build.sh');
-  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : '';
-}
-
-function buildMethod(dir, raw) {
-  if (raw.runtime.application) return 'Packaged';
-  const script = exampleBuildScript(dir, raw);
-  if (!script) return 'No build script';
-  if (script.includes('go build')) return 'go build';
-  if (script.includes('bun install')) return 'bun install / bun build';
-  if (script.includes('npm install')) return 'npm install';
-  if (script.includes('composer install')) return 'composer install';
-  if (script.includes('pip install')) return 'pip install -r requirements.txt';
-  const line = script.split('\n').map((s) => s.trim()).find(Boolean);
-  return line || 'No build script';
-}
-
-function storagePath(runtime) {
-  const mount = runtime.required_mount_path || '';
-  if (mount === 'data') return '/srv/data';
-  if (mount === 'wp-content') return '/srv/wp-content';
-  return mount;
-}
-
 function readEntry(dir) {
   const file = path.join(dir, 'runtime.json');
   if (!fs.existsSync(file)) return null;
@@ -100,9 +34,6 @@ function readEntry(dir) {
     icon = `/img/catalog/${r.name}${path.extname(iconFile).toLowerCase()}`;
   }
 
-  const version = versionInfo(r.name, r.packages, setupScript(dir));
-  const needs_database = Array.isArray(r.requirements?.services) && r.requirements.services.length > 0;
-
   return {
     name: r.name,
     display_name: r.display_name || r.name,
@@ -112,13 +43,11 @@ function readEntry(dir) {
     application: !!r.application,
     private: !!r.private,
     default_port: r.default_port || 0,
-    suggested_port: r.application ? r.default_port || 0 : 3000,
     entrypoint: r.entrypoint || '',
     example_entrypoint: r.example_entrypoint || '',
     example_entrypoint_editor: r.example_entrypoint_editor || '',
     example_source_filename: r.example_source_filename || '',
     required_mount_path: r.required_mount_path || '',
-    storage: storagePath(r),
     env_reference: r.env_reference || '',
     required_envs: r.required_envs || null,
     envs: r.envs || null,
@@ -127,10 +56,6 @@ function readEntry(dir) {
     min_cpu: r.min_cpu || 0,
     min_memory_mb: r.min_memory_mb || 0,
     has_rpc: typeof r.rpc === 'string' && r.rpc.trim() !== '',
-    needs_database,
-    version_label: version.version_label,
-    version_detail: version.version_detail,
-    build_method: buildMethod(dir, raw),
     sort_order: r.sort_order || 0,
   };
 }

@@ -433,41 +433,6 @@ article img,
   line-height: 1.45;
 }
 
-.catalog-card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.55rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.catalog-badge {
-  display: inline-block;
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--docs-border);
-  border-radius: 0;
-  background: var(--docs-muted);
-  color: var(--docs-muted-foreground);
-  font-family: var(--ifm-font-family-base);
-  font-size: 0.7rem;
-  line-height: 1.4;
-}
-
-.catalog-table-wrap {
-  overflow-x: auto;
-  margin: 0 0 2rem;
-}
-
-.catalog-table {
-  width: 100%;
-}
-
-.catalog-table th[scope='row'] {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 @media (max-width: 576px) {
   .catalog-grid {
     grid-template-columns: 1fr;

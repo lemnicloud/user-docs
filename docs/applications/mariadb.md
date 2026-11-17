@@ -2,7 +2,7 @@
 title: MariaDB
 ---
 
-MariaDB 11.8 is a private relational database on FreeBSD 15.1. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 3306.
+MariaDB 11.8 is a private relational database. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 3306.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Data files go in `MARIADB_DATADIR`, which defaults to `/srv/data/mysql` and must stay under `/srv/data`. A service with a volume runs one cell.
 

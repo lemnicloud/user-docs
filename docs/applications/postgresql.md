@@ -2,7 +2,7 @@
 title: PostgreSQL
 ---
 
-PostgreSQL 18 is a private object-relational database on FreeBSD 15.1. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 5432, for example `database.backend.internal:5432`.
+PostgreSQL 18 is a private object-relational database. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 5432, for example `database.backend.internal:5432`.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Cluster files go in `PGDATA`, which defaults to `/srv/data/pgdata`. A service with a volume runs one cell.
 

@@ -3,7 +3,6 @@ title: Runtimes
 ---
 
 import CatalogGrid from '@site/src/components/CatalogGrid';
-import CatalogTable from '@site/src/components/CatalogTable';
 
 A runtime is the environment that builds and runs your own code. [Applications](/applications/) are packaged services you run without a repository.
 
@@ -12,9 +11,3 @@ Pick a runtime on the **Runtime** tab when you [create a service](/services/crea
 Use the runtime that matches the language you already write. **Go** compiles to a binary by default. **PHP** is served by Apache. **None** is a bare FreeBSD environment if you are bringing a static binary or your own start script.
 
 <CatalogGrid kind="runtimes" />
-
-## Compare runtimes
-
-The port column is the value the create form suggests. The platform still sets `PORT` to whatever you enter on the service.
-
-<CatalogTable kind="runtimes" />

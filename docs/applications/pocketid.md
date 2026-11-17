@@ -2,13 +2,13 @@
 title: Pocket ID
 ---
 
-Pocket ID is an OpenID Connect and OAuth 2.0 provider that lets users sign in with passkeys. It is a public web service. The image is FreeBSD 15.1; when it is built, the setup script installs the latest `pocket-id_freebsd_amd64` release, so the catalog does not pin a Pocket ID version. The default port is 1411.
+Pocket ID is an OpenID Connect and OAuth 2.0 provider that lets users sign in with passkeys. This application is the latest Pocket ID. It is a public web service on port 1411.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. A service with a volume runs one cell.
 
 ## Environment
 
-You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 16 bytes; the catalog description suggests `openssl rand -base64 32`. The value is immutable after create. `DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db` and can be a `postgresql://` URL instead. The image includes a PostgreSQL client for that case.
+You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 16 bytes; `openssl rand -base64 32` is a typical way to generate one. The value is immutable after create. `DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db` and can be a `postgresql://` URL instead. A PostgreSQL client is available if you use that.
 
 | Variable | Value |
 | --- | --- |

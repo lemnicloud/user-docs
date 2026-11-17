@@ -2,7 +2,7 @@
 title: None
 ---
 
-**None** is a minimal FreeBSD 15.1 environment with no language toolchain and no setup packages. Use it when you already have a statically linked binary, or a start script that does not need a compiler or interpreter from the catalog.
+**None** is a minimal FreeBSD environment with no compiler or interpreter. Use it when you already have a statically linked binary, or a start script that does not need a language runtime.
 
 If you are writing Go, Node.js, PHP, Python, or Bun, pick that runtime instead.
 

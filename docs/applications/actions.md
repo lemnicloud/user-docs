@@ -4,7 +4,7 @@ title: Actions
 
 Actions are operations an application exposes for setup and administration: setting a database password, creating a user, opening a first-run link, and similar tasks. They are available on application services whose runtime ships a non-empty RPC descriptor. Language runtimes do not have Actions. [Vaultwarden](vaultwarden.md) is an application without Actions.
 
-Each application's page lists the operations for that image. This page covers the Actions tab, run history, permissions, and the HTTP API.
+Each application's page lists the operations for that application. This page covers the Actions tab, run history, permissions, and the HTTP API.
 
 ## The Actions tab
 

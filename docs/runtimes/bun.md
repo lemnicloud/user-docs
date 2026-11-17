@@ -2,7 +2,7 @@
 title: Bun
 ---
 
-Bun is an all-in-one toolkit for JavaScript and TypeScript apps. The image is FreeBSD 15.1. When it is built, the setup script downloads `bun-freebsd-x64` from the latest GitHub release and installs `/usr/local/bin/bun`; `bunx` is a symlink to `bun`. The catalog does not pin a Bun version.
+Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun. `bunx` is a symlink to `bun`.
 
 ## Build and start
 
