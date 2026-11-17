@@ -4,7 +4,7 @@ title: MariaDB
 
 MariaDB 11.8 is a private relational database. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 3306.
 
-Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Data files go in `MARIADB_DATADIR`, which defaults to `/srv/data/mysql` and must stay under `/srv/data`. A service with a volume runs one cell.
+Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Data files go in `/srv/data/mysql`. A service with a volume runs one cell.
 
 ## First run
 
@@ -20,12 +20,7 @@ Put both services on the same private network. The hostname is `<service>.<netwo
 mysql://root:PASSWORD@database.backend.internal:3306/mysql
 ```
 
-MariaDB listens on `0.0.0.0`, on `PORT` or 3306. Accounts you create from the Actions tab use host `%` (any host).
-
-| Variable | Default |
-| --- | --- |
-| `PORT` | `3306` |
-| `MARIADB_DATADIR` | `/srv/data/mysql` |
+MariaDB listens on all interfaces, on port 3306 by default. Accounts you create from the Actions tab use host `%` (any host).
 
 ## Users and databases
 

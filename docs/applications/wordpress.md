@@ -22,6 +22,10 @@ Wrong database credentials, an unrelated or nonempty schema, or a partial instal
 
 ## Environment and files
 
+The database connection, public site address, and other site settings are configured from the service's **Actions** tab, not as environment variables. WordPress's [wp-config.php documentation](https://wordpress.org/documentation/article/editing-wp-config-php/) describes the PHP constants behind those settings.
+
+The only environment variable this application sets is `WORDPRESS_TABLE_PREFIX` (`wp_` by default). You can change it in the service's environment before installation if you need a different table prefix.
+
 | Variable | Value |
 | --- | --- |
 | `PORT` | default 8080 |
