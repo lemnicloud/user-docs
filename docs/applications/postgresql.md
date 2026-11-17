@@ -10,6 +10,8 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 On a fresh volume the process waits and does not open a database listener until you set the administrator password. **Set admin password** appears after create and stays in [Actions](actions.md). It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
 
+![Post-install Set admin password step for a new PostgreSQL service](/img/applications/postgres-post-install.png)
+
 The first successful submission initializes the cluster, then starts PostgreSQL. Skipping the action leaves the service waiting. On an already initialized volume, the same action changes the `postgres` password without restarting the database and without asking for the old password.
 
 ## Connect from another service
@@ -33,9 +35,13 @@ PostgreSQL listens on all TCP interfaces, on `PORT` or 5432, and on a Unix socke
 
 The Actions tab and the [Actions API](actions.md) expose:
 
+![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
+
 - **Set admin password** (`admin.password`) — post-install and later password changes for `postgres`. Required field: Password (`password_random`).
 - **Users** table, with row actions:
   - **Create user** (`user.create`) — Username, Password, and optional **Create matching database**.
+
+![Create user dialog for PostgreSQL, with Create matching database checked](/img/applications/postgres-create-user.png)
   - **Change password** (`password.change`) — Username and Password.
   - **Delete user** (`user.delete`) — Username. Destructive. Users who own databases or other objects cannot be deleted.
 - **Databases** table:

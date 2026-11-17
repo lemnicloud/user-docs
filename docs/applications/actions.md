@@ -4,7 +4,7 @@ title: Actions
 
 Actions are operations an application exposes for setup and administration: setting a database password, creating a user, opening a first-run link, and similar tasks. They are available on application services whose runtime ships a non-empty RPC descriptor. Language runtimes do not have Actions. [Vaultwarden](vaultwarden.md) is an application without Actions.
 
-Each application's page lists the operations for that application. This page covers the Actions tab, run history, permissions, and the HTTP API.
+Each application's page lists the operations for that application. This page covers the Actions tab, how runs appear in Activity, permissions, and the HTTP API.
 
 ## The Actions tab
 
@@ -16,17 +16,21 @@ Operations marked `post_install` also appear right after you create the service,
 
 Hidden operations are not top-level cards. They are table or row actions, such as creating a PostgreSQL user from the Users table.
 
+![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
+
 Destructive operations are labelled in the form. Confirm them before you invoke.
 
-## Runs and history
+## Runs
 
-Submitting a form starts a run. Status is `queued`, `running`, `succeeded`, `failed`, or `unknown`. The tab shows progress from the run record. A finished run is kept for 7 days, then pruned; `queued` and `running` runs are not deleted by that cleanup.
+Submitting a form starts a run. While it runs, the form shows **Running…**. Status is `queued`, `running`, `succeeded`, `failed`, or `unknown`. Only one Action can be active on a service at a time. Operations currently require a single-cell service. There is no automatic replay. Submitted inputs are not stored on the execution record.
 
-Only one Action can be active on a service at a time. Operations currently require a single-cell service. There is no automatic replay. Submitted inputs are not stored on the execution record.
+The console has no per-service run history. Accepted requests appear in [Activity](../activity.md) as **Requested application operation**. Finished run records are still kept for 7 days on the server, then pruned; `queued` and `running` runs are not deleted by that cleanup. You can also poll a run through the API.
+
+![Activity list showing Requested application operation events](/img/applications/action-run.png)
 
 ## Permissions
 
-Listing operations, reading current values, inspecting application state, reading tables, and viewing run history require a signed-in user who is a **writer** on the namespace (owners, admins, and developers). Invoking an operation also requires an **approved** account. Viewers cannot use Actions.
+Listing operations, reading current values, inspecting application state, and reading tables require a signed-in user who is a **writer** on the namespace (owners, admins, and developers). Invoking an operation also requires an **approved** account. Viewers cannot use Actions.
 
 ## HTTP API
 
