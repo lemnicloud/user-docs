@@ -23,8 +23,8 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | S3 signature fails | Check endpoint, credentials, SigV4 configuration, and the client's clock. Do not mix keys and endpoints from different namespaces. |
 | Volume remains full after deleting files | Check retained snapshots. They may still hold the deleted data; remove unneeded snapshots or increase capacity within your limits. |
 | Snapshot deletion is blocked | Wait for an unfinished restore to complete, then retry. |
-| Scheduled job is skipped | Check whether its previous run is still active and whether storage execution is available. Read the run's message. |
-| Snapshot retention reports an error | Check for snapshots used by unfinished restores and ensure there is room for a new capture. Paused schedules do not run retention. |
+| Scheduled job is skipped | Check whether its previous run is still active and whether storage execution is available. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
+| Snapshot retention reports an error | Check for snapshots used by unfinished restores and ensure there is room for a new capture. Paused [schedules](scheduled-jobs.md#retention-and-run-states) do not run retention. |
 | Domain is not Ready | Confirm the exact DNS target and verification record, wait for DNS propagation, and check HTTPS settings. TXT verification records must remain in place. |
 | Private hostname does not resolve | Join both services to the same network and namespace. Check the target service has healthy running cells. |
 | Out of credits | Check the affected namespace's balance. |

@@ -4,24 +4,17 @@ title: Accounts, namespaces, and billing
 
 ## Personal and shared namespaces
 
-Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a shared namespace for team projects, contact us for enabling shared namespace creation.
+Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a shared namespace for team projects; contact us if you need namespace creation for collaboration.
 
-In a shared namespace, open **Members**, choose **Add member**, and enter an existing user's handle and role.
+In a shared namespace, [Members](members.md) is where you add people and assign roles. Namespace identity, limits, and deletion are under [Settings](settings.md).
 
-| Role | Access |
-| --- | --- |
-| Owner | Full resource control, member and owner management, namespace deletion |
-| Admin | Resource management, custom domains, and membership except owners |
-| Developer | Create, deploy, scale, and configure services and other writable resources |
-| Viewer | Read resource metadata, deployment history, logs, and metrics; no changes or secret values |
+Email verification and [account approval](get-started/create-account.md) are required for changes, regardless of role.
 
-Viewers cannot browse volume file contents. A shared namespace must retain at least one owner. Email verification and account approval are required for changes, regardless of role.
-
-Your profile's time zone changes supported time displays. Scheduled jobs always use UTC.
+Your [profile](get-started/console-tour.md#profile) holds your name, picture, and time zone. The time zone is used for times in Logs & Monitoring. [Scheduled jobs](scheduled-jobs.md) always use UTC.
 
 ## Credits and cost
 
-Each namespace has its own credit balance. Compute charges depend on the tier, cell count, and measured time running. Storage charges depend on measured stored data, including retained snapshots and repository data. S3-enabled volumes can have a different storage rate. Use your console's current prices rather than assuming a fixed price from this guide.
+Each namespace has its own credit balance, also shown on [Settings](settings.md#billing). Compute charges depend on the tier, cell count, and measured time running. Storage charges depend on measured stored data, including retained snapshots and repository data. S3-enabled volumes can have a different storage rate. Use your console's current prices rather than assuming a fixed price from this guide.
 
 Capacity allocation and storage usage are different: a volume's configured size counts toward allocation limits, while storage billing uses measured usage. Usage and balance displays update periodically, so they may lag recent changes.
 
@@ -33,12 +26,12 @@ Scaling compute to zero does not erase storage or stop storage charges. Delete u
 
 ## Resource limits
 
-The namespace's resource meters show its allocation and limits. Limits can cover CPU, memory, total volume capacities, private networks, and repository storage. Your administrator sets these limits.
+The meters on [Settings](settings.md#resource-limits) show allocation and limits. Limits can cover CPU, memory, total volume capacities, private networks, and repository storage. Your administrator sets these limits.
 
 If you cannot grow resources, scale down or remove unused resources, or ask for a higher limit. Stopping compute does not free volume capacity or remove repository storage. Snapshot retention also needs room for the next snapshot before old recovery points can be removed.
 
 ## Delete resources
 
-Service and namespace deletion require confirmation. Delete branch services before their parent. Review persistent volumes separately; deleting a service is not a substitute for deciding which data to keep.
+Service and namespace deletion require confirmation. Delete [branch services](services/branches.md) before their parent. Review persistent volumes separately; deleting a service is not a substitute for deciding which data to keep.
 
-To delete a shared namespace, remove its services and volumes first, including snapshots and enabled schedules that block volume deletion. Wait for pending volume destruction to finish. An owner can then delete the namespace in **Settings** by typing its slug. Personal namespaces cannot be deleted this way.
+To delete a shared namespace, follow [Delete the namespace](settings.md#delete-the-namespace). Personal namespaces cannot be deleted this way.

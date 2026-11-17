@@ -21,7 +21,16 @@ module.exports = {
         'services/webhooks',
       ],
     },
-    { type: 'category', label: 'Data and connectivity', items: ['storage', 'snapshots', 'domains-and-networks'] },
+    {
+      type: 'category',
+      label: 'Data and connectivity',
+      items: ['storage', 'snapshots', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
+    },
+    {
+      type: 'category',
+      label: 'Namespace',
+      items: ['activity', 'members', 'settings'],
+    },
     'accounts-and-billing',
     'troubleshooting',
   ],
