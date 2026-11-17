@@ -98,6 +98,9 @@ html {
   --ifm-color-emphasis-300: var(--docs-border);
   --ifm-color-emphasis-600: var(--docs-muted-foreground);
   --ifm-color-emphasis-700: var(--docs-foreground);
+
+  /* Overlay for the docs image zoom popup. Follows the page tokens in both themes. */
+  --docs-zoom-overlay: color-mix(in oklch, var(--docs-background) 88%, var(--docs-foreground));
 }
 
 /* Navigation follows the page surface in both themes. */
@@ -160,6 +163,28 @@ article img,
 [class*='toggleButton'],
 [class*='tagWithCount']::after {
   border-radius: 0 !important;
+}
+
+
+/* Click-to-zoom for markdown screenshots. Logo, navbar, and catalog icons are excluded by the JS selector. */
+.theme-doc-markdown img {
+  cursor: zoom-in;
+}
+
+.theme-doc-markdown .catalog-card img {
+  cursor: inherit;
+}
+
+.medium-zoom-overlay,
+.medium-zoom-image,
+.medium-zoom-image--hidden,
+.medium-zoom-image--opened {
+  border-radius: 0 !important;
+}
+
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: calc(var(--ifm-z-index-fixed) + 100);
 }
 
 

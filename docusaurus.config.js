@@ -29,6 +29,7 @@ const config = {
     }],
   ],
   plugins: ['./plugins/catalog.js', './plugins/robots.js'],
+  clientModules: ['./src/clientModules/imageZoom.js'],
   themeConfig: {
     navbar: {
       title: 'angelcloud / docs',
