@@ -21,7 +21,7 @@ The create form fills port 1411.
 
 ## First run
 
-After create, **Finish setting up Pocket ID** is on the service's [Actions](actions.md) tab. Open the **Open Pocket ID setup** link to `/setup` on the service's public hostname, and create the first administrator in Pocket ID itself.
+After create, **Finish setting up Pocket ID** is on the service's **Actions** tab. Open the **Open Pocket ID setup** link to `/setup` on the service's public hostname, and create the first administrator in Pocket ID itself.
 
 ## Connect from another service
 

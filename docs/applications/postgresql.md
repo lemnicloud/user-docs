@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open a database listener until you set the administrator password. Use **Set admin password** on the service's [Actions](actions.md) tab. It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
+On a fresh volume the process waits and does not open a database listener until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
 
 ![Set admin password step after creating a new PostgreSQL service](/img/applications/postgres-post-install.png)
 
@@ -33,7 +33,7 @@ PostgreSQL listens on all TCP interfaces, on `PORT` or 5432, and on a Unix socke
 
 ## Users and databases
 
-PostgreSQL lets you create users and databases from the service's [Actions](actions.md) tab. **Set admin password** stays there after first run, for later password changes.
+PostgreSQL lets you create users and databases from the service's **Actions** tab. **Set admin password** stays there after first run, for later password changes.
 
 ![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
 

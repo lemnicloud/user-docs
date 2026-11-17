@@ -14,7 +14,7 @@ The directories are created even without a volume; attach one so data survives a
 
 ## First run
 
-After create, use **Create administrator** on the service's [Actions](actions.md) tab. Fields are Email and Password. Generate offers a 20-character password; you can type your own. Copy it before creating the account: the form clears it afterwards.
+After create, use **Create administrator** on the service's **Actions** tab. Fields are Email and Password. Generate offers a 20-character password; you can type your own. Copy it before creating the account: the form clears it afterwards.
 
 An existing email is rejected and its password is not changed. This action does not reset an administrator password. After the account exists, open the service's public URL and sign in.
 

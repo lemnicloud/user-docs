@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open TCP until you set the administrator password. Use **Set admin password** on the service's [Actions](actions.md) tab. It sets or changes the password for the fixed `root` account; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
+On a fresh volume the process waits and does not open TCP until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
 
 The first successful submission initializes the data directory, then starts MariaDB. Skipping the action leaves the service waiting. On an already initialized volume, the same action changes the `root` password without restarting the database and without asking for the old password. Every existing `root` host account gets that password; `root`@`%` is created when needed.
 
@@ -29,7 +29,7 @@ MariaDB listens on `0.0.0.0`, on `PORT` or 3306. Accounts you create from the Ac
 
 ## Users and databases
 
-MariaDB lets you create users and databases from the service's [Actions](actions.md) tab. **Set admin password** stays there after first run, for later password changes.
+MariaDB lets you create users and databases from the service's **Actions** tab. **Set admin password** stays there after first run, for later password changes.
 
 - **Create user** — Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
 
