@@ -10,7 +10,7 @@ PHP, FPM, logging, and OPcache settings from the [PHP runtime](../runtimes/php-8
 
 ## Create a site
 
-1. Set up [MariaDB](mariadb.md) and use its post-install **Set admin password** action.
+1. Set up [MariaDB](mariadb.md) and use **Set admin password** in its Actions tab.
 2. In MariaDB Actions, create a dedicated user with **Create matching database** enabled. Save its password. The account uses host `%`.
 3. Create WordPress on the same private network. Attach a volume at `wp-content`.
 4. Deploy. No WordPress environment variables are required for this step. The service waits before opening HTTP until installation succeeds; skipping setup leaves it waiting.
@@ -33,15 +33,15 @@ The launcher requires a writable mounted content volume; a missing volume direct
 
 ## Actions
 
-- **Connect database** (`site.configure`) — post-install, and later for connection or password changes. Fields: MariaDB service (selector, same namespace and network), Database name, Database username, Database password. The password is never prefilled or returned. Non-secret fields are prefilled on later visits. A failed check keeps the previous working configuration. No redeploy is required. The selector stores a host and port, not a permanent service ID; rename, port, or network changes need a reselection.
-- **Install WordPress** (`site.install`) — post-install. Fields: Site title, Public site address, Username, Email, Password (`password_random`). Disabled once installed.
-- **Your WordPress dashboard** (`dashboard.open`) — post-install message link to `/wp-admin/`.
-- **Site settings** (`site.settings`) — Site title, Tagline, Public site address. Reads current values. Changing the canonical URL does not rewrite stored content links.
-- **Upgrade database** (`database.upgrade`) — no input fields. Runs a database upgrade for this WordPress release when the schema is older. Repeated calls on a current database succeed; a newer schema is never downgraded. Take a matching database backup and content snapshot first. While an upgrade is needed, Apache serves a static HTTP 503 until the action succeeds.
+- **Connect database** — appears after create, and later for connection or password changes. Fields: MariaDB service (selector, same namespace and network), Database name, Database username, Database password. The password is never prefilled or returned. Non-secret fields are prefilled on later visits. A failed check keeps the previous working configuration. No redeploy is required. The selector stores a host and port, not a permanent service ID; rename, port, or network changes need a reselection.
+- **Install WordPress** — appears after create. Fields: Site title, Public site address, Username, Email, Password (you can generate one). Disabled once installed.
+- **Your WordPress dashboard** — appears after create. The **Open dashboard** link opens `/wp-admin/`.
+- **Site settings** — Site title, Tagline, Public site address. Reads current values. Changing the canonical URL does not rewrite stored content links.
+- **Upgrade database** — no input fields. Runs a database upgrade for this WordPress release when the schema is older. Repeated calls on a current database succeed; a newer schema is never downgraded. Take a matching database backup and content snapshot first. While an upgrade is needed, Apache serves a static HTTP 503 until the action succeeds.
 - **Users** table, with row actions:
-  - **Create user** (`user.create`) — Username, Email, Password, Role.
-  - **Change password** (`password.change`) — Username, Password.
-  - **Delete user** (`user.delete`) — Username. Destructive. The last administrator is protected; users who own posts must have content reassigned in WordPress before they can be deleted.
+  - **Create user** — Username, Email, Password, Role.
+  - **Change password** — Username, Password.
+  - **Delete user** — Username. Destructive. The last administrator is protected; users who own posts must have content reassigned in WordPress before they can be deleted.
 
 Passwords may contain quotes and backslashes. Leading or trailing whitespace and line breaks are rejected.
 

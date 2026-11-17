@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## Environment
 
-You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 16 bytes; `openssl rand -base64 32` is a typical way to generate one. The value is immutable after create. `DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db` and can be a `postgresql://` URL instead. A PostgreSQL client is available if you use that.
+You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 16 bytes. The value is immutable after create. `openssl rand -base64 32` is a typical way to generate one. Or just try randomly mashing your keyboard. `DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db` and can be a `postgresql://` URL instead. A PostgreSQL client is available if you use that.
 
 | Variable | Value |
 | --- | --- |
@@ -21,7 +21,7 @@ The create form fills port 1411. The Actions setup probe uses `PORT`, or 1411 if
 
 ## First run
 
-After create, **Finish setting up Pocket ID** appears as a post-install step and stays in [Actions](actions.md). It is a message link to `/setup` on the service's public hostname, not a form. Open it and create the first administrator in Pocket ID itself. Continue in the console only marks the instructions acknowledged; it does not prove Pocket ID is configured. The link is not an Action run and creates no activity event.
+After create, **Finish setting up Pocket ID** appears and stays in [Actions](actions.md). It is a link labelled **Open Pocket ID setup** that opens `/setup` on the service's public hostname, not a form. Open it and create the first administrator in Pocket ID itself. Continue in the console only marks the instructions acknowledged; it does not prove Pocket ID is configured. The link is not an Action run and creates no activity event.
 
 ## Connect from another service
 
@@ -29,7 +29,7 @@ Use the public URL for browser sign-in. Other services on the same [private netw
 
 ## Actions
 
-- **Finish setting up Pocket ID** (`setup.open`) — post-install message that opens `/setup`. There is no invoke body and no password field.
+- **Finish setting up Pocket ID** — appears after create. The **Open Pocket ID setup** link opens `/setup`. There is no form and no password field.
 
 ## Backups and limits
 

@@ -24,7 +24,7 @@ Vaultwarden has no [Actions](actions.md). Configuration happens in the applicati
 
 ## First run
 
-Deploy with a volume at `data`, then open the service's public URL and complete Vaultwarden's own setup there. There is no post-install Action.
+Deploy with a volume at `data`, then open the service's public URL and complete Vaultwarden's own setup there. There is no setup Action after create.
 
 ## Connect from another service
 

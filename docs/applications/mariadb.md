@@ -31,16 +31,16 @@ MariaDB listens on `0.0.0.0`, on `PORT` or 3306. Accounts created through Action
 
 The Actions tab and the [Actions API](actions.md) expose:
 
-- **Set admin password** (`admin.password`) — post-install and later password changes for `root`. Required field: Password (`password_random`).
+- **Set admin password** — available after create, and later for password changes for `root`. Required field: Password (you can generate one).
 - **Users** table, with row actions:
-  - **Create user** (`user.create`) — Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
+  - **Create user** — Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
 
 ![Create user dialog for MariaDB, with Create matching database checked](/img/applications/mariadb-create-user.png)
-  - **Change password** (`password.change`) — Username and Password.
-  - **Delete user** (`user.delete`) — Username. Destructive. Grants for that wildcard-host user are removed; databases and their data are kept.
+  - **Change password** — Username and Password.
+  - **Delete user** — Username. Destructive. Grants for that wildcard-host user are removed; databases and their data are kept.
 - **Databases** table:
-  - **Create database** (`database.create`) — Database name, and an optional username to grant access.
-  - **Delete database** (`database.delete`) — Database name and a confirmation checkbox that all data will be permanently deleted. Destructive. User accounts are kept.
+  - **Create database** — Database name, and an optional username to grant access.
+  - **Delete database** — Database name and a confirmation checkbox that all data will be permanently deleted. Destructive. User accounts are kept.
 
 ## Backups and limits
 

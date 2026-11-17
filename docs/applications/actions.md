@@ -2,7 +2,7 @@
 title: Actions
 ---
 
-Actions are operations an application exposes for setup and administration: setting a database password, creating a user, opening a first-run link, and similar tasks. They are available on application services whose runtime ships a non-empty RPC descriptor. Language runtimes do not have Actions. [Vaultwarden](vaultwarden.md) is an application without Actions.
+Actions are operations an application exposes for setup and administration: setting a database password, creating a user, opening a first-run link, and similar tasks. Language runtimes do not have Actions. [Vaultwarden](vaultwarden.md) is an application without Actions.
 
 Each application's page lists the operations for that application. This page covers the Actions tab, how runs appear in Activity, permissions, and the HTTP API.
 
@@ -10,11 +10,11 @@ Each application's page lists the operations for that application. This page cov
 
 Open a service, then **Actions**, at `/app/ns/<namespace>/services/<service>/actions`.
 
-Visible operations appear as cards. Some cards are forms (text, email, password, generated password, boolean, URL, select, or a service picker such as WordPress's MariaDB field). `type: "message"` cards are links, for example Pocket ID's setup page or the WordPress dashboard; opening a message is not a run and does not write activity.
+Visible actions appear as cards. Some cards are forms (text, email, password, generated password, boolean, URL, select, or a service picker such as WordPress's MariaDB field). Some cards are links, for example **Open Pocket ID setup** or **Open dashboard**; opening a link is not a run and does not write activity.
 
-Operations marked `post_install` also appear right after you create the service, and remain on the Actions tab afterwards. Operations with `read: true` can prefill the form from current values. Password fields are never returned; the API only says whether a password is set.
+Some actions also appear in the setup flow right after you create the service, and remain on the Actions tab afterwards. Some forms can prefill from current values. Password fields are never returned; the API only says whether a password is set.
 
-Hidden operations are not top-level cards. They are table or row actions, such as creating a PostgreSQL user from the Users table.
+Some actions open from a table or a row menu, such as **Create user** on PostgreSQL's Database users table, rather than as their own card.
 
 ![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
 
@@ -40,11 +40,13 @@ All routes are under `/api/services/{id}/...` and require the signed-in PocketBa
 | --- | --- | --- |
 | `GET` | `/api/services/{id}/operations` | Deployed descriptor, plus `descriptor_hash` and `runtime_version` |
 | `POST` | `/api/services/{id}/operations/inspect` | Current application inspection |
-| `POST` | `/api/services/{id}/operations/{operation}/read` | Current form values (`read` operations only). Password values are not returned |
+| `POST` | `/api/services/{id}/operations/{operation}/read` | Current form values, when the action supports it. Password values are not returned |
 | `POST` | `/api/services/{id}/operations/{operation}/invoke` | Start a run. Returns `202` and the run record |
 | `GET` | `/api/services/{id}/operation-runs` | Recent runs (up to 20) |
 | `GET` | `/api/services/{id}/operation-runs/{run}` | One run, for polling |
 | `POST` | `/api/services/{id}/operation-tables/{table}/read` | Table page or a single row |
+
+The `{operation}` path parameter is the action's id from `GET /api/services/{id}/operations`. Use that id; do not hard-code names from these docs.
 
 Invoke body fields:
 
@@ -53,7 +55,7 @@ Invoke body fields:
   "values": {},
   "runtime_version": "",
   "descriptor_hash": "",
-  "request_key": "set-admin-password-1",
+  "request_key": "req-1",
   "context": {
     "table": "",
     "action": "",
@@ -79,10 +81,11 @@ Table reads take `runtime_version`, `descriptor_hash`, and `query`:
 
 ### Example
 
-Replace `$ORIGIN` with your console origin, and `$TOKEN` with the signed-in session token. This sets a PostgreSQL administrator password, then polls the run.
+Replace `$ORIGIN` with your console origin, and `$TOKEN` with the signed-in session token. Take `{operation}` from the `GET /operations` response for the action you want to run, then poll the run.
 
 ```sh
 SERVICE_ID=your-service-id
+OPERATION=  # id from GET /api/services/$SERVICE_ID/operations
 
 desc=$(curl -sS "$ORIGIN/api/services/$SERVICE_ID/operations" \
   -H "Authorization: $TOKEN")
@@ -90,14 +93,14 @@ desc=$(curl -sS "$ORIGIN/api/services/$SERVICE_ID/operations" \
 RUNTIME_VERSION=$(printf '%s' "$desc" | python3 -c 'import json,sys; print(json.load(sys.stdin)["runtime_version"])')
 DESCRIPTOR_HASH=$(printf '%s' "$desc" | python3 -c 'import json,sys; print(json.load(sys.stdin)["descriptor_hash"])')
 
-run=$(curl -sS -X POST "$ORIGIN/api/services/$SERVICE_ID/operations/admin.password/invoke" \
+run=$(curl -sS -X POST "$ORIGIN/api/services/$SERVICE_ID/operations/$OPERATION/invoke" \
   -H "Authorization: $TOKEN" \
   -H "Content-Type: application/json" \
   -d "{
     \"values\": {\"password\": \"...\"},
     \"runtime_version\": \"$RUNTIME_VERSION\",
     \"descriptor_hash\": \"$DESCRIPTOR_HASH\",
-    \"request_key\": \"set-admin-password-1\"
+    \"request_key\": \"req-1\"
   }")
 
 RUN_ID=$(printf '%s' "$run" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')

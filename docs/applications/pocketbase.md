@@ -14,7 +14,7 @@ The directories are created even without a volume; attach one so data survives a
 
 ## First run
 
-After create, **Create administrator** appears as a post-install step and stays in [Actions](actions.md). Fields are Email and Password (`password_random`). Generate offers a 20-character password; you can type your own. Copy it before creating the account: the form clears it afterwards.
+After create, **Create administrator** appears and stays in [Actions](actions.md). Fields are Email and Password. Generate offers a 20-character password; you can type your own. Copy it before creating the account: the form clears it afterwards.
 
 An existing email is rejected and its password is not changed. This action does not reset an administrator password. After the account exists, open the service's public URL and sign in.
 
@@ -24,7 +24,7 @@ The public app is on Traffic at the service address. Other services on the same 
 
 ## Actions
 
-- **Create administrator** (`superuser.create`) — post-install. Required fields: Email, Password. Hidden from no table; it is a top-level card.
+- **Create administrator** — appears after create. Required fields: Email, Password.
 
 There are no other operations in the descriptor.
 
