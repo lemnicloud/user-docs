@@ -12,7 +12,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 On a fresh volume, MariaDB doesn't start until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account. Save the password.
 
-![Set admin password on the MariaDB service's Actions tab](/img/applications/mariadb-admin-password.png)
+![Set admin password after creating a new MariaDB service](/img/applications/mariadb-post-install.png)
 
 If you skip this, the service waits. After the database is running, the same action changes the password without restarting.
 
@@ -30,7 +30,7 @@ MariaDB listens on port 3306. Accounts you create from the Actions tab use host 
 
 MariaDB lets you create users and databases from the service's **Actions** tab. **Set admin password** stays there after first run, for later password changes.
 
-![MariaDB Actions tab with Database users and Databases](/img/applications/mariadb-actions.png)
+![MariaDB Actions tab with Set admin password, Database users, and Databases](/img/applications/mariadb-actions.png)
 
 - **Create user**: Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
 
