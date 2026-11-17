@@ -39,6 +39,18 @@ Useful environment variables:
 
 OPcache is enabled at FPM startup. With the default timestamp check, file changes can take up to 120 seconds to show up unless you restart the service.
 
+## Detecting HTTPS
+
+Traffic reaches your app over plain HTTP, so you can't rely on `$_SERVER['HTTPS']`. Check the `X-Forwarded-Proto` header instead. Put this early, for example at the top of `index.php` or your front controller, or in a file loaded before the framework, so checks like `is_ssl()` pick it up:
+
+```php
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+```
+
+The proxy also sets `X-Forwarded-For` to the client's IP address.
+
 ## Starter
 
 ```php
