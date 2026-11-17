@@ -51,7 +51,7 @@ The console opens the service page. Under **Latest activity** you can follow the
 
 Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with `Hello from angelcloud!`.
 
-![Overview of docs-hello after the first deploy, with status Ready, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
+![Overview of docs-hello, with status Ready, release v2, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
 
 If the deployment fails, open its **Build log** first. [Build and run](../services/build-and-run.md) explains what happens during a deploy, and [Troubleshooting](../troubleshooting.md) covers common errors.
 
