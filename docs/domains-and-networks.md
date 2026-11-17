@@ -27,7 +27,7 @@ Root domains require TXT verification because flattening hides the original CNAM
 
 ### Proxies and HTTPS
 
-CNAME verification requires a directly visible CNAME. When using Cloudflare, choose **CNAME + TXT (Cloudflare Proxy)** and keep the provided TXT record in place. The method tab disappears once the domain is verified. Switching verification methods clears verification until the new record is checked.
+CNAME verification requires a directly visible CNAME. When using Cloudflare, choose **CNAME + TXT (Cloudflare Proxy)** and keep the provided TXT record in place. Switching verification methods clears verification until the new record is checked.
 
 ![docs-demo.lemniskett.moe with CNAME and TXT records, before the domain is ready](/img/networking/root-domain-txt.png)
 

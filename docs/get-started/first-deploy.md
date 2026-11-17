@@ -19,7 +19,7 @@ The **New service** form has five steps for public services: Service, Source, Tr
 
 1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
 2. Keep the starter file. It's a small HTTP server that reads its port from `PORT`.
-3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in. Grey text in an empty field is only a hint and isn't saved.
+3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in.
 4. Choose **Next**.
 
 ![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)

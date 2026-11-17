@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open a database listener until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
+On a fresh volume the process waits and does not open a database listener until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `postgres` role. Save the password.
 
 ![Set admin password step after creating a new PostgreSQL service](/img/applications/postgres-post-install.png)
 
@@ -44,10 +44,10 @@ PostgreSQL lets you create users and databases from the service's **Actions** ta
   - **Delete user** — Username. Destructive. Users who own databases or other objects cannot be deleted.
 - **Databases** table:
   - **Create database** — Database name, optional Owner (an existing user).
-  - **Delete database** — Database name and a confirmation checkbox that all data will be permanently deleted. Destructive. Close active connections first; the owner user is kept.
+  - **Delete database** — Database name. This permanently deletes the data. Close active connections first; the owner user is kept.
 
 ## Backups and limits
 
 Snapshot the volume from [Snapshots](../snapshots.md), or schedule that from [Scheduled jobs](../scheduled-jobs.md). A snapshot of a running database is crash-consistent, not a logical dump. For a restore you attach the snapshot as a new volume.
 
-PostgreSQL identifiers cannot be empty, contain NUL or line breaks, or exceed 63 bytes. Active connections or prepared transactions block deletion; the adapter does not terminate sessions for you.
+Active connections or prepared transactions block deletion. Close them first.

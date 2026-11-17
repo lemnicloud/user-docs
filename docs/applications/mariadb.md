@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open TCP until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
+On a fresh volume the process waits and does not open TCP until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `root` account. Save the password.
 
 The first successful submission initializes the data directory, then starts MariaDB. Skipping the action leaves the service waiting. On an already initialized volume, the same action changes the `root` password without restarting the database and without asking for the old password. Every existing `root` host account gets that password; `root`@`%` is created when needed.
 
@@ -33,7 +33,7 @@ MariaDB lets you create users and databases from the service's **Actions** tab. 
   - **Delete user** — Username. Destructive. Grants for that wildcard-host user are removed; databases and their data are kept.
 - **Databases** table:
   - **Create database** — Database name, and an optional username to grant access.
-  - **Delete database** — Database name and a confirmation checkbox that all data will be permanently deleted. Destructive. User accounts are kept.
+  - **Delete database** — Database name. This permanently deletes the data. User accounts are kept.
 
 ## Backups and limits
 
