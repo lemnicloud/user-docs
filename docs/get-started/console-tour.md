@@ -50,7 +50,7 @@ From left to right:
 
 ## Profile
 
-<!-- screenshot: /app/account — Profile page; name, picture, and time zone, email shown read-only -->
+![Profile page with name, picture, time zone, and a read-only email and handle](/img/get-started/profile.png)
 
 **Profile** holds your name, picture and time zone. Your email and handle are shown but can't be edited here. The time zone is used for the times in **Logs & Monitoring**.
 

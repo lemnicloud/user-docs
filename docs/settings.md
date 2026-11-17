@@ -16,7 +16,7 @@ How credits are charged, what happens at zero or below, and the difference betwe
 
 The namespace slug, display name, and picture used in the sidebar and namespace switcher. A personal namespace uses your account picture; change that on your [profile](get-started/console-tour.md#profile). On a shared namespace, owners and admins can change the workspace picture (an image up to 5 MB).
 
-<!-- screenshot: /app/ns/<ns>/settings — General section on a shared namespace, Change picture dialog open -->
+![Change workspace picture dialog on the Settings page](/img/settings/change-picture.png)
 
 The slug cannot be changed.
 

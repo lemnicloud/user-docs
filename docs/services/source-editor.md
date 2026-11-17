@@ -4,7 +4,7 @@ title: Source editor
 
 Services created from the code editor keep their code in a single file that you edit in the console. The **Source editor** is on the service's **Overview** tab.
 
-<!-- screenshot: /app/ns/<ns>/services/<editor-service> — Overview; Source editor card with its file loaded and no unsaved changes -->
+![Source editor on docs-hello, with the Bun starter file index.ts loaded](/img/services/source-editor.png)
 
 ## Save vs. Save & deploy
 

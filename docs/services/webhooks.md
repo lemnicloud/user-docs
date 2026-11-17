@@ -14,7 +14,7 @@ A webhook redeploys a service whenever its branch is pushed. Webhooks are under 
 4. Copy the **Payload URL** and the **Secret**. The secret is shown only this once.
 5. Add the webhook at your Git host, following the instructions in the dialog, then choose **I've saved it**.
 
-<!-- screenshot: /app/ns/<ns>/services/<repo-service>/settings — "Your GitHub webhook is ready" dialog after Create webhook; blur the secret; use a throwaway webhook -->
+![Your GitHub webhook is ready dialog, with the secret and webhook ID blurred](/img/services/webhook-dialog.png)
 
 ## Set it up at your Git host
 

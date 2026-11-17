@@ -64,7 +64,7 @@ On the **Application** tab, the second step is called **Startup** instead of **S
 
 ## Step 3: Traffic
 
-<!-- screenshot: /app/ns/<ns>/new — Traffic step for a public service; Public HTTP on, primary port filled, Additional ports expanded with one route draft -->
+![Traffic step with a path route draft for /api to my-app](/img/services/new-service-traffic.png)
 
 For your own code and public applications, ports and routes have their own step, separate from Source. Private applications such as PostgreSQL skip this step and keep their internal listener.
 
@@ -80,7 +80,7 @@ When a route targets another service, Destination port is greyed out and locked 
 
 ## Step 4: Resources
 
-<!-- screenshot: /app/ns/<ns>/new — Resources step; New volume selected, private network picker, Ignore requirements visible if a requirement is unmet -->
+![Resources step with persistent storage set to None, no networks, and environment variables](/img/services/new-service-resources.png)
 
 For private applications, Resources is step 3 and Compute is step 4.
 

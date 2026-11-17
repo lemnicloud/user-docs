@@ -22,7 +22,7 @@ When you [create a service](services/create-service.md#private-repositories) fro
 
 An SSH key is required for `ssh://` (and scp-like) repository URLs. You can generate a key pair in the console, or paste your own private key.
 
-<!-- screenshot: /app/ns/<ns>/secrets?kind=git_ssh — after generating an SSH key, public key and fingerprint visible, private key not shown -->
+![New Git over SSH secret, showing the public key and fingerprint](/img/secrets/git-ssh-key.png)
 
 If you generate one, copy the public key and add it as a deploy key in the repository's settings on your Git host. The public key and fingerprint stay visible; the private key can't be read back.
 
@@ -32,7 +32,7 @@ S3 secrets are access keys for apps and tools to reach [volumes](storage.md#use-
 
 The namespace endpoint is listed on the page, of the form `https://<namespace>.<storage-domain>`. After you create a key, the access key id and secret are shown once, together with `AWS_ENDPOINT_URL` and `AWS_REGION=auto`. Copy them immediately.
 
-<!-- screenshot: /app/ns/<ns>/secrets?kind=s3 — one-time S3 key reveal dialog; blur the secret access key, leave the endpoint visible -->
+![S3 key reveal dialog with the access keys blurred and the endpoint visible](/img/secrets/s3-reveal.png)
 
 Turn S3 access on for a volume before the key can reach its objects. Deleting a key revokes access immediately.
 

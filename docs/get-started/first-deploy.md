@@ -9,8 +9,8 @@ The **New service** form has five steps for public services: Service, Source, Tr
 ## 1. Name it and pick a runtime
 
 1. Open **Services** in the sidebar and choose **New service**.
-2. Under **Service identity**, enter a name such as `hello-world`. Use 3 to 50 lowercase letters, digits or dashes. The public address appears under the field. Services can't be renamed later.
-3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime. This guide uses Go, which comes with an editor starter.
+2. Under **Service identity**, enter a name. Use 3 to 50 lowercase letters, digits or dashes. The public address appears under the field. Services can't be renamed later.
+3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime that comes with an editor starter.
 4. Leave **Stay Current** on and choose **Next**.
 
 ![The first step of Create a service, with the Go runtime selected](/img/get-started/new-service-runtime.png)
@@ -18,7 +18,7 @@ The **New service** form has five steps for public services: Service, Source, Tr
 ## 2. Use the starter code
 
 1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
-2. Keep the starter file. For Go it's `main.go`, a small HTTP server that reads its port from `PORT`.
+2. Keep the starter file. It's a small HTTP server that reads its port from `PORT`.
 3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in. Grey text in an empty field is only a hint and isn't saved.
 4. Choose **Next**.
 
@@ -28,9 +28,9 @@ The **New service** form has five steps for public services: Service, Source, Tr
 
 Leave **Public HTTP** on so the service gets a public HTTPS address. Turning it off would create a background worker with no inbound traffic.
 
-**Primary port** is already filled with a free port and exposed to the app as `PORT`, which the Go starter reads. Leave **Additional ports** and **Routes** alone for this walkthrough.
+**Primary port** is already filled with a free port and exposed to the app as `PORT`, which the starter reads. Leave **Additional ports** and **Routes** alone for this walkthrough.
 
-<!-- screenshot: /app/ns/<ns>/new — Traffic step; Public HTTP on, suggested primary port filled, Additional ports collapsed -->
+![Traffic step with Public HTTP on, primary port 3000, and Additional ports collapsed](/img/get-started/first-deploy-traffic.png)
 
 Choose **Next**.
 
@@ -49,9 +49,9 @@ For this service you don't need storage, a network or variables. Leave **Persist
 
 The console opens the service page. Under **Latest activity** you can follow the deployment as it goes from Queued to Checking out, Rolling out and Ready. The build output is under **Build log**.
 
-Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The Go starter answers with `Hello from angelcloud!`.
+Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with `Hello from angelcloud!`.
 
-<!-- screenshot: /app/ns/<ns>/services/<editor-service> — Overview after first deploy; status Ready, Editor source card and Source editor visible -->
+![Overview of docs-hello after the first deploy, with status Ready, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
 
 If the deployment fails, open its **Build log** first. [Build and run](../services/build-and-run.md) explains what happens during a deploy, and [Troubleshooting](../troubleshooting.md) covers common errors.
 
