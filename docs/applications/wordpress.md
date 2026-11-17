@@ -16,7 +16,7 @@ PHP, FPM, logging, and OPcache settings from the [PHP runtime](../runtimes/php-8
 4. Deploy. No WordPress environment variables are required for this step. The service waits before opening HTTP until installation succeeds; skipping setup leaves it waiting.
 5. In **Connect database**, select the MariaDB service and enter the database name, username, and the database password you saved. The selector supplies the private host and port. The action checks the connection before saving it.
 6. In **Install WordPress**, enter the site title, public HTTPS address, and administrator username, email, and password. The address is prefilled from the service URL; edit it for a custom domain. Save the administrator password, then install.
-7. Open the dashboard link and continue. The same actions remain in [Actions](actions.md).
+7. Open the dashboard link and continue. You can come back to these steps later on the service's [Actions](actions.md) tab.
 
 Wrong database credentials, an unrelated or nonempty schema, or a partial installation produce an error. WordPress does not create a MariaDB database or user for you, and it will not delete existing database objects to fix a failed install. Installation uses `--skip-email`; angelcloud does not email credentials. Outbound WordPress mail needs your own mail configuration.
 
@@ -31,11 +31,13 @@ Persistent plugins, themes, media, and languages live on the volume at `/srv/wp-
 
 The launcher requires a writable mounted content volume; a missing volume directory is refused. Theme seeding on first start does not overwrite existing files and does not restore removed defaults later.
 
-## Actions
+## Managing the site
 
-- **Connect database** — appears after create, and later for connection or password changes. Fields: MariaDB service (selector, same namespace and network), Database name, Database username, Database password. The password is never prefilled or returned. Non-secret fields are prefilled on later visits. A failed check keeps the previous working configuration. No redeploy is required. The selector stores a host and port, not a permanent service ID; rename, port, or network changes need a reselection.
-- **Install WordPress** — appears after create. Fields: Site title, Public site address, Username, Email, Password (you can generate one). Disabled once installed.
-- **Your WordPress dashboard** — appears after create. The **Open dashboard** link opens `/wp-admin/`.
+From the service's [Actions](actions.md) tab you can connect the database, install the site, and keep managing it afterwards.
+
+- **Connect database** — also used later for connection or password changes. Fields: MariaDB service (selector, same namespace and network), Database name, Database username, Database password. The password is never prefilled or returned. Non-secret fields are prefilled on later visits. A failed check keeps the previous working configuration. No redeploy is required. The selector stores a host and port, not a permanent service ID; rename, port, or network changes need a reselection.
+- **Install WordPress** — Site title, Public site address, Username, Email, Password (you can generate one). Disabled once installed.
+- **Your WordPress dashboard** — the **Open dashboard** link opens `/wp-admin/`.
 - **Site settings** — Site title, Tagline, Public site address. Reads current values. Changing the canonical URL does not rewrite stored content links.
 - **Upgrade database** — no input fields. Runs a database upgrade for this WordPress release when the schema is older. Repeated calls on a current database succeed; a newer schema is never downgraded. Take a matching database backup and content snapshot first. While an upgrade is needed, Apache serves a static HTTP 503 until the action succeeds.
 - **Users** table, with row actions:

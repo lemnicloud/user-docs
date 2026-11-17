@@ -6,7 +6,7 @@ Vaultwarden is an unofficial Bitwarden-compatible server. This application is th
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. A service with a volume runs one cell.
 
-Vaultwarden has no [Actions](actions.md). Configuration happens in the application itself after you open the public URL.
+Vaultwarden has no [Actions](actions.md) tab. Configure it in the application itself after you open the public URL.
 
 ## What runs
 
@@ -24,7 +24,7 @@ Vaultwarden has no [Actions](actions.md). Configuration happens in the applicati
 
 ## First run
 
-Deploy with a volume at `data`, then open the service's public URL and complete Vaultwarden's own setup there. There is no setup Action after create.
+Deploy with a volume at `data`, then open the service's public URL and complete Vaultwarden's own setup there.
 
 ## Connect from another service
 

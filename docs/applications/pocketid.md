@@ -17,19 +17,15 @@ You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 
 | `TRUST_PROXY` | `true` |
 | `UPLOAD_PATH` | `/srv/data/uploads` |
 
-The create form fills port 1411. The Actions setup probe uses `PORT`, or 1411 if `PORT` is unset.
+The create form fills port 1411.
 
 ## First run
 
-After create, **Finish setting up Pocket ID** appears and stays in [Actions](actions.md). It is a link labelled **Open Pocket ID setup** that opens `/setup` on the service's public hostname, not a form. Open it and create the first administrator in Pocket ID itself. Continue in the console only marks the instructions acknowledged; it does not prove Pocket ID is configured. The link is not an Action run and creates no activity event.
+After create, **Finish setting up Pocket ID** is on the service's [Actions](actions.md) tab. Open the **Open Pocket ID setup** link to `/setup` on the service's public hostname, and create the first administrator in Pocket ID itself.
 
 ## Connect from another service
 
 Use the public URL for browser sign-in. Other services on the same [private network](../domains-and-networks.md#connect-services-privately) can use `<service>.<network>.internal:1411`.
-
-## Actions
-
-- **Finish setting up Pocket ID** — appears after create. The **Open Pocket ID setup** link opens `/setup`. There is no form and no password field.
 
 ## Backups and limits
 

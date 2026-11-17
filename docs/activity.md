@@ -28,4 +28,4 @@ Choose **Load more** for older events, and **Refresh** to reload the current vie
 - **Skipped** describes a scheduled occurrence that did not dispatch. See the [schedule page](scheduled-jobs.md#a-schedules-page) for the run's message.
 - **Outcome unknown** means the API could not establish the result of an interrupted file or storage operation. Inspect the resource before retrying.
 
-Expand **Details** for safe change information, such as an operation key or a run id. Inputs, passwords, and file bodies are not recorded there.
+Expand **Details** for safe change information. Inputs, passwords, and file bodies are not recorded there.

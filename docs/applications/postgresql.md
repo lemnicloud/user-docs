@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume the process waits and does not open a database listener until you set the administrator password. **Set admin password** appears after create and stays in [Actions](actions.md). It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
+On a fresh volume the process waits and does not open a database listener until you set the administrator password. Use **Set admin password** on the service's [Actions](actions.md) tab. It sets or changes the password for the fixed `postgres` role; there is no username field. The password field can generate a 20-character value, or you can type one (8–1024 characters, no NUL or line breaks). Copy it before submitting: the form clears it afterwards.
 
 ![Set admin password step after creating a new PostgreSQL service](/img/applications/postgres-post-install.png)
 
@@ -31,15 +31,13 @@ PostgreSQL listens on all TCP interfaces, on `PORT` or 5432, and on a Unix socke
 | `PGUSER` | `postgres` |
 | `PGDATABASE` | `postgres` |
 
-## Actions
+## Users and databases
 
-The Actions tab and the [Actions API](actions.md) expose:
+PostgreSQL lets you create users and databases from the service's [Actions](actions.md) tab. **Set admin password** stays there after first run, for later password changes.
 
 ![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
 
-- **Set admin password** — available after create, and later for password changes for `postgres`. Required field: Password (you can generate one).
-- **Users** table, with row actions:
-  - **Create user** — Username, Password, and optional **Create matching database**.
+- **Create user** — Username, Password, and optional **Create matching database**.
 
 ![Create user dialog for PostgreSQL, with Create matching database checked](/img/applications/postgres-create-user.png)
   - **Change password** — Username and Password.

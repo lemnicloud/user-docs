@@ -53,7 +53,7 @@ Entries labelled "Environment variables changed" come from saving the **Environm
 
 The service's run-time variables and the variables the platform sets for you. See [Environment and secrets](environment.md).
 
-Some packaged applications also have an **Actions** tab for management operations; that will be documented separately.
+Some applications also have an **Actions** tab, where you manage that app — for example setting a password or creating a user. See [Actions](/applications/actions/) and the application's page.
 
 ## Shell
 
