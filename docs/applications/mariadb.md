@@ -2,7 +2,7 @@
 title: MariaDB
 ---
 
-MariaDB 11.8 is a private relational database. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 3306.
+MariaDB 11.8 is an open source relational database and a drop-in replacement for MySQL. Apps, drivers, and tools built for MySQL, such as WordPress, work with it unchanged.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Data files go in `/srv/data/mysql`. A service with a volume runs one cell.
 
@@ -14,7 +14,7 @@ The first successful submission initializes the data directory, then starts Mari
 
 ## Connect from another service
 
-Put both services on the same private network. The hostname is `<service>.<network>.internal`. If the database service is `database` on network `backend`:
+MariaDB has no public address. Other services reach it over a [private network](../domains-and-networks.md#connect-services-privately), so put both services on the same one. The hostname is `<service>.<network>.internal`. If the database service is `database` on network `backend`:
 
 ```text
 mysql://root:PASSWORD@database.backend.internal:3306/mysql

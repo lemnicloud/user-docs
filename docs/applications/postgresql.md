@@ -2,7 +2,7 @@
 title: PostgreSQL
 ---
 
-PostgreSQL 18 is a private object-relational database. It has no public address. Other services reach it on a [private network](../domains-and-networks.md#connect-services-privately) at port 5432, for example `database.backend.internal:5432`.
+PostgreSQL 18 is an open source relational database known for reliability, standards compliance, and features like JSON, full-text search, and extensions. It's a solid default for most applications.
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `data`, which is mounted at `/srv/data`. Cluster files go in `PGDATA`, which defaults to `/srv/data/pgdata`. A service with a volume runs one cell.
 
@@ -16,7 +16,7 @@ The first successful submission initializes the cluster, then starts PostgreSQL.
 
 ## Connect from another service
 
-Put both services on the same private network. The hostname is `<service>.<network>.internal`. If the database service is `database` on network `backend`:
+PostgreSQL has no public address. Other services reach it over a [private network](../domains-and-networks.md#connect-services-privately), so put both services on the same one. The hostname is `<service>.<network>.internal`. If the database service is `database` on network `backend`:
 
 ```text
 postgres://postgres:PASSWORD@database.backend.internal:5432/postgres
