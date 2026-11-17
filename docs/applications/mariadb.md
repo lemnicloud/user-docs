@@ -48,13 +48,3 @@ Snapshot the volume from [Snapshots](../snapshots.md), or schedule that from [Sc
 ## Good to know
 
 Recreating a deleted user name may restore access for previously granted accounts.
-
-## WordPress
-
-To prepare MariaDB for [WordPress](wordpress.md):
-
-1. Use **Set admin password** on the service's **Actions** tab.
-2. Create a user with **Create matching database** enabled. Save the password.
-3. Put MariaDB and WordPress on the same [private network](../domains-and-networks.md#connect-services-privately).
-
-Then continue on the [WordPress](wordpress.md) page to connect the database and install the site.
