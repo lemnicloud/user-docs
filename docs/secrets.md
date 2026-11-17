@@ -2,9 +2,9 @@
 title: Secrets
 ---
 
-The **Secrets** page at `/app/ns/<namespace>/secrets` holds credentials the platform uses on your behalf: Git access for private repositories, and S3 keys for volume access. Values are encrypted and can't be read back after you save them.
+The **Secrets** page at `/app/ns/<namespace>/secrets` holds only git clone credentials, and S3 credentials for backups and snapshots storage. Values are encrypted and can't be read back after you save them.
 
-These are not the [environment variables](services/environment.md) your service's code reads. A Git or S3 secret never appears in the service's environment.
+These are not for application or runtime credentials, and they never appear in a service's environment. For values your code reads, use [environment variables](services/environment.md).
 
 Namespace writers (owners, admins, and developers) can create, replace, and delete secrets. Viewers can see names and metadata, but not change them.
 
@@ -28,7 +28,7 @@ If you generate one, copy the public key and add it as a deploy key in the repos
 
 ## S3
 
-S3 secrets are access keys for apps and tools to reach [volumes](storage.md#use-an-s3-client) in this namespace. This group is shown when S3 is available on the platform.
+S3 secrets are access keys for backups and snapshots storage, used with an [S3 client](storage.md#use-an-s3-client) to reach volumes in this namespace. This group is shown when S3 is available on the platform.
 
 The namespace endpoint is listed on the page, of the form `https://<namespace>.<storage-domain>`. After you create a key, the access key id and secret are shown once, together with `AWS_ENDPOINT_URL` and `AWS_REGION=auto`. Copy them immediately.
 

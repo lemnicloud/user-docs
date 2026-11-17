@@ -56,4 +56,4 @@ You can't define your own variables named `PORT`, `HOME`, `USER`, `LOGNAME`, `SH
 
 ## Namespace secrets are something else
 
-The [Secrets](../secrets.md) page in the sidebar holds Git and S3 credentials that the platform uses to clone repositories and access storage. Your application never sees them. For values your code reads, use the variables on this page.
+The [Secrets](../secrets.md) page holds only git clone credentials, and S3 credentials for backups and snapshots storage. Your application never sees them. For values your code reads, use the variables on this page.

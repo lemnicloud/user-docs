@@ -33,7 +33,7 @@ Don't put a username, password or token in the URL. The form rejects it; use cre
 
 #### Private repositories
 
-Credentials are stored as namespace secrets and can be reused by other services.
+Credentials are stored as git clone secrets on the [Secrets](../secrets.md) page and can be reused by other services.
 
 - HTTPS: choose **New** next to **Credentials** and enter a username and access token from your Git host.
 - SSH: an SSH key is required. Choose **New key** to generate one, then add the public key it shows as a deploy key in your repository settings.

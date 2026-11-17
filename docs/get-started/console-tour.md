@@ -20,7 +20,7 @@ Everything in the sidebar belongs to the current namespace.
 | Storage | Storage usage, the repositories and build caches your services use, and volumes. |
 | Scheduled jobs | Recurring tasks, such as automatic volume snapshots. See [Scheduled jobs](../scheduled-jobs.md). |
 | Networks | Private networks that let services talk to each other by name. |
-| Secrets | Git and S3 credentials the platform uses on your behalf. See [Secrets](../secrets.md). |
+| Secrets | Git clone credentials, and S3 credentials for backups and snapshots storage. See [Secrets](../secrets.md). |
 | Activity | Who changed resources, API outcomes, automatic runtime upgrades, and scheduled actions. See [Activity](../activity.md). |
 | Members | People with access and their roles. Only shown for shared namespaces. See [Members](../members.md). |
 | Settings | Balance, namespace details, resource limits and deleting the namespace. See [Settings](../settings.md). |
