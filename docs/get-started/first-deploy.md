@@ -20,16 +20,25 @@ The **New service** form has five steps for public services: Service, Source, Tr
 1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
 2. Keep the starter file. For Go it's `main.go`, a small HTTP server that reads its port from `PORT`.
 3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in. Grey text in an empty field is only a hint and isn't saved.
-4. **Port** already has a random free port. Keep it.
-5. Choose **Next**.
+4. Choose **Next**.
 
 ![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)
 
-## 3. Skip the extras
+## 3. Set up traffic
+
+Leave **Public HTTP** on so the service gets a public HTTPS address. Turning it off would create a background worker with no inbound traffic.
+
+**Primary port** is already filled with a free port and exposed to the app as `PORT`, which the Go starter reads. Leave **Additional ports** and **Routes** alone for this walkthrough.
+
+<!-- screenshot: /app/ns/<ns>/new — Traffic step; Public HTTP on, suggested primary port filled, Additional ports collapsed -->
+
+Choose **Next**.
+
+## 4. Skip the extras
 
 For this service you don't need storage, a network or variables. Leave **Persistent storage** on **None** and **Private network** empty. If the runtime lists required variables under **Environment variables**, fill them in. Choose **Next**.
 
-## 4. Choose a size and deploy
+## 5. Choose a size and deploy
 
 1. Pick a **Model**. The smallest tier that fits the runtime is selected, which is enough here.
 2. Keep one cell.
@@ -42,7 +51,7 @@ The console opens the service page. Under **Latest activity** you can follow the
 
 Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The Go starter answers with `Hello from angelcloud!`.
 
-<!-- screenshot: first-deploy-overview — /app/ns/<ns>/services/<new editor service>/overview, status Ready, Editor source card and Source editor visible -->
+<!-- screenshot: /app/ns/<ns>/services/<editor-service> — Overview after first deploy; status Ready, Editor source card and Source editor visible -->
 
 If the deployment fails, open its **Build log** first. [Build and run](../services/build-and-run.md) explains what happens during a deploy, and [Troubleshooting](../troubleshooting.md) covers common errors.
 

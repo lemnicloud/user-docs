@@ -2,7 +2,7 @@
 title: Deploy on push
 ---
 
-A webhook redeploys a service whenever its branch is pushed. Webhooks are under **Settings > Automatic deploys > Webhooks** and are available for services built from a Git repository, including branch services. Each service has its own webhooks, so a branch needs its own to deploy on push.
+A webhook redeploys a service whenever its branch is pushed. Webhooks are under **Settings > Automatic deploys > Webhooks** and are available for services built from a Git repository, including branch services. Each service has its own webhooks, so a branch needs its own to deploy on push. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have webhooks.
 
 ![Automatic deploys card with Stay Current and an empty Webhooks list](/img/services/webhooks.png)
 
@@ -14,7 +14,7 @@ A webhook redeploys a service whenever its branch is pushed. Webhooks are under 
 4. Copy the **Payload URL** and the **Secret**. The secret is shown only this once.
 5. Add the webhook at your Git host, following the instructions in the dialog, then choose **I've saved it**.
 
-<!-- screenshot: webhook-dialog — the "Your GitHub webhook is ready" dialog after Create webhook on a repository service; needs a throwaway webhook, and the secret must be blurred -->
+<!-- screenshot: /app/ns/<ns>/services/<repo-service>/settings — "Your GitHub webhook is ready" dialog after Create webhook; blur the secret; use a throwaway webhook -->
 
 ## Set it up at your Git host
 

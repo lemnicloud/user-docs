@@ -53,6 +53,8 @@ Entries labelled "Environment variables changed" come from saving the **Environm
 
 The service's run-time variables and the variables the platform sets for you. See [Environment and secrets](environment.md).
 
+Some packaged applications also have an **Actions** tab for management operations; that will be documented separately.
+
 ## Shell
 
 ![Shell tab before connecting, with the Connect button](/img/services/service-shell.png)
@@ -67,11 +69,13 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 
 ## Traffic
 
+<!-- screenshot: /app/ns/<ns>/services/<web-service>/traffic — Traffic tab; Ports, numbered Routes cards, default-route panel, and Public traffic profiles including Anubis, CrowdSec, or AppSec if offered -->
+
 Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
 
 - **Ports:** edit the primary port (`PORT`) or expand Additional ports to configure up to nine stable slots (`ADDITIONAL_PORT_1`–`ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
 - **Routes:** numbered path cards use the same layout as service creation: match → service → port, with exact/prefix and strip-path summaries. New rules can target this service’s additional ports or another web service’s primary port in the same namespace. The default-route panel shows where unmatched requests go. Use **Add route** to configure a rule and the remove button to delete one.
-- **Public traffic:** choose from the HTTP protection profiles configured by your operator, such as CrowdSec IP protection and AppSec request inspection. Each card shows whether the serving edges support it. Choosing another profile of the same kind replaces the current choice. Unavailable selections can be removed; only namespace writers can change selections.
+- **Public traffic:** choose from the HTTP protection profiles configured by your operator, such as CrowdSec IP protection, AppSec request inspection, and Anubis bot protection. Each card shows whether the serving edges support it. Choosing another profile of the same kind replaces the current choice. Unavailable selections can be removed; only namespace writers can change selections.
 
 Route and middleware changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).
 

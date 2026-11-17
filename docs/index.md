@@ -3,7 +3,7 @@ slug: /
 title: Introduction
 ---
 
-angelcloud runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and the we builds it, starts it and puts it behind HTTPS.
+angelcloud runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and angelcloud builds it, starts it and puts it behind HTTPS.
 
 These docs assume you know your way around Git, environment variables, builds and ports. They explain the parts that are specific to angelcloud.
 
@@ -23,7 +23,7 @@ A service is one thing you deploy. Its type depends on its port:
 
 ### Runtime and application
 
-A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. More runtimes and applications coming soon™.
+A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. More runtimes and applications can be added over time.
 
 ### Cell
 

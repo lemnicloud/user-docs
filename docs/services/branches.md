@@ -4,7 +4,7 @@ title: Branch services
 
 A branch service deploys another Git branch of a repository service as a service of its own, for example `api-staging` next to `api`. It has its own cells, variables, volumes, address and costs, and stays until you delete it. It's not a temporary preview.
 
-Only services built from a Git repository can have branches, and a branch can't have branches of its own.
+Only services built from a Git repository can have branches, and a branch can't have branches of its own. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have branches.
 
 ## Create a branch
 

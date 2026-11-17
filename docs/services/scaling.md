@@ -28,6 +28,8 @@ If the balance drops below zero, services on paid tiers show the status Below ze
 
 ## Automatic runtime updates
 
+<!-- screenshot: /app/ns/<ns>/services/<service>/settings — Automatic deploys card with Stay Current on, and the locked tooltip if the administrator requires it -->
+
 **Stay Current**, under **Settings > Automatic deploys**, redeploys a service when a newer version of its runtime is available. It rebuilds the code that's currently deployed; it doesn't pull new commits from your branch.
 
 - It's on by default. If the switch is locked, your administrator requires it.

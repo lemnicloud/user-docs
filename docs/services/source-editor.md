@@ -4,7 +4,7 @@ title: Source editor
 
 Services created from the code editor keep their code in a single file that you edit in the console. The **Source editor** is on the service's **Overview** tab.
 
-<!-- screenshot: source-editor — /app/ns/<ns>/services/<editor service>/overview, Source editor card with its file loaded, no unsaved changes -->
+<!-- screenshot: /app/ns/<ns>/services/<editor-service> — Overview; Source editor card with its file loaded and no unsaved changes -->
 
 ## Save vs. Save & deploy
 

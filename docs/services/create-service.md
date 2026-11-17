@@ -59,11 +59,12 @@ These fields apply to both repository and editor sources:
 
 ### From a ready-to-use application
 
-On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
-
+On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step. 
 ![The Application tab with PocketBase selected](/img/services/new-service-application.png)
 
 ## Step 3: Traffic
+
+<!-- screenshot: /app/ns/<ns>/new — Traffic step for a public service; Public HTTP on, primary port filled, Additional ports expanded with one route draft -->
 
 For your own code and public applications, ports and routes have their own step, separate from Source. Private applications such as PostgreSQL skip this step and keep their internal listener.
 
@@ -78,6 +79,8 @@ The Public HTTP switch chooses whether your own code runs as a web service or wo
 When a route targets another service, Destination port is greyed out and locked to primary, with an explanation. Only this service’s additional ports are offered; primary remains the default for unmatched paths.
 
 ## Step 4: Resources
+
+<!-- screenshot: /app/ns/<ns>/new — Resources step; New volume selected, private network picker, Ignore requirements visible if a requirement is unmet -->
 
 For private applications, Resources is step 3 and Compute is step 4.
 
