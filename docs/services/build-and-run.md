@@ -8,7 +8,7 @@ Every deploy goes through the same three stages, which match the numbered parts 
 2. Build: your build script runs, if you have one.
 3. Run: cells start with your start command and are put behind the load balancer once they're up.
 
-Changes to the workflow are saved with **Save workflow** and take effect on the next deploy. They don't touch what's running.
+Changes to the workflow take effect on the next deploy. They don't touch what's running.
 
 ## Ports and service types
 

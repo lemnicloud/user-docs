@@ -31,7 +31,7 @@ Some runtimes and applications require certain variables. These are listed first
 
 ## Build variables
 
-Use build variables for values only the build needs, such as a token for a private package registry. They're edited in **Settings > Deployment workflow**, saved with **Save workflow**, and used from the next build on. Saving them doesn't rebuild what's running.
+Use build variables for values only the build needs, such as a token for a private package registry. They're edited in **Settings > Deployment workflow**, and are used from the next build on. Saving them doesn't rebuild what's running.
 
 A build can still copy a value into its output, for example when a frontend bundler inlines environment variables. Don't put secrets in variables that end up in client-side code.
 

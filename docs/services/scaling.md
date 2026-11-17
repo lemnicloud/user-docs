@@ -2,7 +2,7 @@
 title: Scaling
 ---
 
-Scaling is under **Settings > Compute & scale**. Unlike the deployment workflow, changes here apply immediately when you choose **Apply scaling**. **Reset** throws away changes you haven't applied.
+Scaling is under **Settings > Compute & scale**. **Reset** throws away changes you haven't applied.
 
 ## Tiers
 

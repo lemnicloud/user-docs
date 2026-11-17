@@ -86,7 +86,7 @@ Route and middleware changes apply without redeploying. See [Ports and service t
 | Section | What it does | More |
 | --- | --- | --- |
 | Deployment workflow | Repository, branch, build script, build variables and start command. Applies on the next deploy. | [Build and run](build-and-run.md) |
-| Compute & scale | Tier and number of running cells. Applies immediately. | [Scaling](scaling.md) |
+| Compute & scale | Tier and number of running cells. | [Scaling](scaling.md) |
 | Automatic deploys | **Stay Current** and webhooks. | [Scaling](scaling.md#automatic-runtime-updates), [Webhooks](webhooks.md) |
 | Persistent storage | Attach, detach and browse volumes. | [Storage](../storage.md) |
 | Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |
