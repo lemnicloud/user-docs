@@ -44,4 +44,4 @@ class Handler(BaseHTTPRequestHandler):
 HTTPServer(("0.0.0.0", int(os.getenv("PORT", 8080))), Handler).serve_forever()
 ```
 
-Bind `0.0.0.0`, not localhost, so Traffic can reach the process. Keep credentials in [secrets](../secrets.md). Add a [volume](../storage.md) only if you need files to persist.
+Bind `0.0.0.0`, not localhost, so Traffic can reach the process. Keep credentials in the service's [environment](../services/environment.md). Add a [volume](../storage.md) only if you need files to persist.

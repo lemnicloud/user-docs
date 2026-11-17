@@ -60,4 +60,4 @@ header('Content-Type: text/plain; charset=UTF-8');
 echo "Hello from angelcloud!";
 ```
 
-Put public assets in the document root, typically `/srv`. Use [secrets](../secrets.md) for database credentials and [storage](../storage.md) if uploads or other files need to survive a deploy.
+Put public assets in the document root, typically `/srv`. Put database credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if uploads or other files need to survive a deploy.

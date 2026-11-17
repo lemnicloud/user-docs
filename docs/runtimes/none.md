@@ -20,7 +20,7 @@ The editor holds a single file of up to 512 KB, so a binary almost always belong
 
 The default service port is 3000, and `PORT` is set to it if you leave a port on the service. The bundled starter does not listen on a port; it is only a loop that prints a line. If your process is an HTTP server, bind `0.0.0.0` and read `PORT`.
 
-The runtime sets no extra environment variables. Use [secrets](../secrets.md) for credentials and [storage](../storage.md) if files need to persist.
+The runtime sets no extra environment variables. Put credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if files need to persist.
 
 ## Starter
 

@@ -79,4 +79,4 @@ func main() {
 }
 ```
 
-If you change the listen port in code, set the service port to the same value so Traffic can reach it. Use [secrets](../secrets.md) for credentials, and [storage](../storage.md) if the process needs a volume.
+If you change the listen port in code, set the service port to the same value so Traffic can reach it. Put credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if the process needs a volume.

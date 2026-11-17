@@ -43,4 +43,4 @@ const server = Bun.serve({
 console.log(`Server running at ${server.url}`);
 ```
 
-Keep the hostname at `0.0.0.0` so Traffic can reach the process. Use [secrets](../secrets.md) for credentials, and [storage](../storage.md) if you need a volume.
+Keep the hostname at `0.0.0.0` so Traffic can reach the process. Put credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if you need a volume.

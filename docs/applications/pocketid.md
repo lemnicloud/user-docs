@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## Environment
 
-Set variables in the service's environment and [secrets](../secrets.md). Put sensitive values in secrets.
+Set variables in the service's [environment](../services/environment.md). Turn on the lock switch for sensitive values.
 
 You must set `ENCRYPTION_KEY` as a secret. It must be at least 16 bytes. The value is immutable after create. `openssl rand -base64 32` is a typical way to generate one. Or just try randomly mashing your keyboard. `DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db` and can be a `postgresql://` or `postgres://` URL instead. If the URL includes credentials, store it as a secret. A PostgreSQL client is available if you use that.
 
@@ -42,7 +42,7 @@ Signups, email, and other Application Configuration settings are stored in the d
 | `ALLOW_USER_SIGNUPS` | `disabled` (default), `withToken` for signup links, or `open` |
 | `SMTP_HOST`, `SMTP_PORT` | SMTP server |
 | `SMTP_FROM` | Sender address, such as `id@example.com` |
-| `SMTP_USER`, `SMTP_PASSWORD` | SMTP credentials. Put `SMTP_PASSWORD` in secrets. |
+| `SMTP_USER`, `SMTP_PASSWORD` | SMTP credentials. Turn on the lock switch for `SMTP_PASSWORD`. |
 | `SMTP_TLS` | `none` (default), `starttls`, or `tls` |
 | `EMAIL_VERIFICATION_ENABLED` | `false` by default. When `true`, users get a link to verify their address when they sign up or change it. |
 

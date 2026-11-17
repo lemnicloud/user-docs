@@ -20,11 +20,11 @@ Vaultwarden listens on all interfaces, on port 8080 by default. The service port
 | `WEB_VAULT_FOLDER` | `/usr/local/share/web-vault` |
 | `PORT` / `ROCKET_PORT` | service port, or 8080 if `PORT` is unset |
 
-`DATABASE_URL` is a required environment field with that SQLite default. A PostgreSQL client is available if you point it at a PostgreSQL service instead. If the URL includes credentials, store it as a [secret](../secrets.md).
+`DATABASE_URL` is a required environment field with that SQLite default. A PostgreSQL client is available if you point it at a PostgreSQL service instead. If the URL includes credentials, turn on the lock switch.
 
 ## Environment
 
-Set variables in the service's environment and [secrets](../secrets.md). Put sensitive values in secrets.
+Set variables in the service's [environment](../services/environment.md). Turn on the lock switch for sensitive values.
 
 The full list, with comments, is Vaultwarden's [`.env.template`](https://github.com/dani-garcia/vaultwarden/blob/main/.env.template). Most of these settings are overridden if you later change them in the admin interface; those overrides are stored in `DATA_FOLDER/config.json`.
 
@@ -37,9 +37,9 @@ The full list, with comments, is Vaultwarden's [`.env.template`](https://github.
 | `SIGNUPS_VERIFY` | `false` by default. When `true`, new users must verify their email. Needs SMTP. |
 | `SIGNUPS_DOMAINS_WHITELIST` | Comma-separated domains that can still register when `SIGNUPS_ALLOWED` is `false`. |
 | `INVITATIONS_ALLOWED` | `true` by default. When `true`, organization admins can invite users even if signups are disabled. |
-| `ADMIN_TOKEN` | Token for the admin interface. If unset, the admin panel is disabled. Prefer an Argon2 PHC string. Put it in secrets. |
+| `ADMIN_TOKEN` | Token for the admin interface. If unset, the admin panel is disabled. Prefer an Argon2 PHC string. Turn on the lock switch. |
 | `SMTP_HOST`, `SMTP_FROM` | Set `SMTP_FROM` and either `SMTP_HOST` or `USE_SENDMAIL` to enable mail. Also set `DOMAIN`. |
-| `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. If you set `SMTP_USERNAME`, `SMTP_PASSWORD` is required. Put the password in secrets. |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. If you set `SMTP_USERNAME`, `SMTP_PASSWORD` is required. Turn on the lock switch for the password. |
 | `SMTP_SECURITY` | `starttls` (default, port 587), `force_tls` (port 465), or `off` (port 25). |
 | `SMTP_PORT` | Override the default port for the chosen `SMTP_SECURITY`. |
 | `LOG_LEVEL` | `trace`, `debug`, `info` (default), `warn`, `error`, or `off`. |

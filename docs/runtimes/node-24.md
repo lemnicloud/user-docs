@@ -40,4 +40,4 @@ server.listen(port, '0.0.0.0', () => {
 });
 ```
 
-Always bind `0.0.0.0`, not `127.0.0.1`, or Traffic cannot reach the process. Keep credentials in [secrets](../secrets.md). Add a [volume](../storage.md) only if the app needs persistent files.
+Always bind `0.0.0.0`, not `127.0.0.1`, or Traffic cannot reach the process. Keep credentials in the service's [environment](../services/environment.md). Add a [volume](../storage.md) only if the app needs persistent files.
