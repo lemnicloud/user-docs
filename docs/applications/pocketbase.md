@@ -8,7 +8,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## What runs
 
-`angelcloud-pocketbase` requires `PORT` to be set (the create form fills 8090). It creates `/srv/data/pb_data`, `/srv/data/pb_hooks`, and `/srv/data/pb_public` if they are missing, then serves on `0.0.0.0:$PORT`.
+PocketBase listens on port 8090 by default. It creates `/srv/data/pb_data`, `/srv/data/pb_hooks`, and `/srv/data/pb_public` if they are missing, and listens on all interfaces.
 
 The directories are created even without a volume; attach one so data survives a new cell.
 

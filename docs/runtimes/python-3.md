@@ -2,7 +2,7 @@
 title: Python 3
 ---
 
-The Python 3 runtime is Python 3.14. Wrappers expose `python3` / `python3.14` and `pip3` / `pip3.14`. `python3` uses `/srv/.venv` when that virtualenv exists, otherwise the runtime's Python. `pip3` creates the virtualenv the first time it is missing, then runs that environment's pip.
+The Python 3 runtime is Python 3.14. Use `python3` / `python3.14` and `pip3` / `pip3.14`. `python3` uses `/srv/.venv` when that virtualenv exists, otherwise the runtime's Python. `pip3` creates the virtualenv the first time it is missing, then runs that environment's pip.
 
 ## Build and start
 
@@ -16,7 +16,7 @@ The start command, in both the editor and a typical repository, is `python3 main
 
 ## Port and environment
 
-The create form suggests port 3000 and sets `PORT`. The starter binds `0.0.0.0` and reads `PORT`, falling back to 8080 if it is unset. The runtime also sets `PYTHONUNBUFFERED=1` and puts `/srv/.venv/bin` first on `PATH`.
+The default service port is 3000, and `PORT` is set to it. The starter binds `0.0.0.0` and reads `PORT`, falling back to 8080 if it is unset. The runtime also sets `PYTHONUNBUFFERED=1` and puts `/srv/.venv/bin` first on `PATH`.
 
 | Variable | Value |
 | --- | --- |

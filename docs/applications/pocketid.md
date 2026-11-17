@@ -17,7 +17,7 @@ You must set `ENCRYPTION_KEY` as a [secret](../secrets.md). It must be at least 
 | `TRUST_PROXY` | `true` |
 | `UPLOAD_PATH` | `/srv/data/uploads` |
 
-The create form fills port 1411.
+Pocket ID listens on port 1411 by default.
 
 ## First run
 

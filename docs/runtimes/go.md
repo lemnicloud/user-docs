@@ -4,7 +4,7 @@ title: Go
 
 Go is an open source language for networked services. This runtime provides the latest Go.
 
-The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default, and the create form prefills the example build script. Each cell needs at least 0.5 vCPU and 512 MB of memory.
+The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default. Each cell needs at least 0.5 vCPU and 512 MB of memory.
 
 ## Build and start
 
@@ -21,7 +21,7 @@ See [Build and run](../services/build-and-run.md) for how the build script and s
 
 ## Port and environment
 
-The create form suggests port 3000 and the platform sets `PORT` to the service port. The starter listens on `PORT`, or 8080 if `PORT` is unset:
+The default service port is 3000, and `PORT` is set to it. The starter listens on `PORT`, or 8080 if `PORT` is unset:
 
 ```go
 port := os.Getenv("PORT")

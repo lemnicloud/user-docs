@@ -6,7 +6,7 @@ WordPress 7.1.4 runs on the PHP 8.5 / Apache 2.4 runtime, with WP-CLI 2.12.0. It
 
 Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `wp-content`, mounted at `/srv/wp-content`. The form warns if a MariaDB service is missing from the network.
 
-PHP, FPM, logging, and OPcache settings from the [PHP runtime](../runtimes/php-8-apache.md) apply, including the 120-second OPcache timestamp-check default. The WordPress launcher is `angelcloud-wordpress`. Apache's document root is the read-only core at `/usr/local/share/wordpress`; `wp-content` is a symlink to the volume.
+PHP, FPM, logging, and OPcache settings from the [PHP runtime](../runtimes/php-8-apache.md) apply, including the 120-second OPcache timestamp-check default. Apache's document root is the read-only core at `/usr/local/share/wordpress`; `wp-content` is a symlink to the volume.
 
 ## Create a site
 
@@ -29,7 +29,7 @@ Wrong database credentials, an unrelated or nonempty schema, or a partial instal
 
 Persistent plugins, themes, media, and languages live on the volume at `/srv/wp-content`. Connection settings, the canonical URL, and keys/salts are stored in `/srv/wp-content/.angelcloud-wordpress.json` (mode 0600), written by the setup Action. Include that file in a content backup alongside the matching database backup; it contains private secrets.
 
-The launcher requires a writable mounted content volume; a missing volume directory is refused. Theme seeding on first start does not overwrite existing files and does not restore removed defaults later.
+A writable volume must be mounted at `wp-content`; a missing volume directory is refused. Theme seeding on first start does not overwrite existing files and does not restore removed defaults later.
 
 ## Managing the site
 

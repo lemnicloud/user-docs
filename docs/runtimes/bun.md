@@ -17,7 +17,7 @@ See [Build and run](../services/build-and-run.md) and the [source editor](../ser
 
 ## Port and environment
 
-The create form suggests port 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset.
+The default service port is 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset.
 
 ## Starter
 

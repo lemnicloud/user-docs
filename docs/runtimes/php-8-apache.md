@@ -4,7 +4,7 @@ title: PHP
 
 The PHP runtime serves your application with Apache 2.4 and PHP-FPM 8.5. It includes common extensions such as mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, and imagick.
 
-The start command is `angelcloud-php-apache <docroot>`. The document root is resolved against the service's working directory. A typical value, and the editor default, is `angelcloud-php-apache /srv`. The editor starter file is `index.php`.
+Apache serves the document root of your service. In the editor that is `/srv`, and the starter file is `index.php`.
 
 ## Build and start
 
@@ -20,9 +20,9 @@ See [Build and run](../services/build-and-run.md) and the [source editor](../ser
 
 ## Port and environment
 
-`PORT` is required. The launcher exits if it is unset, not a number in 1–65535, or below 1024: the process runs as an unprivileged user and cannot bind a privileged port. The create form still suggests 3000. Apache listens on that port on all interfaces (`Listen $PORT` and `<VirtualHost *:$PORT>`).
+Apache listens on the service port, on all interfaces. The default port is 3000. The port must be 1024 or higher; the process cannot bind a privileged port.
 
-Useful variables the launcher reads:
+Useful environment variables:
 
 | Variable | Default |
 | --- | --- |
@@ -48,4 +48,4 @@ header('Content-Type: text/plain; charset=UTF-8');
 echo "Hello from angelcloud!";
 ```
 
-Put public assets in the document root you pass to `angelcloud-php-apache`. Use [secrets](../secrets.md) for database credentials and [storage](../storage.md) if uploads or other files need to survive a deploy.
+Put public assets in the document root, typically `/srv`. Use [secrets](../secrets.md) for database credentials and [storage](../storage.md) if uploads or other files need to survive a deploy.

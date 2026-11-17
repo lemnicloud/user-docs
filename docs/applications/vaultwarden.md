@@ -10,7 +10,7 @@ Vaultwarden has no **Actions** tab. Configure it in the application itself after
 
 ## What runs
 
-`angelcloud-vaultwarden` sets `ROCKET_ADDRESS` to `0.0.0.0` and `ROCKET_PORT` from `PORT`. If `PORT` is unset, the port is 8080.
+Vaultwarden listens on all interfaces, on port 8080 by default. The service port is passed through as `PORT` and `ROCKET_PORT`.
 
 | Variable | Value |
 | --- | --- |

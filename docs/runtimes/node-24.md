@@ -16,7 +16,7 @@ npm install
 
 ## Port and environment
 
-The create form suggests port 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset. The runtime also sets `NODE_REPL_HISTORY` to an empty string so the process does not write a REPL history file.
+The default service port is 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset. The runtime also sets `NODE_REPL_HISTORY` to an empty string so the process does not write a REPL history file.
 
 | Variable | Value |
 | --- | --- |
