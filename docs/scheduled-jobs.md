@@ -16,10 +16,10 @@ Open **Scheduled jobs** and choose **New**, or start from **Snapshots** on a vol
 
 It follows four steps: Task, Schedule, Retention, and Review. One section is open at a time; completed sections show a short summary and can be reopened. **Create** is only available on Review.
 
-1. **Task** — choose volume snapshot and the target volume.
-2. **Schedule** — hourly, daily, weekly, or a custom cron expression. Review the upcoming runs next to the form.
-3. **Retention** — keep all snapshots from this schedule, or keep only the last specified number of completed ones.
-4. **Review** — confirm the summary and save, or save as paused.
+1. **Task**: choose volume snapshot and the target volume.
+2. **Schedule**: hourly, daily, weekly, or a custom cron expression. Review the upcoming runs next to the form.
+3. **Retention**: keep all snapshots from this schedule, or keep only the last specified number of completed ones.
+4. **Review**: confirm the summary and save, or save as paused.
 
 ![Schedule step with Daily at 00:00 UTC and the upcoming-run preview](/img/scheduled-jobs/new-schedule.png)
 

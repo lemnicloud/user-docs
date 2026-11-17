@@ -23,6 +23,6 @@ Until your email is confirmed, the console is read-only. A banner at the top say
 
 The banner goes away on its own within about 30 seconds. If the link has expired, choose **Send the email again** in the banner. You can resend every couple of minutes.
 
-<!-- screenshot: /app/ns/<ns> — unverified account; the "Verify your email to create and deploy." banner at the top of the console -->
+<!-- screenshot: /app/ns/<ns>: unverified account; the "Verify your email to create and deploy." banner at the top of the console -->
 
 If the banner says "This account is disabled.", an administrator has turned off access to your account. Contact them; there's nothing to fix on your side.

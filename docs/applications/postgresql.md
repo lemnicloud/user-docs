@@ -37,14 +37,14 @@ PostgreSQL lets you create users and databases from the service's **Actions** ta
 
 ![PostgreSQL Actions tab with Set admin password, Database users, and Databases](/img/applications/postgres-actions.png)
 
-- **Create user** — Username, Password, and optional **Create matching database**.
+- **Create user**: Username, Password, and optional **Create matching database**.
 
 ![Create user dialog for PostgreSQL, with Create matching database checked](/img/applications/postgres-create-user.png)
-  - **Change password** — Username and Password.
-  - **Delete user** — Username. Destructive. Users who own databases or other objects cannot be deleted.
+  - **Change password**: Username and Password.
+  - **Delete user**: Username. Destructive. Users who own databases or other objects cannot be deleted.
 - **Databases** table:
-  - **Create database** — Database name, optional Owner (an existing user).
-  - **Delete database** — Database name. This permanently deletes the data. Close active connections first; the owner user is kept.
+  - **Create database**: Database name, optional Owner (an existing user).
+  - **Delete database**: Database name. This permanently deletes the data. Close active connections first; the owner user is kept.
 
 ## Backups and limits
 

@@ -65,7 +65,7 @@ Start command for a static file server:
 
 For a reverse proxy, put a `Caddyfile` in the repository and start with `./caddy run --config Caddyfile`. Have it listen on `$PORT`.
 
-The same download pattern works for other projects that ship a FreeBSD amd64 build, such as Hugo (`hugo_*_freebsd-amd64.tar.gz`) or Gitea (`gitea-*-freebsd-amd64`). Check the release assets; not every project offers FreeBSD. Official PocketBase releases do not — use the [PocketBase](../applications/pocketbase.md) application instead.
+The same download pattern works for other projects that ship a FreeBSD amd64 build, such as Hugo (`hugo_*_freebsd-amd64.tar.gz`) or Gitea (`gitea-*-freebsd-amd64`). Check the release assets; not every project offers FreeBSD. Official PocketBase releases do not. Use the [PocketBase](../applications/pocketbase.md) application instead.
 
 Use `$ANGEL_BUILD_CACHE` if you want to keep the downloaded file between builds.
 

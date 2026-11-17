@@ -12,11 +12,11 @@ Each row shows when it happened, who or what did it, the action, the resource, a
 
 You can filter by:
 
-- **Action** — the kind of change, such as a deployment request or a snapshot.
-- **Source** — `api`, `webhook`, `s3`, `runtime_upgrade`, or `schedule`.
-- **Result** — succeeded, accepted, failed, skipped, pending, or unknown (shown as **Outcome unknown**).
-- **Resource** — service, namespace, member, secret, domain, route, webhook, network, volume, snapshot, or scheduled job.
-- **Actor ID** — a user, schedule, or key id.
+- **Action**: the kind of change, such as a deployment request or a snapshot.
+- **Source**: `api`, `webhook`, `s3`, `runtime_upgrade`, or `schedule`.
+- **Result**: succeeded, accepted, failed, skipped, pending, or unknown (shown as **Outcome unknown**).
+- **Resource**: service, namespace, member, secret, domain, route, webhook, network, volume, snapshot, or scheduled job.
+- **Actor ID**: a user, schedule, or key id.
 
 Choose **Load more** for older events, and **Refresh** to reload the current view.
 

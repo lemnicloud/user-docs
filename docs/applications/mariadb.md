@@ -26,14 +26,14 @@ MariaDB listens on all interfaces, on port 3306 by default. Accounts you create 
 
 MariaDB lets you create users and databases from the service's **Actions** tab. **Set admin password** stays there after first run, for later password changes.
 
-- **Create user** — Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
+- **Create user**: Username, Password, and **Create matching database** (on by default). The user can connect from any host; if you create a matching database, access is limited to that database.
 
 ![Create user dialog for MariaDB, with Create matching database checked](/img/applications/mariadb-create-user.png)
-  - **Change password** — Username and Password.
-  - **Delete user** — Username. Destructive. Grants for that wildcard-host user are removed; databases and their data are kept.
+  - **Change password**: Username and Password.
+  - **Delete user**: Username. Destructive. Grants for that wildcard-host user are removed; databases and their data are kept.
 - **Databases** table:
-  - **Create database** — Database name, and an optional username to grant access.
-  - **Delete database** — Database name. This permanently deletes the data. User accounts are kept.
+  - **Create database**: Database name, and an optional username to grant access.
+  - **Delete database**: Database name. This permanently deletes the data. User accounts are kept.
 
 ## Backups and limits
 

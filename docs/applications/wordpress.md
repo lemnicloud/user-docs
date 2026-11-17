@@ -24,12 +24,12 @@ The site stays unavailable until installation finishes.
 
 Use the service's **Actions** tab to manage the site after it's installed.
 
-- **Connect database** — also for later connection or password changes.
-- **Install WordPress** — used during setup.
-- **Your WordPress dashboard** — **Open dashboard** opens the WordPress admin.
-- **Site settings** — Site title, Tagline, and Public site address. Changing the public address does not rewrite links already stored in your content.
-- **Upgrade database** — run this when a WordPress update needs a database upgrade. Take a backup first. The site stays unavailable until the upgrade succeeds. Running it again on an already-current database is fine; it never downgrades.
-- **WordPress users** — **Create user** (Username, Email, Password, Role), **Change password**, and **Delete user**. You can't delete the last administrator. A user who owns posts must have that content reassigned in WordPress before you can delete them.
+- **Connect database**: also for later connection or password changes.
+- **Install WordPress**: used during setup.
+- **Your WordPress dashboard**: **Open dashboard** opens the WordPress admin.
+- **Site settings**: Site title, Tagline, and Public site address. Changing the public address does not rewrite links already stored in your content.
+- **Upgrade database**: run this when a WordPress update needs a database upgrade. Take a backup first. The site stays unavailable until the upgrade succeeds. Running it again on an already-current database is fine; it never downgrades.
+- **WordPress users**: **Create user** (Username, Email, Password, Role), **Change password**, and **Delete user**. You can't delete the last administrator. A user who owns posts must have that content reassigned in WordPress before you can delete them.
 
 ## Storage
 

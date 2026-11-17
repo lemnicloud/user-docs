@@ -32,6 +32,6 @@ Only an owner can delete a **shared** namespace. Personal namespaces cannot be d
 
 Remove its services and volumes first, including snapshots and enabled [schedules](scheduled-jobs.md) that block volume deletion. Wait for pending volume destruction to finish. The console lists what's still left and links to Services and Storage. Then type the namespace slug to confirm.
 
-<!-- screenshot: /app/ns/<ns>/settings — Danger zone Delete namespace confirmation dialog, slug typed in the confirm field -->
+<!-- screenshot: /app/ns/<ns>/settings: Danger zone Delete namespace confirmation dialog, slug typed in the confirm field -->
 
 Deletion removes the namespace, its networks, and everyone's access. It cannot be undone.
