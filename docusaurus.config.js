@@ -28,7 +28,7 @@ const config = {
       theme: { customCss: './src/css/custom.css' },
     }],
   ],
-  plugins: ['./plugins/robots.js'],
+  plugins: ['./plugins/catalog.js', './plugins/robots.js'],
   themeConfig: {
     navbar: {
       title: 'angelcloud / docs',

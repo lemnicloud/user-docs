@@ -7,7 +7,8 @@
     "build": "docusaurus build && pagefind --site build",
     "check:search": "node scripts/check-search.cjs",
     "serve": "docusaurus serve",
-    "clear": "docusaurus clear"
+    "clear": "docusaurus clear",
+    "refresh:catalog": "node scripts/refresh-catalog.cjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

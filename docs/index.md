@@ -23,7 +23,7 @@ A service is one thing you deploy. Its type depends on its port:
 
 ### Runtime and application
 
-A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. More runtimes and applications can be added over time.
+A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. See [Runtimes](/runtimes/) and [Applications](/applications/). More can be added over time.
 
 ### Cell
 

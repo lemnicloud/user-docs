@@ -23,6 +23,32 @@ module.exports = {
     },
     {
       type: 'category',
+      label: 'Runtimes',
+      link: { type: 'doc', id: 'runtimes/index' },
+      items: [
+        'runtimes/go',
+        'runtimes/node-24',
+        'runtimes/php-8-apache',
+        'runtimes/python-3',
+        'runtimes/bun',
+        'runtimes/none',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Applications',
+      link: { type: 'doc', id: 'applications/index' },
+      items: [
+        'applications/mariadb',
+        'applications/pocketid',
+        'applications/pocketbase',
+        'applications/postgresql',
+        'applications/vaultwarden',
+        'applications/wordpress',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Data and connectivity',
       items: ['storage', 'snapshots', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
     },
