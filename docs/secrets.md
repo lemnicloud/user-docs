@@ -8,13 +8,13 @@ These are not the [environment variables](services/environment.md) your service'
 
 Namespace writers (owners, admins, and developers) can create, replace, and delete secrets. Viewers can see names and metadata, but not change them.
 
-<!-- screenshot: /app/ns/<ns>/secrets — Secrets page with Git over HTTPS, Git over SSH, and S3 groups; at least one secret listed in a group -->
+![Secrets page with empty Git over HTTPS, Git over SSH, and S3 groups](/img/secrets/list.png)
 
 ## Git over HTTPS
 
 Use this for private repositories over HTTPS. Add a **username** and a **password or access token**. Most Git hosts want a personal access token here, not your account password.
 
-<!-- screenshot: /app/ns/<ns>/secrets?kind=git_https — new Git over HTTPS form; username filled, token field visible but empty or blurred -->
+![New Git over HTTPS form, with the name GitHub and empty credential fields](/img/secrets/git-https-form.png)
 
 When you [create a service](services/create-service.md#private-repositories) from a private HTTPS repository, **New** next to Credentials opens this same flow. Secrets can be reused by other services in the namespace.
 

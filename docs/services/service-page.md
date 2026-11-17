@@ -69,7 +69,7 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 
 ## Traffic
 
-<!-- screenshot: /app/ns/<ns>/services/<web-service>/traffic — Traffic tab; Ports, numbered Routes cards, default-route panel, and Public traffic profiles including Anubis, CrowdSec, or AppSec if offered -->
+![Traffic tab of my-app, with port 3000, the default route, and Public traffic profiles](/img/services/service-traffic.png)
 
 Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
 

@@ -4,13 +4,13 @@ title: Persistent storage and S3
 
 **Storage** at `/app/ns/<namespace>/storage` lists repository copies, build caches, and volumes in the namespace, with usage toward the namespace's storage limits.
 
-<!-- screenshot: /app/ns/<ns>/storage — Storage page; repository/build-cache usage and at least one volume with its usage meter -->
+![Storage page with several volumes and no build caches yet](/img/storage/list.png)
 
 ## Create and attach a volume
 
 A volume keeps data across deployments and restarts. Create one from **Storage**, or add one while [creating a service](services/create-service.md#step-4-resources).
 
-<!-- screenshot: /app/ns/<ns>/storage — create volume dialog; name, capacity, and storage model filled -->
+![Create a volume dialog with the name data and size 1 GB](/img/storage/create-volume.png)
 
 1. Choose a name, capacity, and available storage model.
 2. Wait for the volume to become ready.
@@ -29,7 +29,7 @@ The **Files** tab is `/app/ns/<namespace>/storage/<volume>/files`.
 2. Open **Files** to browse, upload, download, create folders, rename, copy, move, or delete entries.
 3. Select a small text file to edit it. Binary files and text files over 2 MiB are download-only.
 
-<!-- screenshot: /app/ns/<ns>/storage/<volume>/files — Files tab with a folder listing and the upload/new controls -->
+![Files tab of angelweb-data, with two folders and the upload controls](/img/storage/volume-files.png)
 
 The file browser requires namespace write access. Viewers cannot inspect file contents. Enabling S3 can change the storage rate; review your console's prices.
 
@@ -45,7 +45,7 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 2. Create an **S3** credential on the namespace's [Secrets](secrets.md) page. Save the secret access key immediately; it is shown only once.
 3. Configure an S3 client with that access key ID, secret access key, and the namespace's endpoint. Use AWS Signature Version 4. A conventional region such as `us-east-1` is accepted.
 
-<!-- screenshot: /app/ns/<ns>/storage/<volume>/s3 — S3 tab with access set to Private and the namespace endpoint visible -->
+![S3 tab of angelweb-data set to Private, with the namespace endpoint](/img/storage/volume-s3.png)
 
 For the AWS CLI, configure a dedicated profile using `aws configure --profile angelcloud`, then upload a file:
 
@@ -70,6 +70,6 @@ Public access is object delivery, not static website hosting. There is no automa
 
 Use the volume's **Settings** tab at `/app/ns/<namespace>/storage/<volume>/settings` to resize it within your namespace's allowance. Retained [snapshots](snapshots.md) consume space alongside live files, so deleting a live file may not immediately free the expected capacity.
 
-<!-- screenshot: /app/ns/<ns>/storage/<volume>/settings — volume settings; capacity, usage split into live and snapshot data, resize and delete -->
+![Settings tab of angelweb-data, showing used capacity, the attachment, and resize](/img/storage/volume-settings.png)
 
 Before deleting a volume, detach it, pause or delete its enabled [snapshot schedules](scheduled-jobs.md), and delete its snapshots. Deletion permanently removes its files. A volume pending deletion may continue to count against the namespace allocation until its data has been removed.

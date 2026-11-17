@@ -6,7 +6,7 @@ title: Scheduled jobs
 
 Namespace readers can view schedules and history. Approved owners, admins, and developers can create, edit, pause, resume, run now, and delete them.
 
-<!-- screenshot: /app/ns/<ns>/cron — Scheduled jobs list with at least one volume snapshot schedule, showing next run and enabled state -->
+![Scheduled jobs list with four daily volume snapshot schedules](/img/scheduled-jobs/list.png)
 
 You can also start from a volume's **Snapshots** tab, which opens the same editor with that volume preselected.
 
@@ -21,9 +21,9 @@ It follows four steps: Task, Schedule, Retention, and Review. One section is ope
 3. **Retention** — keep all snapshots from this schedule, or keep only the last specified number of completed ones.
 4. **Review** — confirm the summary and save, or save as paused.
 
-<!-- screenshot: /app/ns/<ns>/cron/new — Schedule step with a daily time selected and the upcoming-run preview in UTC -->
+![Schedule step with Daily at 00:00 UTC and the upcoming-run preview](/img/scheduled-jobs/new-schedule.png)
 
-<!-- screenshot: /app/ns/<ns>/cron/new — Review step with task, schedule, and retention summarized, ready to save -->
+![Review step for angelweb-data snapshots, set to keep all, ready to create](/img/scheduled-jobs/new-review.png)
 
 **All schedules use UTC**, including time inputs, upcoming runs, and history. Your profile time zone is not applied here.
 
@@ -33,7 +33,7 @@ Custom cron uses five fields: minute, hour, day of month, month, and day of week
 
 Each job has a detail page at `/app/ns/<namespace>/cron/<job>`: status, next run, retention, the target volume, **Run now** / **Pause** / **Resume**, and recent run history. **Edit** opens `/app/ns/<namespace>/cron/<job>/edit` with the same stepped form.
 
-<!-- screenshot: /app/ns/<ns>/cron/<job> — schedule detail; status, next run, retention, Run now and Pause, and at least one run in the history -->
+![Schedule page for angelweb-data snapshots, with run history](/img/scheduled-jobs/detail.png)
 
 - **Run now** works even while paused and does not move the next automatic run.
 - **Pause** stops future automatic runs and retention cleanup.

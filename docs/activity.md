@@ -4,7 +4,7 @@ title: Activity
 
 **Activity** at `/app/ns/<namespace>/activity` lists namespace changes and automatic actions. History is kept for 90 days. The feed starts when this feature is enabled; it does not import older deployment history.
 
-<!-- screenshot: /app/ns/<ns>/activity — Activity list with several events, one row's Details expanded, filters at default -->
+![Activity list with several events, and Details expanded on one row](/img/activity/list.png)
 
 Each row shows when it happened, who or what did it, the action, the resource, and the result. Resource names stay on the event if the resource is later deleted. Secret values and file contents are never shown.
 
@@ -20,7 +20,7 @@ You can filter by:
 
 Choose **Load more** for older events, and **Refresh** to reload the current view.
 
-<!-- screenshot: /app/ns/<ns>/activity — filters set, for example Source = schedule and Result = failed -->
+![Activity list filtered to succeeded results](/img/activity/filtered.png)
 
 ## How to read results
 

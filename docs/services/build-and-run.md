@@ -26,7 +26,7 @@ Private applications such as PostgreSQL and background workers have no Traffic t
 
 ## The build script
 
-<!-- screenshot: /app/ns/<ns>/services/<repo-service>/settings — Deployment workflow card with build script, compiled binary, start command, and build cache size -->
+![Deployment workflow on my-app, with the repository, branch, and build script](/img/services/build-workflow.png)
 
 The script runs after checkout, from the working directory, with your environment variables and build variables set. Write it as you would in a shell:
 

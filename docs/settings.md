@@ -4,7 +4,7 @@ title: Settings
 
 **Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits.
 
-<!-- screenshot: /app/ns/<ns>/settings — Settings page; Billing, General, and Resource limits sections visible -->
+![Settings page showing Billing and General for the shared namespace angel](/img/settings/page.png)
 
 ## Billing
 

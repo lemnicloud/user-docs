@@ -15,7 +15,7 @@ Web services have a default URL and a **Custom Domains** tab at `/app/ns/<namesp
 3. For the default CNAME verification, keep the record DNS-only: disable proxying and CNAME flattening.
 4. Choose **Check DNS**, then wait for the binding to become **Ready**. Readiness includes HTTPS, not only DNS verification.
 
-<!-- screenshot: /app/ns/<ns>/services/<web-service>/domains — add a hostname dialog, before DNS is checked -->
+![Add a domain dialog with app.example.com entered](/img/networking/add-domain.png)
 
 DNS changes may take time to become visible. Checks are limited to once every 30 seconds per binding. Wildcard domain bindings are not supported.
 
@@ -59,14 +59,14 @@ A private network lets services within a namespace reach each other by name. Use
 
 The **Networks** page is `/app/ns/<namespace>/networks`.
 
-<!-- screenshot: /app/ns/<ns>/networks — Networks list with one network and its member services, private hostnames visible -->
+![Networks page with no networks yet](/img/networking/networks-list.png)
 
 1. Open **Networks** and choose **Create network**.
 2. Enter a name such as `backend` and use the suggested private IP range, or another allowed non-overlapping range.
 3. Join both services to it, during creation or from their **Settings → Network** card.
 4. Copy the private hostname from the console and use it with the target application's port and credentials.
 
-<!-- screenshot: /app/ns/<ns>/networks — create network dialog with a name and the suggested IP range -->
+![Create a network dialog with the name placeholder and suggested IP range 10.10.0.0/16](/img/networking/create-network.png)
 
 For a service named `database` on network `backend`, the hostname is `database.backend.internal`. Use this name instead of a cell's IP address: addresses can change during deployments. For PostgreSQL, an application connection string might use `database.backend.internal:5432` as the host and port.
 
