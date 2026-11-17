@@ -68,6 +68,18 @@ html {
 
 :root,
 [data-theme='dark'] {
+  /* Square corners, matching the console. */
+  --ifm-global-radius: 0;
+  --ifm-button-border-radius: 0;
+  --ifm-code-border-radius: 0;
+  --ifm-pre-border-radius: 0;
+  --ifm-pagination-border-radius: 0;
+  --ifm-pagination-nav-border-radius: 0;
+  --ifm-card-border-radius: 0;
+  --ifm-alert-border-radius: 0;
+  --ifm-badge-border-radius: 0;
+  --ifm-breadcrumb-border-radius: 0;
+
   --ifm-background-color: var(--docs-background);
   --ifm-background-surface-color: var(--docs-card);
   --ifm-font-color-base: var(--docs-foreground);
@@ -119,13 +131,45 @@ html {
   outline-color: var(--docs-ring);
 }
 
+
+/* Force square corners on Infima and theme-classic rules that hardcode a radius. */
+kbd,
+.dropdown__link,
+.menu__list-item-collapsible,
+.menu__link,
+.menu__caret,
+.navbar__search-input,
+.pills__item,
+.avatar__photo,
+.tabs__item,
+.alert,
+.badge,
+.card,
+.button,
+.pagination-nav__link,
+code,
+pre,
+.theme-code-block,
+.theme-admonition,
+.markdown img,
+.theme-doc-markdown img,
+article img,
+.thin-scrollbar::-webkit-scrollbar-track,
+.thin-scrollbar::-webkit-scrollbar-thumb,
+[class*='backToTopButton'],
+[class*='toggleButton'],
+[class*='tagWithCount']::after {
+  border-radius: 0 !important;
+}
+
+
 .docs-search-trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--docs-border);
-  border-radius: var(--ifm-global-radius);
+  border-radius: 0;
   background: var(--docs-muted);
   color: var(--docs-muted-foreground);
   font: inherit;
@@ -151,7 +195,7 @@ html {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--docs-border);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--docs-background);
   color: var(--docs-foreground);
   font-family: var(--ifm-font-family-base);
@@ -206,7 +250,7 @@ html {
   height: 2.75rem;
   padding: 0 0.75rem 0 2.5rem;
   border: 1px solid var(--docs-border);
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--docs-muted);
   color: var(--docs-foreground);
   font: inherit;
@@ -231,7 +275,7 @@ html {
   gap: 0.2rem;
   margin-bottom: 2px;
   padding: 0.75rem;
-  border-radius: 6px;
+  border-radius: 0;
   color: var(--docs-foreground);
   overflow-wrap: anywhere;
 }
@@ -280,7 +324,7 @@ html {
   margin: 0 auto 0.75rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--docs-border);
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--docs-muted);
   color: var(--docs-foreground);
   font: inherit;
@@ -304,11 +348,12 @@ html {
 }
 
 
-/* Catalog overview cards (Runtimes and Applications). */
+/* Catalog overview cards (Runtimes and Applications).
+   Colors, type and hover come only from existing site tokens. Corners are square. */
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin: 1.25rem 0 2rem;
 }
 
@@ -316,19 +361,29 @@ html {
   display: flex;
   gap: 0.85rem;
   align-items: flex-start;
-  padding: 0.95rem 1rem;
+  padding: 0.9rem 1rem;
   border: 1px solid var(--docs-border);
+  border-radius: 0;
   background: var(--docs-card);
   color: var(--docs-foreground);
+  font-family: var(--ifm-font-family-base);
   text-decoration: none !important;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.catalog-card:hover,
-.catalog-card:focus-visible {
+.catalog-card:hover {
   border-color: var(--ifm-color-primary);
-  box-shadow: 0 0 0 1px var(--docs-ring);
+  background: var(--docs-muted);
   color: var(--docs-foreground);
+}
+
+.catalog-card:hover .catalog-card__name {
+  color: var(--ifm-color-primary);
+}
+
+.catalog-card:focus-visible {
+  outline: 2px solid var(--docs-ring);
+  outline-offset: 2px;
 }
 
 .catalog-card__icon {
@@ -339,17 +394,20 @@ html {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--docs-border);
-  background: #fff;
+  border-radius: 0;
+  background: var(--docs-muted);
+  overflow: hidden;
 }
 
 .catalog-card__icon img {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.5rem;
+  height: 1.5rem;
   object-fit: contain;
 }
 
 .catalog-card__icon-fallback {
-  color: #444;
+  color: var(--docs-muted-foreground);
+  font-family: var(--ifm-heading-font-family);
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1;
@@ -361,6 +419,8 @@ html {
 
 .catalog-card__name {
   margin: 0 0 0.25rem;
+  color: var(--docs-foreground);
+  font-family: var(--ifm-heading-font-family);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
@@ -371,6 +431,41 @@ html {
   color: var(--docs-muted-foreground);
   font-size: 0.85rem;
   line-height: 1.45;
+}
+
+.catalog-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0;
+  background: var(--docs-muted);
+  color: var(--docs-muted-foreground);
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.catalog-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 2rem;
+}
+
+.catalog-table {
+  width: 100%;
+}
+
+.catalog-table th[scope='row'] {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 @media (max-width: 576px) {

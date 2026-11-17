@@ -3,11 +3,16 @@ title: Applications
 ---
 
 import CatalogGrid from '@site/src/components/CatalogGrid';
+import CatalogTable from '@site/src/components/CatalogTable';
 
-Applications are packaged services you run without bringing your own repository. Create one from the **Application** tab when you [create a service](/services/create-service/).
+Applications are packaged services you run without bringing a repository. [Runtimes](/runtimes/) are for your own code.
+
+Create one from the **Application** tab when you [create a service](/services/create-service/). The form usually attaches a new volume and fills the application's default port. Private applications stay on the [private network](/domains-and-networks/#connect-services-privately) and do not get a public address or Traffic.
+
+Several applications expose [Actions](/applications/actions/): forms and tables in the console, and a matching HTTP API, for setup and day-to-day administration. Vaultwarden is packaged the same way but has no Actions.
 
 <CatalogGrid kind="applications" />
 
-Private applications such as PostgreSQL and MariaDB have no public address; reach them over a [private network](/domains-and-networks/#connect-services-privately). Most applications keep state on a volume at a fixed path.
+## Compare applications
 
-PostgreSQL, MariaDB, PocketBase, Pocket ID, and WordPress also have an **Actions** tab for management operations; that will be documented separately. Vaultwarden has no Actions tab.
+<CatalogTable kind="applications" />

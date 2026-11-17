@@ -2,8 +2,49 @@
 title: WordPress
 ---
 
-WordPress runs on Apache and PHP, with plugins, themes, and uploads kept on a volume. It is a public web service on port 8080. There is no database in this image: connect a private [MariaDB](mariadb.md) service on the same [private network](../domains-and-networks.md#connect-services-privately).
+WordPress 7.1.4 runs on the PHP 8.5 / Apache 2.4 runtime, with WP-CLI 2.12.0, on FreeBSD 15.1. It is a public web service on port 8080. There is no database in this image: connect a private [MariaDB](mariadb.md) service on the same [private network](../domains-and-networks.md#connect-services-privately).
 
-Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `wp-content`. The form warns if a MariaDB service is missing from the network; you can ignore that warning only for this creation.
+Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume at `wp-content`, mounted at `/srv/wp-content`. The form warns if a MariaDB service is missing from the network.
 
-WordPress has an **Actions** tab for connecting the database, installing the site, opening the dashboard, and managing users; Actions will be documented separately. Upstream [configuration](https://wordpress.org/documentation/article/editing-wp-config-php/) documents `wp-config.php` values. The table prefix defaults to `wp_`.
+PHP, FPM, logging, and OPcache settings from the [PHP runtime](../runtimes/php-8-apache.md) apply, including the 120-second OPcache timestamp-check default. The WordPress launcher is `angelcloud-wordpress`. Apache's document root is the read-only core at `/usr/local/share/wordpress`; `wp-content` is a symlink to the volume.
+
+## Create a site
+
+1. Set up [MariaDB](mariadb.md) and use its post-install **Set admin password** action.
+2. In MariaDB Actions, create a dedicated user with **Create matching database** enabled. Save its password. The account uses host `%`.
+3. Create WordPress on the same private network. Attach a volume at `wp-content`.
+4. Deploy. No WordPress environment variables are required for this step. The service waits before opening HTTP until installation succeeds; skipping setup leaves it waiting.
+5. In **Connect database**, select the MariaDB service and enter the database name, username, and the database password you saved. The selector supplies the private host and port. The action checks the connection before saving it.
+6. In **Install WordPress**, enter the site title, public HTTPS address, and administrator username, email, and password. The address is prefilled from the service URL; edit it for a custom domain. Save the administrator password, then install.
+7. Open the dashboard link and continue. The same actions remain in [Actions](actions.md).
+
+Wrong database credentials, an unrelated or nonempty schema, or a partial installation produce an error. WordPress does not create a MariaDB database or user for you, and it will not delete existing database objects to fix a failed install. Installation uses `--skip-email`; angelcloud does not email credentials. Outbound WordPress mail needs your own mail configuration.
+
+## Environment and files
+
+| Variable | Value |
+| --- | --- |
+| `PORT` | default 8080 |
+| `WORDPRESS_TABLE_PREFIX` | `wp_` |
+
+Persistent plugins, themes, media, and languages live on the volume at `/srv/wp-content`. Connection settings, the canonical URL, and keys/salts are stored in `/srv/wp-content/.angelcloud-wordpress.json` (mode 0600), written by the setup Action. Include that file in a content backup alongside the matching database backup; it contains private secrets.
+
+The launcher requires a writable mounted content volume; a missing volume directory is refused. Theme seeding on first start does not overwrite existing files and does not restore removed defaults later.
+
+## Actions
+
+- **Connect database** (`site.configure`) — post-install, and later for connection or password changes. Fields: MariaDB service (selector, same namespace and network), Database name, Database username, Database password. The password is never prefilled or returned. Non-secret fields are prefilled on later visits. A failed check keeps the previous working configuration. No redeploy is required. The selector stores a host and port, not a permanent service ID; rename, port, or network changes need a reselection.
+- **Install WordPress** (`site.install`) — post-install. Fields: Site title, Public site address, Username, Email, Password (`password_random`). Disabled once installed.
+- **Your WordPress dashboard** (`dashboard.open`) — post-install message link to `/wp-admin/`.
+- **Site settings** (`site.settings`) — Site title, Tagline, Public site address. Reads current values. Changing the canonical URL does not rewrite stored content links.
+- **Upgrade database** (`database.upgrade`) — no input fields. Runs a database upgrade for this WordPress release when the schema is older. Repeated calls on a current database succeed; a newer schema is never downgraded. Take a matching database backup and content snapshot first. While an upgrade is needed, Apache serves a static HTTP 503 until the action succeeds.
+- **Users** table, with row actions:
+  - **Create user** (`user.create`) — Username, Email, Password, Role.
+  - **Change password** (`password.change`) — Username, Password.
+  - **Delete user** (`user.delete`) — Username. Destructive. The last administrator is protected; users who own posts must have content reassigned in WordPress before they can be deleted.
+
+Passwords may contain quotes and backslashes. Leading or trailing whitespace and line breaks are rejected.
+
+## Backups and limits
+
+Back up MariaDB and the `wp-content` volume together, using [Snapshots](../snapshots.md) and [Scheduled jobs](../scheduled-jobs.md) as needed. Core files change only when the runtime image is deployed; WordPress's own core file updater and built-in file editors are disabled. Apache uses fixed permalink rules and `AllowOverride None` for core and the content mount, so uploaded `.htaccess` files do not change server behavior. Plugin and theme PHP still runs.

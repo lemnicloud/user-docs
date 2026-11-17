@@ -39,6 +39,7 @@ module.exports = {
       label: 'Applications',
       link: { type: 'doc', id: 'applications/index' },
       items: [
+        'applications/actions',
         'applications/mariadb',
         'applications/pocketid',
         'applications/pocketbase',
