@@ -4,7 +4,7 @@ title: Go
 
 Go is an open source language for networked services. This runtime provides the latest Go.
 
-The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default. Each cell needs at least 0.5 vCPU and 512 MB of memory.
+The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default.
 
 ## Build and start
 
