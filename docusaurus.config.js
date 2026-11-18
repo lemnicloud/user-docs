@@ -43,6 +43,10 @@ const config = {
       items: [{ type: 'html', position: 'right', value: '<a class="navbar__item navbar__link docs-console-link" href="/app/">Console</a>' }],
     },
     colorMode: { respectPrefersColorScheme: true },
+    prism: {
+      theme: require('prism-react-renderer').themes.github,
+      darkTheme: require('prism-react-renderer').themes.vsDark,
+    },
   },
 };
 

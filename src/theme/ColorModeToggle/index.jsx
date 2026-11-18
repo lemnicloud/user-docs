@@ -1,15 +1,14 @@
 // Swizzled from @docusaurus/theme-classic ColorModeToggle.
 // Clicks advance from the live data-theme-choice attribute so the
 // system / light / dark cycle cannot get stuck on system when the
-// React value is stale.
+// React value is stale. Icons match the console theme button: Lucide
+// Sun, Moon, and Monitor at 16px with a 2px stroke, in a square ghost button.
 
 import React from 'react';
 import clsx from 'clsx';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import {translate} from '@docusaurus/Translate';
-import IconLightMode from '@theme/Icon/LightMode';
-import IconDarkMode from '@theme/Icon/DarkMode';
-import IconSystemColorMode from '@theme/Icon/SystemColorMode';
+import {Monitor, Moon, Sun} from 'lucide-react';
 
 import styles from './styles.module.css';
 
@@ -76,23 +75,14 @@ function getColorModeAriaLabel(colorMode) {
 }
 
 function CurrentColorModeIcon() {
-  // 3 icons are always rendered for technical reasons.
-  // We use "data-theme-choice" to render the correct one.
-  // This must work even before React hydrates.
+  // All three icons stay in the DOM so the correct one can show from
+  // data-theme-choice before React hydrates.
+  const iconProps = {size: 16, strokeWidth: 2, 'aria-hidden': true};
   return (
     <>
-      <IconLightMode
-        aria-hidden
-        className={clsx(styles.toggleIcon, styles.lightToggleIcon)}
-      />
-      <IconDarkMode
-        aria-hidden
-        className={clsx(styles.toggleIcon, styles.darkToggleIcon)}
-      />
-      <IconSystemColorMode
-        aria-hidden
-        className={clsx(styles.toggleIcon, styles.systemToggleIcon)}
-      />
+      <Sun {...iconProps} className={clsx(styles.toggleIcon, styles.lightToggleIcon)} />
+      <Moon {...iconProps} className={clsx(styles.toggleIcon, styles.darkToggleIcon)} />
+      <Monitor {...iconProps} className={clsx(styles.toggleIcon, styles.systemToggleIcon)} />
     </>
   );
 }

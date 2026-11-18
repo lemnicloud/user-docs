@@ -1,9 +1,4 @@
-/**
- * Copyright (c) Facebook, Inc. and its affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
+/* 32px square ghost button, matching the console's Button variant="ghost" size="icon". */
 
 .toggle {
   width: 2rem;
@@ -17,22 +12,36 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--docs-foreground);
   transition: background var(--ifm-transition-fast);
 }
 
-.toggleButton:hover {
-  background: var(--ifm-color-emphasis-200);
+.toggleButton:hover,
+.toggleButton:focus-visible {
+  background: var(--docs-muted);
+  color: var(--docs-foreground);
+}
+
+[data-theme='dark'] .toggleButton:hover,
+[data-theme='dark'] .toggleButton:focus-visible {
+  background: color-mix(in oklch, var(--docs-muted) 50%, transparent);
 }
 
 .toggleIcon {
   display: none;
+  width: 16px;
+  height: 16px;
 }
 
+html:not([data-theme-choice]) .systemToggleIcon,
 [data-theme-choice='system'] .systemToggleIcon,
 [data-theme-choice='light'] .lightToggleIcon,
 [data-theme-choice='dark'] .darkToggleIcon {
-  display: initial;
+  display: block;
 }
 
 .toggleButtonDisabled {
