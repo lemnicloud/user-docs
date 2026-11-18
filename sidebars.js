@@ -13,6 +13,7 @@ module.exports = {
       items: [
         'services/create-service',
         'services/service-page',
+        'services/public-traffic',
         'services/build-and-run',
         'services/source-editor',
         'services/environment',

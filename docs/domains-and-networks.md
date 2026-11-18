@@ -53,7 +53,7 @@ Under **Options**, choose **Strip path** if the target expects `/users` instead.
 
 Routes apply to the original service's default hostname and its custom domains. Make sure the target generates links and asset URLs that work under the public path.
 
-Public HTTP protection profiles (CrowdSec, AppSec, Anubis, and any others your operator offers) are also on the [Traffic tab](services/service-page.md#traffic).
+Public traffic protections also apply to these routes. See [Public traffic](services/public-traffic.md).
 
 ## Connect services privately
 

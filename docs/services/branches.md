@@ -37,7 +37,7 @@ Joining the parent's network lets the branch reach every service on it, includin
 
 ## What a branch inherits
 
-At creation, a branch copies the parent's runtime, build script, compiled binary setting, start command, port, tier, public traffic settings and **Stay Current**. After that, the two are independent: changing the parent's workflow or variables doesn't change the branch.
+At creation, a branch copies the parent's runtime, build script, compiled binary setting, start command, port, tier, [Public traffic](public-traffic.md) settings and **Stay Current**. After that, the two are independent: changing the parent's workflow or variables doesn't change the branch.
 
 Not copied: custom domains, routes and webhooks. Set them up on the branch if you need them.
 
