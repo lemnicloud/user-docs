@@ -1,0 +1,17 @@
+@media (min-width: 997px) {
+  .sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 0;
+    width: var(--doc-sidebar-width);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .sidebarHidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

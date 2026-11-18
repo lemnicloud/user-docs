@@ -40,16 +40,9 @@ const config = {
         width: 40,
         height: 26,
       },
-      items: [{ type: 'html', position: 'right', value: '<a class="navbar__item navbar__link" href="/app/">Open console</a>' }],
+      items: [{ type: 'html', position: 'right', value: '<a class="docs-console-link" href="/app/">Open console</a>' }],
     },
     colorMode: { respectPrefersColorScheme: true },
-    footer: {
-      style: 'dark',
-      links: [{ title: 'angelcloud', items: [
-        { html: '<a class="footer__link-item" href="/">Home</a>' },
-        { html: '<a class="footer__link-item" href="/app/">Console</a>' },
-      ] }],
-    },
   },
 };
 

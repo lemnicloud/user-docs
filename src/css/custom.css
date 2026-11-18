@@ -33,6 +33,12 @@ html {
   --docs-sidebar-accent: oklch(0.33 0.09 300);
   --docs-sidebar-border: oklch(0.36 0.07 300);
   --docs-sidebar-muted: oklch(0.80 0.04 300);
+  --docs-sidebar-accent-foreground: oklch(0.96 0.02 300);
+  --docs-brand-turquoise: oklch(0.78 0.13 182);
+  --docs-primary-foreground: oklch(0.985 0 0);
+  --docs-success: oklch(0.6 0.15 155);
+  --docs-warning: oklch(0.72 0.16 70);
+  --docs-destructive: oklch(0.577 0.245 27.325);
 
   --ifm-color-primary: oklch(0.55 0.24 293);
   --ifm-color-primary-dark: oklch(0.50 0.24 293);
@@ -55,7 +61,15 @@ html {
   --docs-sidebar-primary: oklch(0.85 0.12 182);
   --docs-sidebar-accent: oklch(0.20 0.08 300);
   --docs-sidebar-border: oklch(0.22 0.06 300);
+  --docs-sidebar-foreground: oklch(0.93 0.025 300);
   --docs-sidebar-muted: oklch(0.78 0.04 300);
+  --docs-sidebar-accent-foreground: oklch(0.96 0.02 300);
+  --docs-sidebar-primary: oklch(0.85 0.12 182);
+  --docs-brand-turquoise: oklch(0.85 0.12 182);
+  --docs-primary-foreground: oklch(0.145 0 0);
+  --docs-success: oklch(0.72 0.15 155);
+  --docs-warning: oklch(0.8 0.15 75);
+  --docs-destructive: oklch(0.704 0.191 22.216);
 
   --ifm-color-primary: oklch(0.7 0.18 293);
   --ifm-color-primary-dark: oklch(0.65 0.18 293);
@@ -98,36 +112,44 @@ html {
   --ifm-color-emphasis-300: var(--docs-border);
   --ifm-color-emphasis-600: var(--docs-muted-foreground);
   --ifm-color-emphasis-700: var(--docs-foreground);
+  --ifm-navbar-height: 3.5rem;
+  --ifm-navbar-shadow: none;
+  --ifm-heading-font-weight: 600;
+  --ifm-color-success: var(--docs-success);
+  --ifm-color-warning: var(--docs-warning);
+  --ifm-color-danger: var(--docs-destructive);
+  --ifm-button-background-color: var(--ifm-color-primary);
+  --ifm-button-color: var(--docs-primary-foreground);
 
   /* Overlay for the docs image zoom popup. Follows the page tokens in both themes. */
   --docs-zoom-overlay: color-mix(in oklch, var(--docs-background) 88%, var(--docs-foreground));
 }
 
-/* Navigation follows the page surface in both themes. */
+/* Console-matching chrome. Tokens and night-sky come from frontend/src/styles/theme.css. */
 .theme-doc-sidebar-container,
 .navbar-sidebar {
-  background-color: var(--docs-background);
-  color: var(--docs-foreground);
-  border-color: var(--docs-border);
-  --ifm-menu-color: var(--docs-foreground);
-  --ifm-menu-color-active: var(--ifm-color-primary);
-  --ifm-menu-color-background-active: var(--docs-muted);
-  --ifm-menu-color-background-hover: var(--docs-muted);
-  --ifm-navbar-link-color: var(--docs-foreground);
-  --ifm-navbar-link-hover-color: var(--ifm-color-primary);
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--docs-sidebar);
+  color: var(--docs-sidebar-foreground);
+  border-color: var(--docs-sidebar-border);
+  --ifm-menu-color: var(--docs-sidebar-foreground);
+  --ifm-menu-color-active: var(--docs-sidebar-accent-foreground);
+  --ifm-menu-color-background-active: var(--docs-sidebar-accent);
+  --ifm-menu-color-background-hover: var(--docs-sidebar-accent);
+  --ifm-navbar-link-color: var(--docs-sidebar-foreground);
+  --ifm-navbar-link-hover-color: var(--docs-sidebar-accent-foreground);
+}
+
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container {
+    border-right: 1px solid var(--docs-sidebar-border) !important;
+  }
 }
 
 .navbar-sidebar__back {
-  background-color: var(--docs-muted);
-  color: var(--docs-foreground);
-}
-
-.footer--dark {
-  --ifm-footer-background-color: var(--docs-sidebar);
-  --ifm-footer-color: var(--docs-sidebar-muted);
-  --ifm-footer-title-color: var(--docs-sidebar-foreground);
-  --ifm-footer-link-color: var(--docs-sidebar-foreground);
-  --ifm-footer-link-hover-color: var(--docs-sidebar-primary);
+  background-color: var(--docs-sidebar-accent);
+  color: var(--docs-sidebar-foreground);
 }
 
 :focus-visible {
@@ -462,4 +484,420 @@ article img,
   .catalog-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---- Console chrome: navbar as a top bar over the content column ---- */
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--docs-border);
+  background: color-mix(in oklch, var(--docs-background) 80%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (min-width: 997px) {
+  .navbar {
+    width: calc(100% - var(--doc-sidebar-width));
+    margin-left: var(--doc-sidebar-width);
+  }
+
+  /* Brand lives at the top of the sidebar, as in the console. */
+  .navbar__inner .navbar__brand {
+    display: none;
+  }
+}
+
+.docs-console-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  margin-left: 0.5rem;
+  background: var(--ifm-color-primary);
+  color: var(--docs-primary-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.docs-console-link:hover,
+.docs-console-link:focus {
+  color: var(--docs-primary-foreground);
+  filter: brightness(1.08);
+  text-decoration: none;
+}
+
+/* ---- Pixel brand ---- */
+.docs-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none !important;
+}
+
+.docs-brand:hover,
+.docs-brand:focus {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-brand__logo {
+  display: block;
+  height: 18px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.docs-brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-sidebar-brand {
+  flex: 0 0 auto;
+  height: 3.5rem;
+  padding: 0 1rem;
+  color: var(--docs-sidebar-foreground);
+}
+
+.navbar__inner .docs-brand {
+  color: var(--docs-foreground);
+  height: auto;
+  padding: 0;
+}
+
+.navbar-sidebar .docs-brand {
+  color: var(--docs-sidebar-foreground);
+}
+
+/* ---- Night sky (from frontend/src/styles/theme.css) ---- */
+.docs-sidebar,
+.navbar-sidebar {
+  position: relative;
+}
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--docs-sidebar-foreground);
+}
+
+.night-sky__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.docs-sidebar > *:not(.night-sky),
+.navbar-sidebar > *:not(.night-sky) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes night-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-160px, -640px, 0); }
+}
+
+@keyframes night-twinkle {
+  0%,
+  100% { opacity: var(--star-min); }
+  50% { opacity: var(--star-max); }
+}
+
+@keyframes night-plus {
+  0%,
+  100% { opacity: 0.12; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes night-shoot {
+  0%,
+  88% { transform: translate3d(-20px, 80px, 0); opacity: 0; }
+  90% { opacity: 0.85; }
+  96% { transform: translate3d(180px, 260px, 0); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.night-layer-far,
+.night-layer-mid,
+.night-layer-near {
+  will-change: transform;
+}
+
+.night-layer-far {
+  animation: night-drift 240s linear infinite;
+}
+
+.night-layer-mid {
+  animation: night-drift 150s linear infinite;
+}
+
+.night-layer-near {
+  animation: night-drift 95s linear infinite;
+}
+
+.night-star {
+  fill: currentColor;
+  animation: night-twinkle var(--star-dur) ease-in-out var(--star-delay) infinite;
+}
+
+.night-plus {
+  fill: currentColor;
+  animation: night-plus var(--star-dur) ease-in-out var(--star-delay) infinite;
+}
+
+.night-cloud-back {
+  fill: color-mix(in oklab, var(--docs-sidebar-foreground) 12%, transparent);
+}
+
+.night-cloud-front {
+  fill: color-mix(in oklab, var(--docs-sidebar-foreground) 22%, transparent);
+}
+
+.night-shoot {
+  fill: currentColor;
+  animation: night-shoot 18s linear infinite;
+  animation-delay: 6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-layer-far,
+  .night-layer-mid,
+  .night-layer-near,
+  .night-star,
+  .night-plus,
+  .night-shoot {
+    animation: none;
+  }
+}
+
+/* ---- Sidebar nav typography ---- */
+.theme-doc-sidebar-container .menu,
+.navbar-sidebar .menu {
+  padding: 0.25rem 0.5rem 1.5rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link--active {
+  color: var(--docs-sidebar-muted);
+  background: transparent;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-top: 0.85rem;
+  padding-bottom: 0.35rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover {
+  background: transparent;
+}
+
+.menu__link {
+  font-size: 0.875rem;
+  font-weight: 400;
+  border-radius: 0;
+  border-left: 2px solid transparent;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--docs-sidebar-accent);
+  color: var(--docs-sidebar-accent-foreground);
+  border-left-color: var(--docs-sidebar-primary);
+  font-weight: 500;
+}
+
+.menu__caret::before,
+.menu__link--sublist-caret::after {
+  opacity: 0.55;
+}
+
+.theme-doc-sidebar-container .thin-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--docs-sidebar-foreground) 20%, transparent);
+}
+
+.theme-doc-sidebar-container .thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide the collapse chevron's default look if present; keep it usable. */
+.theme-doc-sidebar-container [class*='collapseButton'] {
+  border-color: var(--docs-sidebar-border);
+  color: var(--docs-sidebar-muted);
+}
+
+/* ---- Footer: one quiet line in the content column ---- */
+.docs-footer {
+  border-top: 1px solid var(--docs-border);
+  background: var(--docs-background);
+  color: var(--docs-muted-foreground);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.docs-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--ifm-container-width);
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+}
+
+.docs-footer a {
+  color: var(--docs-muted-foreground);
+  text-decoration: none;
+}
+
+.docs-footer a:hover,
+.docs-footer a:focus {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.docs-footer__links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+@media (min-width: 997px) {
+  .docs-footer {
+    position: relative;
+    margin-left: 0;
+  }
+
+  .docs-footer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--doc-sidebar-width);
+    background: var(--docs-sidebar);
+    border-right: 1px solid var(--docs-sidebar-border);
+  }
+
+  .docs-footer__inner {
+    margin-left: var(--doc-sidebar-width);
+  }
+}
+
+/* ---- Headings, inline identifiers, buttons ---- */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+}
+
+.markdown code,
+.navbar__title {
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.button--primary {
+  --ifm-button-background-color: var(--ifm-color-primary);
+  --ifm-button-border-color: var(--ifm-color-primary);
+  --ifm-button-color: var(--docs-primary-foreground);
+}
+
+.button--primary:hover {
+  --ifm-button-background-color: var(--ifm-color-primary);
+  filter: brightness(1.08);
+}
+
+.button--secondary {
+  --ifm-button-background-color: var(--docs-card);
+  --ifm-button-border-color: var(--docs-border);
+  --ifm-button-color: var(--docs-foreground);
+}
+
+/* ---- Admonitions, tables, code ---- */
+.theme-admonition,
+.alert {
+  border: 1px solid var(--docs-border);
+  box-shadow: none;
+  background: var(--docs-card);
+}
+
+.theme-admonition-tip,
+.alert--success {
+  border-left: 3px solid var(--docs-success);
+}
+
+.theme-admonition-warning,
+.alert--warning {
+  border-left: 3px solid var(--docs-warning);
+}
+
+.theme-admonition-danger,
+.alert--danger {
+  border-left: 3px solid var(--docs-destructive);
+}
+
+.theme-admonition-info,
+.theme-admonition-note,
+.alert--info,
+.alert--secondary {
+  border-left: 3px solid var(--ifm-color-primary);
+}
+
+.theme-doc-markdown table {
+  border: 1px solid var(--docs-border);
+  display: table;
+  width: 100%;
+}
+
+.theme-doc-markdown table thead {
+  background: var(--docs-muted);
+}
+
+.theme-doc-markdown table th,
+.theme-doc-markdown table td {
+  border-color: var(--docs-border);
+}
+
+div[class*='codeBlockContainer'],
+.theme-code-block,
+.prism-code {
+  box-shadow: none !important;
+}
+
+div[class*='codeBlockContainer'] {
+  border: 1px solid var(--docs-border);
+}
+
+.theme-doc-markdown hr {
+  background: var(--docs-border);
+  height: 1px;
+  border: 0;
+}
+
+/* Pagination is a thin-bordered card, not a shadowed tile. */
+.pagination-nav__link {
+  border: 1px solid var(--docs-border);
+  box-shadow: none;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+/* Search field already uses docs tokens; keep the result panel square and bordered. */
+.docs-search-overlay .docs-search-dialog {
+  border: 1px solid var(--docs-border);
 }
