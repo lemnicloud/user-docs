@@ -175,7 +175,8 @@ html {
     overflow: hidden;
     isolation: isolate;
     background-color: var(--docs-sidebar);
-    border-right: 1px solid var(--docs-sidebar-border);
+    border-right: 0;
+    box-shadow: inset -1px 0 0 var(--docs-sidebar-border);
   }
 }
 
@@ -714,15 +715,53 @@ article img,
 .theme-doc-sidebar-container .menu,
 .navbar-sidebar .menu {
   padding: 0.25rem 0.5rem 1.5rem;
+  /* Theme-classic reserves a right-only scrollbar gutter, which made the
+     hover/active fill 8px from the left and ~20px from the right. */
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
 }
 
-/* One indent per nesting level, with a thin guide in the sidebar border color.
-   Top-level leaves stay flush with category headers. */
+.theme-doc-sidebar-container .menu::-webkit-scrollbar,
+.navbar-sidebar .menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Indent labels and the guide per level; keep row fills on the same 8px band. */
 .theme-doc-sidebar-container .menu .menu__list .menu__list,
 .navbar-sidebar .menu .menu__list .menu__list {
-  margin-left: 0.25rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--docs-sidebar-border);
+  position: relative;
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.theme-doc-sidebar-container .menu .menu__list .menu__list::before,
+.navbar-sidebar .menu .menu__list .menu__list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.85rem;
+  width: 1px;
+  background: var(--docs-sidebar-border);
+  pointer-events: none;
+}
+
+.theme-doc-sidebar-item-link-level-2 > .menu__link,
+.theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible > .menu__link {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 1rem);
+}
+
+.theme-doc-sidebar-item-link-level-3 > .menu__link,
+.theme-doc-sidebar-item-category-level-3 > .menu__list-item-collapsible > .menu__link {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 2rem);
+}
+
+.theme-doc-sidebar-item-link-level-4 > .menu__link,
+.theme-doc-sidebar-item-category-level-4 > .menu__list-item-collapsible > .menu__link {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 3rem);
 }
 
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
@@ -878,7 +917,7 @@ article img,
   justify-content: center;
   background: transparent;
   border: 0;
-  padding: 0 0.5rem 0 0.25rem;
+  padding: 0 var(--ifm-menu-link-padding-horizontal) 0 0.25rem;
   border-radius: 0;
 }
 
@@ -889,6 +928,7 @@ article img,
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__caret {
   padding-top: 0.85rem;
   padding-bottom: 0.35rem;
+  padding-right: var(--ifm-menu-link-padding-horizontal);
 }
 
 .docs-sidebar .menu,
