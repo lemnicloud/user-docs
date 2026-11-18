@@ -2,7 +2,7 @@
 title: Bun
 ---
 
-Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun. `bunx` is a symlink to `bun`.
+Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun.
 
 ## Build and start
 

@@ -14,16 +14,6 @@ pip install -r requirements.txt
 
 The start command, in both the editor and a typical repository, is `python3 main.py`. The editor starter filename is `main.py`. See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
-## Port and environment
-
-The default service port is 3000, and `PORT` is set to it. The starter binds `0.0.0.0` and reads `PORT`, falling back to 8080 if it is unset. The runtime also sets `PYTHONUNBUFFERED=1` and puts `/srv/.venv/bin` first on `PATH`.
-
-| Variable | Value |
-| --- | --- |
-| `PATH` | `/srv/.venv/bin:/usr/local/python/bin:/usr/local/bin:/usr/bin:/bin` |
-| `PYTHONUNBUFFERED` | `1` |
-| `PORT` | Set from the service port |
-
 ## Starter
 
 ```python
