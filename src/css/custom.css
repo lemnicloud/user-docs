@@ -788,6 +788,7 @@ article img,
 }
 
 .menu__list-item-collapsible {
+  position: relative;
   display: flex;
   align-items: center;
 }
@@ -837,7 +838,8 @@ article img,
   color: var(--docs-sidebar-accent-foreground);
 }
 
-.menu__link--active:not(.menu__link--sublist)::before {
+.menu__link--active:not(.menu__link--sublist)::before,
+.menu__list-item-collapsible--active::before {
   content: '';
   position: absolute;
   left: 0;
@@ -845,6 +847,7 @@ article img,
   bottom: 4px;
   width: 2px;
   background: var(--docs-sidebar-primary);
+  pointer-events: none;
 }
 
 .menu__link:focus,
