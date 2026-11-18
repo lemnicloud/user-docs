@@ -8,7 +8,31 @@ On a public web service, open the **Traffic** tab and use the **Public traffic**
 
 ## Anubis bot protection
 
-Visitors may see a challenge first. If this protection is unavailable, your site is unavailable.
+Before a visitor first reaches the site, their browser solves a small proof-of-work check. It's automatic, takes a moment, and needs no clicking or captcha. After that, the visitor gets through. This stops scrapers and AI crawlers that hammer sites.
+
+If this protection is unavailable, your site is unavailable.
+
+These paths are always let through without a check:
+
+- `/.well-known/*`, for example certificate and app verification files
+- the favicon (`ico`, `png`, `gif`, `jpg`, `jpeg` or `svg`)
+- `/robots.txt` and `/sitemap.xml`
+- WordPress sitemap indexes at `/wp-sitemap.xml` and `/sitemap_index.xml`, for GET and HEAD requests
+
+Search engines that are verified by their published IP ranges also get through, so SEO isn't hurt:
+
+- Google (common crawlers)
+- Bing
+- DuckDuckGo
+- Apple (Applebot)
+- Qwant
+- Mojeek
+- Seznam
+- Ibou
+
+A bot that only claims to be Googlebot, but doesn't come from Google's addresses, still gets the check.
+
+Everyone else gets the check. It uses a fast algorithm at difficulty 4, which is light for real browsers. Visitors need JavaScript enabled. API clients, webhooks, uptime monitors, RSS readers and other non-browser clients will be challenged, so leave this off for services that serve APIs or webhooks, or use a separate service for those.
 
 ## CrowdSec IP protection
 
