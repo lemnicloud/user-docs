@@ -507,28 +507,6 @@ article img,
   }
 }
 
-.docs-console-link {
-  display: inline-flex;
-  align-items: center;
-  height: 2rem;
-  padding: 0 0.75rem;
-  margin-left: 0.5rem;
-  background: var(--ifm-color-primary);
-  color: var(--docs-primary-foreground);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none !important;
-  white-space: nowrap;
-}
-
-.docs-console-link:hover,
-.docs-console-link:focus {
-  color: var(--docs-primary-foreground);
-  filter: brightness(1.08);
-  text-decoration: none;
-}
-
 /* ---- Pixel brand ---- */
 .docs-brand {
   display: flex;

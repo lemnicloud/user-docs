@@ -40,7 +40,7 @@ const config = {
         width: 40,
         height: 26,
       },
-      items: [{ type: 'html', position: 'right', value: '<a class="docs-console-link" href="/app/">Open console</a>' }],
+      items: [{ type: 'html', position: 'right', value: '<a class="navbar__item navbar__link" href="/app/">Console</a>' }],
     },
     colorMode: { respectPrefersColorScheme: true },
   },
