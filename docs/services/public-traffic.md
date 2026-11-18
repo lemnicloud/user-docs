@@ -36,11 +36,37 @@ Everyone else gets the check. It uses a fast algorithm at difficulty 4, which is
 
 ## CrowdSec IP protection
 
-Banned IP addresses get a blocked page.
+CrowdSec watches the platform's HTTP access logs for your service and spots bad behavior, then bans the IP for 4 hours. The ban also applies to a whole IP range when the alert is for a range.
+
+It looks for behavior such as:
+
+- probing for admin panels
+- probing for sensitive files such as `.env` or `.git`
+- path traversal, SQL injection and XSS probing
+- login brute force
+- known bad or scanner user agents
+- aggressive crawling of non-static pages
+- WordPress scans
+- open-proxy abuse and backdoor attempts
+- attempts to exploit well-known vulnerabilities, including Log4Shell, Spring4Shell, Confluence, Fortinet, F5, VMware, Grafana and many more
+
+It is also connected to CrowdSec's community network, so IPs reported as attackers by other CrowdSec users are blocked too. Well-known good actors, such as major search engine crawlers and CDNs, are let through so they aren't banned.
+
+A banned visitor gets a blocked page for those 4 hours.
 
 ## CrowdSec AppSec
 
-Suspicious requests are blocked. By default, large uploads (over 64 KiB) or uploads with no known size are rejected, so leave this off for upload-heavy apps, or test it first.
+CrowdSec AppSec is a web application firewall. It inspects each request before it reaches your app and blocks known attacks inline.
+
+It carries virtual patches for hundreds of known vulnerabilities in popular software, including WordPress plugins, Laravel debug mode, the Symfony profiler, exposed `.env` or `.git/config` files, Confluence, Jenkins, Ivanti, MOVEit, a Next.js middleware bypass and more. The rules are kept up to date, so an outdated plugin gets some protection even before you update it. That isn't a replacement for updating.
+
+It also has generic rules, for example blocking PHP files run from WordPress uploads, listing of the uploads folder, and server-side template injection. Requests with no user agent may be flagged.
+
+By default, large uploads (over 64 KiB) or uploads with no known size are rejected, so leave this off for upload-heavy apps, or test it first.
+
+If CrowdSec IP protection is also on, AppSec blocks feed CrowdSec alerts.
+
+If a legitimate request gets blocked, for example an unusual API payload, try turning AppSec off for that service.
 
 ## Using them together
 
