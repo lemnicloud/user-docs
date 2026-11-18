@@ -2,7 +2,7 @@
 title: Public traffic
 ---
 
-Public traffic is optional HTTP protection that runs before requests reach your service. You can turn protections on or off without a deploy.
+Public traffic is optional HTTP addons that run before requests reach your service. You can turn protections on or off without a deploy.
 
 On a public web service, open the **Traffic** tab and use the **Public traffic** card. Private applications and workers have no Traffic tab. The card lists the protections available to you.
 
