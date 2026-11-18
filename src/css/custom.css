@@ -123,13 +123,13 @@ html {
 
   /* Overlay for the docs image zoom popup. Follows the page tokens in both themes. */
   --docs-zoom-overlay: color-mix(in oklch, var(--docs-background) 88%, var(--docs-foreground));
+  /* Lucide chevron-down, square caps, used as a CSS mask. */
+  --docs-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Console-matching chrome. Tokens and night-sky come from frontend/src/styles/theme.css. */
 .theme-doc-sidebar-container,
 .navbar-sidebar {
-  isolation: isolate;
-  overflow: hidden;
   background-color: var(--docs-sidebar);
   color: var(--docs-sidebar-foreground);
   border-color: var(--docs-sidebar-border);
@@ -141,9 +141,41 @@ html {
   --ifm-navbar-link-hover-color: var(--docs-sidebar-accent-foreground);
 }
 
+/* overflow/clip-path on the container would trap sticky/fixed descendants
+   and let the pane scroll away with the page. The mobile drawer can clip. */
+.navbar-sidebar {
+  isolation: isolate;
+  overflow: hidden;
+}
+
 @media (min-width: 997px) {
   .theme-doc-sidebar-container {
+    overflow: visible;
+    clip-path: none !important;
+    align-self: flex-start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+    margin-top: calc(-1 * var(--ifm-navbar-height));
     border-right: 1px solid var(--docs-sidebar-border) !important;
+  }
+
+  /* Fixed so the pane still covers the footer, which sits outside DocRoot. */
+  .theme-doc-sidebar-container .docs-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: var(--doc-sidebar-width);
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--docs-sidebar);
+    border-right: 1px solid var(--docs-sidebar-border);
   }
 }
 
@@ -507,6 +539,22 @@ article img,
   }
 }
 
+/* Plain Console link; a muted ghost fill appears only on hover. */
+.docs-console-link {
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border: 0;
+  color: var(--ifm-navbar-link-color);
+  text-decoration: none;
+}
+
+.docs-console-link:hover,
+.docs-console-link:focus-visible {
+  background: var(--docs-muted);
+  color: var(--ifm-navbar-link-color);
+  text-decoration: none;
+}
+
 /* ---- Pixel brand ---- */
 .docs-brand {
   display: flex;
@@ -665,44 +713,173 @@ article img,
 /* ---- Sidebar nav typography ---- */
 .theme-doc-sidebar-container .menu,
 .navbar-sidebar .menu {
-  padding: 0.25rem 0.5rem 1.5rem;
+  padding: 0.25rem 0 1.5rem;
+}
+
+/* Nested lists don't inset the row, so the active fill can meet the pane edge. */
+.theme-doc-sidebar-container .menu .menu__list .menu__list,
+.navbar-sidebar .menu .menu__list .menu__list {
+  padding-left: 0;
 }
 
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
-.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link:hover,
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link--active {
   color: var(--docs-sidebar-muted);
   background: transparent;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 11px;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  padding-top: 0.85rem;
+  padding-bottom: 0.35rem;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Category headers are never boxed, even on the category's own page. */
+.menu__list-item-collapsible,
+.menu__list-item-collapsible:hover,
+.menu__list-item-collapsible--active,
+.menu__list-item-collapsible--active > .menu__link,
+.menu__list-item-collapsible--active > .menu__link--active,
+.menu__list-item-collapsible .menu__link--active {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible--active > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible--active > .menu__link--active {
+  color: var(--docs-sidebar-foreground);
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover > .menu__link--active {
+  color: var(--docs-sidebar-foreground);
+}
+
+.menu__link {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 400;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.menu__link--sublist,
+.menu__link--sublist-caret {
+  display: flex;
+  align-items: center;
+}
+
+/* Hover is a subtle fill only, with no border or outline. */
+.menu__link:hover,
+.menu__caret:hover,
+.menu__list-item-collapsible:hover > .menu__link,
+.menu__list-item-collapsible:hover > .menu__caret,
+.menu__list-item-collapsible .menu__link:hover {
+  background: color-mix(in oklch, var(--docs-sidebar-foreground) 10%, transparent) !important;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Active leaf: console accent fill and a 2px turquoise bar at the pane edge. */
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--docs-sidebar-accent);
+  color: var(--docs-sidebar-accent-foreground);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  border: 0;
+  box-shadow: none;
+}
+
+.menu__link--active:not(.menu__link--sublist):hover {
+  background: var(--docs-sidebar-accent);
+  color: var(--docs-sidebar-accent-foreground);
+}
+
+.menu__link--active:not(.menu__link--sublist)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--docs-sidebar-primary);
+}
+
+.menu__link:focus,
+.menu__caret:focus {
+  outline: none;
+}
+
+.menu__link:focus-visible,
+.menu__caret:focus-visible {
+  outline: 2px solid var(--docs-ring);
+  outline-offset: -2px;
+}
+
+/* Thin square chevron in place of Infima's large, dark arrow. */
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  margin: 0;
+  margin-left: auto;
+  background-color: var(--docs-sidebar-muted);
+  background-image: none;
+  background-size: auto;
+  filter: none;
+  opacity: 1;
+  -webkit-mask: var(--docs-chevron) center / contain no-repeat;
+  mask: var(--docs-chevron) center / contain no-repeat;
+  transform: rotate(0deg);
+  transition: transform 200ms ease, background-color 150ms ease;
+}
+
+.menu__list-item--collapsed .menu__link--sublist::after,
+.menu__list-item--collapsed .menu__link--sublist-caret::after,
+.menu__list-item--collapsed .menu__caret::before {
+  transform: rotate(-90deg);
+}
+
+.menu__list-item-collapsible:hover .menu__link--sublist-caret::after,
+.menu__list-item-collapsible:hover .menu__caret::before,
+.menu__caret:hover::before,
+.menu__link--sublist-caret:hover::after {
+  background-color: var(--docs-sidebar-foreground);
+}
+
+.menu__caret {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0 0.5rem 0 0.25rem;
+  border-radius: 0;
+}
+
+.menu__caret:hover {
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__caret {
   padding-top: 0.85rem;
   padding-bottom: 0.35rem;
 }
 
-.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover {
-  background: transparent;
-}
-
-.menu__link {
-  font-size: 0.875rem;
-  font-weight: 400;
-  border-radius: 0;
-  border-left: 2px solid transparent;
-}
-
-.menu__link--active:not(.menu__link--sublist) {
-  background: var(--docs-sidebar-accent);
-  color: var(--docs-sidebar-accent-foreground);
-  border-left-color: var(--docs-sidebar-primary);
-  font-weight: 500;
-}
-
-.menu__caret::before,
-.menu__link--sublist-caret::after {
-  opacity: 0.55;
+.docs-sidebar .menu,
+.theme-doc-sidebar-container .menu {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .theme-doc-sidebar-container .thin-scrollbar::-webkit-scrollbar-thumb {
@@ -757,22 +934,6 @@ article img,
 
 @media (min-width: 997px) {
   .docs-footer {
-    position: relative;
-    margin-left: 0;
-  }
-
-  .docs-footer::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--doc-sidebar-width);
-    background: var(--docs-sidebar);
-    border-right: 1px solid var(--docs-sidebar-border);
-  }
-
-  .docs-footer__inner {
     margin-left: var(--doc-sidebar-width);
   }
 }
