@@ -713,13 +713,16 @@ article img,
 /* ---- Sidebar nav typography ---- */
 .theme-doc-sidebar-container .menu,
 .navbar-sidebar .menu {
-  padding: 0.25rem 0 1.5rem;
+  padding: 0.25rem 0.5rem 1.5rem;
 }
 
-/* Nested lists don't inset the row, so the active fill can meet the pane edge. */
+/* One indent per nesting level, with a thin guide in the sidebar border color.
+   Top-level leaves stay flush with category headers. */
 .theme-doc-sidebar-container .menu .menu__list .menu__list,
 .navbar-sidebar .menu .menu__list .menu__list {
-  padding-left: 0;
+  margin-left: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--docs-sidebar-border);
 }
 
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link,
@@ -739,7 +742,6 @@ article img,
 
 /* Category headers are never boxed, even on the category's own page. */
 .menu__list-item-collapsible,
-.menu__list-item-collapsible:hover,
 .menu__list-item-collapsible--active,
 .menu__list-item-collapsible--active > .menu__link,
 .menu__list-item-collapsible--active > .menu__link--active,
@@ -775,15 +777,29 @@ article img,
   align-items: center;
 }
 
-/* Hover is a subtle fill only, with no border or outline. */
-.menu__link:hover,
-.menu__caret:hover,
+/* Paint hover once on the row so the caret and label light up together.
+   Infima's per-button background transition is disabled. */
+.menu__list-item-collapsible,
+.menu__link,
+.menu__caret {
+  transition: none;
+}
+
+.menu__list-item-collapsible:hover {
+  background: color-mix(in oklch, var(--docs-sidebar-foreground) 10%, transparent);
+}
+
 .menu__list-item-collapsible:hover > .menu__link,
 .menu__list-item-collapsible:hover > .menu__caret,
-.menu__list-item-collapsible .menu__link:hover {
-  background: color-mix(in oklch, var(--docs-sidebar-foreground) 10%, transparent) !important;
-  border: 0;
-  box-shadow: none;
+.menu__list-item-collapsible .menu__link:hover,
+.menu__list-item-collapsible .menu__caret:hover,
+.menu__caret:hover {
+  background: transparent !important;
+}
+
+/* Leaf items have no row container; hover fill goes on the link itself. */
+.menu__link:hover:not(.menu__link--sublist) {
+  background: color-mix(in oklch, var(--docs-sidebar-foreground) 10%, transparent);
 }
 
 /* Active leaf: console accent fill and a 2px turquoise bar at the pane edge. */
@@ -839,7 +855,7 @@ article img,
   -webkit-mask: var(--docs-chevron) center / contain no-repeat;
   mask: var(--docs-chevron) center / contain no-repeat;
   transform: rotate(0deg);
-  transition: transform 200ms ease, background-color 150ms ease;
+  transition: transform 200ms ease;
 }
 
 .menu__list-item--collapsed .menu__link--sublist::after,
