@@ -14,15 +14,6 @@ npm install
 
 `yarn` is also installed if you prefer it in your own build script. See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
-## Port and environment
-
-The default service port is 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset. The runtime also sets `NODE_REPL_HISTORY` to an empty string so the process does not write a REPL history file.
-
-| Variable | Value |
-| --- | --- |
-| `NODE_REPL_HISTORY` | empty |
-| `PORT` | Set from the service port |
-
 ## Starter
 
 ```js
