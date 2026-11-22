@@ -108,4 +108,4 @@ Download the archive from Drive and extract it with a Zstandard-capable tar tool
 
 ![Google Drive folder containing the docs-mariadb-data export archive](/img/backups/drive-folder.png)
 
-Automated import into a new volume is not yet available; contact your operator to restore an archive into a new volume.
+Putting the files back is up to you. For example, extract the archive and upload its contents to a volume with an [S3 client](storage.md#use-an-s3-client).
