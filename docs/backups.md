@@ -63,6 +63,8 @@ Owners, admins, and developers can connect an account. Viewers can see connected
 
 If connections are unavailable, ask your platform operator to enable them.
 
+![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
+
 A new connection creates a folder in your Drive named `Angelcloud  exports`. Each connection gets its own folder. Accounts connected earlier keep the folder they already use, including `AngelCloud backups` if that was created at the time. **Open folder** opens that folder in Drive.
 
 **Disconnect** removes the account from the namespace. Existing Drive files are kept. Scheduled exports that still use that account will fail until you choose another connection. An upload already running may finish.
@@ -74,6 +76,8 @@ A new connection creates a folder in your Drive named `Angelcloud  exports`. Eac
 3. Select the source volume and a **Google Drive account**. **Manage integrations** opens Integrations in a new tab, so your unsaved schedule stays available.
 4. Choose the schedule and how many exports to keep, then review and save.
 
+![Create a schedule Task step, with Volume export selected for docs-mariadb-data and the My Google Drive account](/img/backups/schedule-export-task.png)
+
 Export schedules appear on **Scheduled jobs**. The **Automatic snapshots** list on a volume's **Snapshots** tab shows snapshot schedules only.
 
 All schedules use UTC. Editing, pausing, **Run now**, and overlapping-run behavior work the same as for snapshot schedules. See [Scheduled jobs](scheduled-jobs.md).
@@ -83,6 +87,8 @@ All schedules use UTC. Editing, pausing, **Run now**, and overlapping-run behavi
 Files are named with the volume name, a UTC timestamp, and a unique suffix, and end in `.tar.zst`. For example, `data-20261122T113000Z-abcdefghijklmnopqrstuvwx.tar.zst`.
 
 Successful runs in the schedule's history link to the file in Drive as **Open export**, followed by the filename. History keeps the latest 50 runs for 30 days.
+
+![Schedule page for docs-mariadb drive export, with a succeeded run and an Open export link](/img/backups/export-run-history.png)
 
 Storage uses your Drive quota. While an export is running, the temporary snapshot also counts toward namespace storage.
 
@@ -98,4 +104,8 @@ Deleting the schedule or disconnecting Drive keeps existing exports. Work alread
 
 ### Recover files
 
-Download the archive from Drive and extract it with a Zstandard-capable tar tool. Automated import into a new volume is not yet available; contact your operator to restore an archive into a new volume.
+Download the archive from Drive and extract it with a Zstandard-capable tar tool.
+
+![Google Drive folder containing the docs-mariadb-data export archive](/img/backups/drive-folder.png)
+
+Automated import into a new volume is not yet available; contact your operator to restore an archive into a new volume.
