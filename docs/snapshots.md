@@ -50,14 +50,15 @@ a new tab so your unsaved schedule stays available. New connections create an
 continue using their original folders. If Google Drive is unavailable,
 ask your platform operator to enable account connections.
 
-Each export is a full `.tar.gz` archive taken from a temporary snapshot, so your
+Each export is a full `.tar.zst` archive (Zstandard-compressed tar) taken from a temporary snapshot, so your
 application can keep running. The temporary snapshot is removed after the export
 finishes. Successful runs link to the file in Drive. Storage uses your Drive
 quota; retention deletes only older exports made by that schedule after a
 successful backup. Deleting the schedule or disconnecting Drive keeps existing
 exports. Work already running can finish.
 
-Download an archive from Drive to recover files. Automated import is not yet
+Download an archive from Drive to recover files with a Zstandard-capable tar
+tool. Existing `.tar.gz` backups can still be extracted using gzip. Automated import is not yet
 available; contact your operator to restore an archive into a new volume.
 Database files are crash-consistent and may require recovery; this does not run
 a database-native dump. ACLs and extended attributes are not included. Native
