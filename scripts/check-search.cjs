@@ -31,7 +31,7 @@ async function main() {
       ['angelcloud.lemniskett.moe', ['Introduction', 'Create a service']],
       ['PORT', ['Build and run']],
       ['ANGEL_', ['Environment and secrets']],
-      ['quiescing', ['Snapshots']],
+      ['quiescing', ['Backups']],
       ['SigV4', ['Troubleshooting']],
       ['"lemniskett"', ['Introduction', 'Create a service']],
       ['"public HTTPS address"', ['Introduction']],
