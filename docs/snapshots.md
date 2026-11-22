@@ -42,9 +42,12 @@ To take snapshots on a schedule, use [Scheduled jobs](scheduled-jobs.md). You ca
 ## Back up to Google Drive
 
 For a copy outside your volume's runner, create a scheduled job and choose
-**Volume export**. Select the volume, connect your Google Drive account, then
-choose the schedule and how many exports to keep. Connections create an
-**AngelCloud backups** folder in your Drive. If Google Drive is unavailable,
+**Volume export**. Connect your Google Drive account in namespace
+**Settings → Integrations**, then select it in the schedule. Choose the source
+volume, schedule, and how many exports to keep. **Manage integrations** opens in
+a new tab so your unsaved schedule stays available. New connections create an
+`Angelcloud  exports` folder (two spaces) in your Drive. Existing connections
+continue using their original folders. If Google Drive is unavailable,
 ask your platform operator to enable account connections.
 
 Each export is a full `.tar.gz` archive taken from a temporary snapshot, so your
