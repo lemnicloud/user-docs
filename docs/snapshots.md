@@ -58,7 +58,7 @@ successful backup. Deleting the schedule or disconnecting Drive keeps existing
 exports. Work already running can finish.
 
 Download an archive from Drive to recover files with a Zstandard-capable tar
-tool. Existing `.tar.gz` backups can still be extracted using gzip. Automated import is not yet
+tool. Automated import is not yet
 available; contact your operator to restore an archive into a new volume.
 Database files are crash-consistent and may require recovery; this does not run
 a database-native dump. ACLs and extended attributes are not included. Native
