@@ -69,8 +69,8 @@ Public access is object delivery, not static website hosting. There is no automa
 
 ## Resize and delete
 
-Use the volume's **Settings** tab at `/app/ns/<namespace>/storage/<volume>/settings` to resize it within your namespace's allowance. Retained [snapshots](snapshots.md) consume space alongside live files, so deleting a live file may not immediately free the expected capacity.
+Use the volume's **Settings** tab at `/app/ns/<namespace>/storage/<volume>/settings` to resize it within your namespace's allowance. Retained [snapshots](backups.md#snapshots) consume space alongside live files, so deleting a live file may not immediately free the expected capacity.
 
 ![Settings tab of angelweb-data, showing used capacity, the attachment, and resize](/img/storage/volume-settings.png)
 
-Before deleting a volume, detach it, pause or delete its enabled [snapshot schedules](scheduled-jobs.md), and delete its snapshots. Deletion permanently removes its files. A volume pending deletion may continue to count against the namespace allocation until its data has been removed.
+Before deleting a volume, detach it, pause or delete its enabled [recovery schedules](scheduled-jobs.md), and delete its snapshots. Deletion permanently removes its files. A volume pending deletion may continue to count against the namespace allocation until its data has been removed.

@@ -57,4 +57,4 @@ Use the public URL for browser sign-in. Other services on the same [private netw
 
 ## Backups and limits
 
-Snapshot `/srv/data` from [Snapshots](../snapshots.md) to keep the SQLite database (or point `DB_CONNECTION_STRING` at a PostgreSQL service you back up separately) and uploads under `UPLOAD_PATH`.
+Snapshot `/srv/data` from [Snapshots](../backups.md#snapshots) to keep the SQLite database (or point `DB_CONNECTION_STRING` at a PostgreSQL service you back up separately) and uploads under `UPLOAD_PATH`.

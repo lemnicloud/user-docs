@@ -25,4 +25,4 @@ The public app is on Traffic at the service address. Other services on the same 
 
 ## Backups and limits
 
-Snapshot `/srv/data` from [Snapshots](../snapshots.md) if you need a point-in-time copy of `pb_data` (and hooks or public files). Restore uses a new volume from that snapshot.
+Snapshot `/srv/data` from [Snapshots](../backups.md#snapshots) if you need a point-in-time copy of `pb_data` (and hooks or public files). Restore uses a new volume from that snapshot.

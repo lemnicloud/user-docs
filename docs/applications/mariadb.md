@@ -44,7 +44,7 @@ MariaDB lets you create users and databases from the service's **Actions** tab. 
 
 ## Backups
 
-Snapshot the volume from [Snapshots](../snapshots.md), or schedule that from [Scheduled jobs](../scheduled-jobs.md). A snapshot of a running database is crash-consistent, not a logical dump. For a restore you attach the snapshot as a new volume.
+Snapshot the volume from [Snapshots](../backups.md#snapshots), or schedule that from [Scheduled jobs](../scheduled-jobs.md). A snapshot of a running database is crash-consistent, not a logical dump. For a restore you attach the snapshot as a new volume.
 
 ## Good to know
 

@@ -3,7 +3,7 @@ title: Settings
 description: "Open namespace Settings to see your credit balance, identity, and resource limits, and to manage billing and namespace options."
 ---
 
-**Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits.
+**Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits. The page has **General** and **Integrations** tabs. Use **Integrations** to connect a Google Drive account for [volume exports](backups.md#connect-google-drive).
 
 ![Settings page showing Billing and General for the shared namespace angel](/img/settings/page.png)
 

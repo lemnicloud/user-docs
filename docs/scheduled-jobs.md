@@ -1,9 +1,9 @@
 ---
 title: Scheduled jobs
-description: "Set up scheduled jobs in an angelcloud namespace to take recurring volume snapshots. Jobs do not run arbitrary commands inside a service."
+description: "Set up scheduled jobs in an angelcloud namespace for recurring volume snapshots and Google Drive exports. Jobs do not run arbitrary commands inside a service."
 ---
 
-**Scheduled jobs** at `/app/ns/<namespace>/cron` runs recurring platform tasks in a namespace. The only task today is a volume snapshot. Jobs do not run arbitrary commands inside a service.
+**Scheduled jobs** at `/app/ns/<namespace>/cron` runs recurring platform tasks in a namespace. The tasks today are a volume snapshot and a volume export to Google Drive. Jobs do not run arbitrary commands inside a service.
 
 Namespace readers can view schedules and history. Approved owners, admins, and developers can create, edit, pause, resume, run now, and delete them.
 
@@ -13,13 +13,13 @@ You can also start from a volume's **Snapshots** tab, which opens the same edito
 
 ## Create a schedule
 
-Open **Scheduled jobs** and choose **New**, or start from **Snapshots** on a volume. The editor is `/app/ns/<namespace>/cron/new`.
+Open **Scheduled jobs** and choose **Create a schedule**, or start from **Snapshots** on a volume. The editor is `/app/ns/<namespace>/cron/new`.
 
 It follows four steps: Task, Schedule, Retention, and Review. One section is open at a time; completed sections show a short summary and can be reopened. **Create** is only available on Review.
 
-1. **Task**: choose volume snapshot and the target volume.
+1. **Task**: choose **Volume snapshot** or **Volume export**, and the target volume. For an export, select a connected **Google Drive account**. Connect accounts under [Settings → Integrations](backups.md#connect-google-drive).
 2. **Schedule**: hourly, daily, weekly, or a custom cron expression. Review the upcoming runs next to the form.
-3. **Retention**: keep all snapshots from this schedule, or keep only the last specified number of completed ones.
+3. **Retention**: keep all recovery points from this schedule, or keep only the last specified number of completed ones. Snapshot cleanup happens on the volume. Export cleanup removes older archives from Drive after a successful backup.
 4. **Review**: confirm the summary and save, or save as paused.
 
 ![Schedule step with Daily at 00:00 UTC and the upcoming-run preview](/img/scheduled-jobs/new-schedule.png)
@@ -39,12 +39,12 @@ Each job has a detail page at `/app/ns/<namespace>/cron/<job>`: status, next run
 - **Run now** works even while paused and does not move the next automatic run.
 - **Pause** stops future automatic runs and retention cleanup.
 - Editing recomputes the next run from the save time and makes the saving user the execution account. You can't change the task or target on an existing schedule; create a new one instead.
-- Deleting a schedule removes its history but keeps its snapshots and does not cancel work already queued.
+- Deleting a schedule removes its history but keeps its snapshots and exported files, and does not cancel work already queued.
 
 ## Retention and run states
 
-Retention deletes only completed snapshots that belong to that schedule. Manual snapshots and other schedules' snapshots are left alone. A new snapshot must complete before an older recovery point is removed, so leave enough space for the next capture.
+Retention deletes only completed recovery points that belong to that schedule. Manual snapshots and other schedules' snapshots or exports are left alone. For snapshots, a new capture must complete before an older recovery point is removed, so leave enough space for the next one. For exports, storage uses your Drive quota; see [Exports](backups.md#retention-and-failures).
 
-Runs can be running, succeeded, failed, or skipped. A still-running capture prevents overlapping runs of the same schedule. After downtime, missed occurrences are combined into one attempt rather than replayed in a burst. Check failed or skipped runs and maintenance errors on the schedule page.
+Runs can be running, succeeded, failed, or skipped. A still-running job prevents overlapping runs of the same schedule. After downtime, missed occurrences are combined into one attempt rather than replayed in a burst. Check failed or skipped runs and maintenance errors on the schedule page. Successful exports link to the file in Drive as **Open export**.
 
-Taking and restoring snapshots by hand is covered in [Snapshots](snapshots.md).
+Taking and restoring snapshots by hand, and setting up Google Drive exports, are covered in [Backups](backups.md).

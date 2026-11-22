@@ -70,7 +70,18 @@ const config = {
       theme: { customCss: './src/css/custom.css' },
     }],
   ],
-  plugins: ['./plugins/catalog.js', './plugins/robots.js'],
+  plugins: [
+    './plugins/catalog.js',
+    './plugins/robots.js',
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          { from: '/snapshots', to: '/backups' },
+        ],
+      },
+    ],
+  ],
   clientModules: ['./src/clientModules/imageZoom.js'],
   themeConfig: {
     image: 'img/social-card.png',

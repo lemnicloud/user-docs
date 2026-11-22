@@ -51,7 +51,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Data and connectivity',
-      items: ['storage', 'snapshots', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
+      items: ['storage', 'backups', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
     },
     {
       type: 'category',

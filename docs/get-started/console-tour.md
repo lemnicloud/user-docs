@@ -19,12 +19,12 @@ Everything in the sidebar belongs to the current namespace.
 | --- | --- |
 | Services | All services in the namespace, with their status, source, cells and latest activity. **New service** is here. |
 | Storage | Storage usage, the repositories and build caches your services use, and volumes. |
-| Scheduled jobs | Recurring tasks, such as automatic volume snapshots. See [Scheduled jobs](../scheduled-jobs.md). |
+| Scheduled jobs | Recurring tasks, such as automatic volume snapshots and Google Drive exports. See [Scheduled jobs](../scheduled-jobs.md). |
 | Networks | Private networks that let services talk to each other by name. |
 | Secrets | Git clone credentials, and S3 credentials for backups and snapshots storage. See [Secrets](../secrets.md). |
 | Activity | Who changed resources, API outcomes, automatic runtime upgrades, and scheduled actions. See [Activity](../activity.md). |
 | Members | People with access and their roles. Only shown for shared namespaces. See [Members](../members.md). |
-| Settings | Balance, namespace details, resource limits and deleting the namespace. See [Settings](../settings.md). |
+| Settings | Balance, namespace details, integrations, resource limits and deleting the namespace. See [Settings](../settings.md). |
 
 On the Services page, the counters at the top (**All services**, **Ready**, **Deploying**, **Needs attention**, **Inactive**) double as filters. Branches are listed under the service they belong to and can be folded away.
 

@@ -58,4 +58,4 @@ Clients use the public URL. Other services on the same [private network](../doma
 
 ## Backups and limits
 
-Snapshot `/srv/data` from [Snapshots](../snapshots.md) to keep the SQLite database and vault files. If you use PostgreSQL, back up that database as well.
+Snapshot `/srv/data` from [Snapshots](../backups.md#snapshots) to keep the SQLite database and vault files. If you use PostgreSQL, back up that database as well.
