@@ -37,3 +37,25 @@ Restores need space for a new volume and a positive credit balance. Storage work
 ## Automatic snapshots
 
 To take snapshots on a schedule, use [Scheduled jobs](scheduled-jobs.md). You can start from **Scheduled jobs** in the sidebar, or from this tab with the volume already selected.
+
+## Back up to Google Drive
+
+For a copy outside your volume's runner, create a scheduled job and choose
+**Volume export**. Select the volume, connect your Google Drive account, then
+choose the schedule and how many exports to keep. Connections create an
+**AngelCloud backups** folder in your Drive. If Google Drive is unavailable,
+ask your platform operator to enable account connections.
+
+Each export is a full `.tar.gz` archive taken from a temporary snapshot, so your
+application can keep running. The temporary snapshot is removed after the export
+finishes. Successful runs link to the file in Drive. Storage uses your Drive
+quota; retention deletes only older exports made by that schedule after a
+successful backup. Deleting the schedule or disconnecting Drive keeps existing
+exports. Work already running can finish.
+
+Download an archive from Drive to recover files. Automated import is not yet
+available; contact your operator to restore an archive into a new volume.
+Database files are crash-consistent and may require recovery; this does not run
+a database-native dump. ACLs and extended attributes are not included. Native
+volume encryption is not carried into the archive; anyone with access to the
+file in Drive can read its contents.
