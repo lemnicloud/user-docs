@@ -65,7 +65,7 @@ If connections are unavailable, ask your platform operator to enable them.
 
 ![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
 
-A new connection creates a folder in your Drive named `Angelcloud  exports`. Each connection gets its own folder. Accounts connected earlier keep the folder they already use, including `AngelCloud backups` if that was created at the time. **Open folder** opens that folder in Drive.
+A new connection creates a folder in your Drive named `Angelcloud  exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
 
 **Disconnect** removes the account from the namespace. Existing Drive files are kept. Scheduled exports that still use that account will fail until you choose another connection. An upload already running may finish.
 
