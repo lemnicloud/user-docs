@@ -1,5 +1,6 @@
 ---
 title: Members
+description: "Invite teammates to a shared angelcloud namespace and assign roles so they can help manage services. Personal namespaces do not have members."
 ---
 
 **Members** at `/app/ns/<namespace>/members` lists the people who can access a shared namespace. Personal namespaces don't have members and don't show this item in the sidebar.

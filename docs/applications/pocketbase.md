@@ -1,5 +1,6 @@
 ---
 title: PocketBase
+description: "Run the latest PocketBase on angelcloud as a public web service on port 8090, an open source backend in a single binary."
 ---
 
 PocketBase is an open source backend in a single binary. This application is the latest PocketBase. It is a public web service on port 8090.

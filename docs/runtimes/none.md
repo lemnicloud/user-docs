@@ -1,5 +1,7 @@
 ---
-title: None
+title: None runtime
+description: "Use the None runtime on angelcloud for a minimal FreeBSD environment, when you already have a statically linked binary or a start script with no language runtime."
+sidebar_label: None
 ---
 
 **None** is a minimal FreeBSD environment with no compiler or interpreter. Use it when you already have a statically linked binary, or a start script that does not need a language runtime.

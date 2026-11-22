@@ -1,5 +1,6 @@
 ---
 title: Pocket ID
+description: "Run Pocket ID on angelcloud to let users sign in with passkeys. It is an OpenID Connect and OAuth 2.0 provider on port 1411."
 ---
 
 Pocket ID is an OpenID Connect and OAuth 2.0 provider that lets users sign in with passkeys. This application is the latest Pocket ID. It is a public web service on port 1411.

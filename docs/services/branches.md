@@ -1,5 +1,6 @@
 ---
 title: Branch services
+description: "Deploy another Git branch as its own angelcloud service, with its own cells, variables, volumes, address, and cost. It stays until you delete it."
 ---
 
 A branch service deploys another Git branch of a repository service as a service of its own, for example `my-app-staging` next to `my-app`. It has its own cells, variables, volumes, address and costs, and stays until you delete it. It's not a temporary preview.

@@ -1,5 +1,6 @@
 ---
 title: Environment and secrets
+description: "Set run and build variables for an angelcloud service, including write-only secrets. Saving run variables rolls a new release without rebuilding."
 ---
 
 A service has two sets of variables:

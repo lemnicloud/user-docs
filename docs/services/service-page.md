@@ -1,5 +1,6 @@
 ---
 title: The service page
+description: "Open a service to see its status, deployments, logs, domains, and settings. Visit opens the public address; Deploy starts a new release."
 ---
 
 Click a service on the **Services** page to open it. The header shows its status, source and type. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.

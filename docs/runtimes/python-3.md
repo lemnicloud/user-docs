@@ -1,5 +1,6 @@
 ---
 title: Python 3
+description: "Deploy Python apps on angelcloud with Python 3.14. The runtime uses a virtual environment under /srv/.venv when you install packages with pip3."
 ---
 
 The Python 3 runtime is Python 3.14. Use `python3` / `python3.14` and `pip3` / `pip3.14`. `python3` uses `/srv/.venv` when that virtualenv exists, otherwise the runtime's Python. `pip3` creates the virtualenv the first time it is missing, then runs that environment's pip.

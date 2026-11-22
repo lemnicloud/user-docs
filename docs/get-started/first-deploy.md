@@ -1,5 +1,6 @@
 ---
 title: Deploy your first service
+description: "Deploy your first angelcloud service from the built-in editor, without a Git repository. You need a verified account and some credit."
 ---
 
 This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a verified account and some credit in the namespace.

@@ -1,5 +1,6 @@
 ---
 title: Scheduled jobs
+description: "Set up scheduled jobs in an angelcloud namespace to take recurring volume snapshots. Jobs do not run arbitrary commands inside a service."
 ---
 
 **Scheduled jobs** at `/app/ns/<namespace>/cron` runs recurring platform tasks in a namespace. The only task today is a volume snapshot. Jobs do not run arbitrary commands inside a service.

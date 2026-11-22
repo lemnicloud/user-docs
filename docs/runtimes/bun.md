@@ -1,5 +1,6 @@
 ---
 title: Bun
+description: "Deploy JavaScript and TypeScript apps on angelcloud with the latest Bun runtime, an all-in-one toolkit for your code."
 ---
 
 Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun.

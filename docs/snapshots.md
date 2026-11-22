@@ -1,5 +1,6 @@
 ---
 title: Snapshots
+description: "Create volume snapshots in angelcloud as recovery points you can restore later. You need namespace write access; S3 does not have to be enabled."
 ---
 
 A snapshot is a recovery point for a volume. Create and manage snapshots from the volume's **Snapshots** tab at `/app/ns/<namespace>/storage/<volume>/snapshots`. You need namespace write access; S3 does not need to be enabled.

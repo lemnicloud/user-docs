@@ -1,5 +1,6 @@
 ---
 title: PHP
+description: "Deploy PHP apps on angelcloud with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
 ---
 
 The PHP runtime serves your application with Apache 2.4 and PHP-FPM 8.5. It includes common extensions such as mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, and imagick.

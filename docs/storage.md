@@ -1,5 +1,6 @@
 ---
 title: Persistent storage and S3
+description: "Create and attach volumes so your data survives deploys and restarts. The Storage page also lists repository copies and build caches toward your limits."
 ---
 
 **Storage** at `/app/ns/<namespace>/storage` lists repository copies, build caches, and volumes in the namespace, with usage toward the namespace's storage limits.

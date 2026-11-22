@@ -1,22 +1,64 @@
 const siteUrl = process.env.SITE_URL || 'https://angelcloud.lemniskett.moe';
 
+const siteDescription =
+  'Run your apps on FreeBSD with angelcloud. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS.';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'angelcloud docs',
   favicon: 'favicon.svg',
-  tagline: 'Deploy and manage your services',
+  tagline: 'Run your apps on FreeBSD, each service in its own jail',
   url: siteUrl,
   baseUrl: '/docs/',
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'angelcloud',
+        url: siteUrl,
+        description: 'A FreeBSD platform that runs your apps, each service in its own jail.',
+      }),
+    },
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'angelcloud docs',
+        url: `${siteUrl}/docs/`,
+        description: siteDescription,
+        publisher: { '@type': 'Organization', name: 'angelcloud', url: siteUrl },
+      }),
+    },
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'angelcloud',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'FreeBSD',
+        url: siteUrl,
+        description: 'A FreeBSD platform that runs your apps, each service in its own jail.',
+      }),
+    },
+  ],
   presets: [
     ['classic', {
       docs: { routeBasePath: '/', sidebarPath: './sidebars.js' },
       blog: false,
       pages: false,
       sitemap: {
+        lastmod: 'date',
         changefreq: null,
         priority: null,
         ignorePatterns: ['/docs/404.html'],
@@ -31,6 +73,12 @@ const config = {
   plugins: ['./plugins/catalog.js', './plugins/robots.js'],
   clientModules: ['./src/clientModules/imageZoom.js'],
   themeConfig: {
+    image: 'img/social-card.png',
+    metadata: [
+      { property: 'og:type', content: 'website' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+    ],
     navbar: {
       title: 'angelcloud / docs',
       logo: {

@@ -1,5 +1,6 @@
 ---
 title: Activity
+description: "The Activity feed lists namespace changes and automatic actions for the last 90 days, with filters for action, source, result, and resource."
 ---
 
 **Activity** at `/app/ns/<namespace>/activity` lists namespace changes and automatic actions. History is kept for 90 days. The feed starts when this feature is enabled; it does not import older deployment history.

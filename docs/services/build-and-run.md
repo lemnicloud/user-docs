@@ -1,5 +1,6 @@
 ---
 title: Build and run
+description: "See how every angelcloud deploy fetches your source, runs your build, and starts cells behind the load balancer, and how ports and workers fit in."
 ---
 
 Every deploy goes through the same three stages, which match the numbered parts of **Settings > Deployment workflow**:

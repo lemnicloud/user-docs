@@ -1,5 +1,6 @@
 ---
 title: Node.js 24
+description: "Deploy JavaScript and TypeScript apps on angelcloud with Node.js 24. The runtime includes npm and yarn."
 ---
 
 Node.js 24 is a JavaScript runtime for servers, web apps, and scripts. npm and yarn are included.

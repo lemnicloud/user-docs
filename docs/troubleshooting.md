@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+description: "Fix failed deploys and services that will not start. Begin with the Deployments tab, then check cell state, logs, credentials, and common error messages."
 ---
 
 Start with the service's **Deployments** tab. Open the failed deployment's events and build log. For a service that deployed but does not serve requests, check **Overview** for its cell state, then **Logs & Monitoring** if available.

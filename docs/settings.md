@@ -1,5 +1,6 @@
 ---
 title: Settings
+description: "Open namespace Settings to see your credit balance, identity, and resource limits, and to manage billing and namespace options."
 ---
 
 **Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits.

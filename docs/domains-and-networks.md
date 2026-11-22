@@ -1,5 +1,6 @@
 ---
 title: Domains and private networks
+description: "Add custom domains to your public services, upload certificates, and connect services on a private network so they can talk without a public address."
 ---
 
 ## Add a custom domain

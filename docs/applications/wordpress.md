@@ -1,5 +1,6 @@
 ---
 title: WordPress
+description: "Set up WordPress on angelcloud with a MariaDB database. This guide walks through creating the services and finishing the console setup."
 ---
 
 WordPress 7.1.4, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.

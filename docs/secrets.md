@@ -1,5 +1,6 @@
 ---
 title: Secrets
+description: "Store git clone credentials and S3 credentials for backups and snapshots on angelcloud. Values are encrypted and cannot be read back after you save them."
 ---
 
 The **Secrets** page at `/app/ns/<namespace>/secrets` holds only git clone credentials, and S3 credentials for backups and snapshots storage. Values are encrypted and can't be read back after you save them.

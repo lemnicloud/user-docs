@@ -1,5 +1,6 @@
 ---
 title: Create a service
+description: "Create an angelcloud service from your Git repository, the code editor, or a packaged application. Public services go through source, traffic, resources, and compute."
 ---
 
 Open **Services** and choose **New service**. Public services follow Service → Source → Traffic → Resources → Compute. Private applications skip Traffic, and the cost estimate and **Create & deploy** button appear on the last one. Creating the service starts its first deployment straight away.

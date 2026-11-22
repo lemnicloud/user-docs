@@ -1,6 +1,7 @@
 ---
 slug: /
 title: Introduction
+description: "Run your apps on FreeBSD with angelcloud. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS."
 ---
 
 angelcloud runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and angelcloud builds it, starts it and puts it behind HTTPS.
