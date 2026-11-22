@@ -551,6 +551,14 @@ article img,
   .navbar__inner .navbar__brand {
     display: none;
   }
+
+  /* Infima's .container/.row/.col only leave 1rem (--ifm-spacing-horizontal)
+     between the sidebar and the article. Raise the container's left padding
+     so the effective gap is 3rem; the row's negative margin still cancels
+     only that 1rem. Mobile is unchanged. */
+  main .container {
+    padding-left: 3rem;
+  }
 }
 
 /* Plain Console link; a muted ghost fill appears only on hover. */
