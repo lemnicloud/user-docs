@@ -64,7 +64,9 @@ const config = {
         ignorePatterns: ['/docs/404.html'],
         createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
           const items = await defaultCreateSitemapItems(params);
-          return [{ url: new URL('/', params.siteConfig.url).href }, ...items];
+          // The site root and the legal pages are served by the console, outside /docs.
+          const root = ['/', '/privacy', '/tos'].map((page) => ({ url: new URL(page, params.siteConfig.url).href }));
+          return [...root, ...items];
         },
       },
       theme: { customCss: './src/css/custom.css' },

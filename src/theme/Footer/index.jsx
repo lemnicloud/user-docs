@@ -7,6 +7,8 @@ export default function Footer() {
         <nav className="docs-footer__links" aria-label="Footer">
           <a href="/">Home</a>
           <a href="/app/">Console</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/tos">Terms</a>
         </nav>
       </div>
     </footer>
