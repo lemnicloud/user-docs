@@ -109,3 +109,11 @@ The service's **Actions** tab is where you can change things after setup.
 
 - **The database won't connect.** Check that WordPress and MariaDB are on the same private network, and that the database name, username, and password match the MariaDB user you created.
 - **The step stays on Deploy.** Choose **Check again**. The service needs to finish starting before the next setup steps appear.
+
+## Advanced settings
+
+Set the optional `WORDPRESS_SUB_PATH` [environment variable](../services/environment.md) to serve WordPress under a path such as `/blog`. It defaults to `/`, which serves WordPress at the root of your domain. With `/blog`, visitors who open the root are redirected to `/blog/`, and the dashboard is at `/blog/wp-admin/`.
+
+Start the value with `/`. Use letters, numbers, hyphens, or underscores in each path segment. In **Install WordPress** or **Site settings**, enter only the HTTPS origin, such as `https://example.com`. WordPress adds the path from the variable.
+
+Set this before installing when possible. Changing it later changes public URLs and may require signing in again and updating absolute links stored in your content.
