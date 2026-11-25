@@ -3,17 +3,11 @@ title: PHP (Apache)
 description: "Deploy PHP apps on angelcloud with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
 ---
 
-**PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as [PHP (lighttpd)](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
+**PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as the [PHP runtime with lighttpd](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
 
 Apache serves the document root of your service. In the editor that is `/srv`, and the starter file is `index.php`.
 
 ## Build and start
-
-The example build script is:
-
-```sh
-composer install
-```
 
 Apache serves static files from the document root and passes `.php` to PHP-FPM. `DirectoryIndex` is `index.php index.html`. `.htaccess` is honoured (`AllowOverride All`). PHP output and Apache's error log go to the service's stdout through fifos.
 

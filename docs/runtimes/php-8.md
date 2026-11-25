@@ -1,9 +1,9 @@
 ---
-title: PHP (lighttpd)
+title: PHP
 description: "Deploy PHP apps on angelcloud with lighttpd and PHP-FPM 8.5."
 ---
 
-Choose **PHP (lighttpd)** on the **Runtime** tab to deploy your own PHP application. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md).
+Choose **PHP** on the **Runtime** tab to deploy your own PHP application with lighttpd. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md).
 
 ## Build and start
 
