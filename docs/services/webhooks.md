@@ -1,6 +1,6 @@
 ---
 title: Deploy on push
-description: "Redeploy an angelcloud Git service when its branch is pushed. Add a webhook under Automatic deploys; each branch service needs its own."
+description: "Redeploy an angelbase Git service when its branch is pushed. Add a webhook under Automatic deploys; each branch service needs its own."
 ---
 
 A webhook redeploys a service whenever its branch is pushed. Webhooks are under **Settings > Automatic deploys > Webhooks** and are available for services built from a Git repository, including branch services. Each service has its own webhooks, so a branch needs its own to deploy on push. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have webhooks.

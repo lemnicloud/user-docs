@@ -1,11 +1,11 @@
-const siteUrl = process.env.SITE_URL || 'https://angelcloud.lemniskett.moe';
+const siteUrl = process.env.SITE_URL || 'https://angelbase.lemniskett.moe';
 
 const siteDescription =
-  'Run your apps on FreeBSD with angelcloud. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS.';
+  'Run your apps on FreeBSD with angelbase. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS.';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'angelcloud docs',
+  title: 'angelbase docs',
   favicon: 'favicon.svg',
   tagline: 'Run your apps on FreeBSD, each service in its own jail',
   url: siteUrl,
@@ -21,7 +21,7 @@ const config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'angelcloud',
+        name: 'angelbase',
         url: siteUrl,
         description: 'A FreeBSD platform that runs your apps, each service in its own jail.',
       }),
@@ -32,10 +32,10 @@ const config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'angelcloud docs',
+        name: 'angelbase docs',
         url: `${siteUrl}/docs/`,
         description: siteDescription,
-        publisher: { '@type': 'Organization', name: 'angelcloud', url: siteUrl },
+        publisher: { '@type': 'Organization', name: 'angelbase', url: siteUrl },
       }),
     },
     {
@@ -44,7 +44,7 @@ const config = {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'angelcloud',
+        name: 'angelbase',
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'FreeBSD',
         url: siteUrl,
@@ -93,9 +93,9 @@ const config = {
       { property: 'og:image:height', content: '630' },
     ],
     navbar: {
-      title: 'angelcloud / docs',
+      title: 'angelbase / docs',
       logo: {
-        alt: 'angelcloud mascot',
+        alt: 'angelbase mascot',
         src: 'img/mascot.svg',
         srcDark: 'img/mascot-dark.svg',
         width: 40,

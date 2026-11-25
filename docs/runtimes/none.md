@@ -1,6 +1,6 @@
 ---
 title: None runtime
-description: "Use the None runtime on angelcloud for a minimal FreeBSD environment, when you already have a statically linked binary or a start script with no language runtime."
+description: "Use the None runtime on angelbase for a minimal FreeBSD environment, when you already have a statically linked binary or a start script with no language runtime."
 sidebar_label: None
 ---
 
@@ -30,7 +30,7 @@ The runtime sets no extra environment variables. Put credentials in the service'
 #!/bin/sh
 
 while true; do
-    echo "Hello from angelcloud!"
+    echo "Hello from angelbase!"
     sleep 600
 done
 ```

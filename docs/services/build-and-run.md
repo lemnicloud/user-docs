@@ -1,11 +1,11 @@
 ---
 title: Build and run
-description: "See how every angelcloud deploy fetches your source, runs your build, and starts cells behind the load balancer, and how ports and workers fit in."
+description: "See how every angelbase deploy fetches your source, runs your build, and starts cells behind the load balancer, and how ports and workers fit in."
 ---
 
 Every deploy goes through the same three stages, which match the numbered parts of **Settings > Deployment workflow**:
 
-1. Source: angelcloud fetches the configured branch or tag, or takes the current editor file.
+1. Source: angelbase fetches the configured branch or tag, or takes the current editor file.
 2. Build: your build script runs, if you have one.
 3. Run: cells start with your start command and are put behind the load balancer once they're up.
 
@@ -13,7 +13,7 @@ Changes to the workflow take effect on the next deploy. They don't touch what's 
 
 ## Ports and service types
 
-A web service needs a port. angelcloud sets environment variable `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
+A web service needs a port. angelbase sets environment variable `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
 
 Turn off **Public HTTP** in the creation form’s **Traffic** step to create a worker: no public address, no inbound traffic. Use this for queue consumers, bots and other background jobs.
 
@@ -82,7 +82,7 @@ Without a volume, new cells start on the new release before the old ones stop, s
 
 ## Reset the stored repository
 
-angelcloud keeps its own clone of your repository. If checkouts keep failing because that clone is in a bad state, open the **...** menu on **Deployment workflow** and choose **Reset repository**. The clone is deleted and the current branch is downloaded again. Running cells keep serving their files. For a service with branches, the whole family is reset.
+angelbase keeps its own clone of your repository. If checkouts keep failing because that clone is in a bad state, open the **...** menu on **Deployment workflow** and choose **Reset repository**. The clone is deleted and the current branch is downloaded again. Running cells keep serving their files. For a service with branches, the whole family is reset.
 
 ## Change the repository
 

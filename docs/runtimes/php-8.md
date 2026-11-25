@@ -1,6 +1,6 @@
 ---
 title: PHP
-description: "Deploy PHP apps on angelcloud with lighttpd and PHP-FPM 8.5."
+description: "Deploy PHP apps on angelbase with lighttpd and PHP-FPM 8.5."
 ---
 
 Choose **PHP** on the **Runtime** tab to deploy your own PHP application with lighttpd. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
@@ -52,7 +52,7 @@ The proxy also sets `X-Forwarded-For` to the client's IP address.
 <?php
 
 header('Content-Type: text/plain; charset=UTF-8');
-echo "Hello from angelcloud!";
+echo "Hello from angelbase!";
 ```
 
 Put public assets in the document root, typically `/srv`. Put database credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if uploads or other files need to survive a deploy.

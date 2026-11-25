@@ -1,6 +1,6 @@
 ---
 title: Bun
-description: "Deploy JavaScript and TypeScript apps on angelcloud with the latest Bun runtime, an all-in-one toolkit for your code."
+description: "Deploy JavaScript and TypeScript apps on angelbase with the latest Bun runtime, an all-in-one toolkit for your code."
 ---
 
 Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun.
@@ -31,7 +31,7 @@ const server = Bun.serve({
     const { pathname } = new URL(req.url);
 
     if (pathname === "/") {
-      return new Response("Hello from angelcloud");
+      return new Response("Hello from angelbase");
     }
 
     return Response.json(

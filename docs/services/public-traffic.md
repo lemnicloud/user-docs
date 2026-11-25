@@ -1,6 +1,6 @@
 ---
 title: Public traffic
-description: "Turn on optional HTTP addons in front of a public angelcloud service, such as bot protection and a web application firewall, without a new deploy."
+description: "Turn on optional HTTP addons in front of a public angelbase service, such as bot protection and a web application firewall, without a new deploy."
 ---
 
 Public traffic is optional HTTP addons that run before requests reach your service. You can turn protections on or off without a deploy.

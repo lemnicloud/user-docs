@@ -1,6 +1,6 @@
 ---
 title: Source editor
-description: "Edit a single-file service in the angelcloud console. The source editor lives on the service Overview tab and keeps your code with the service."
+description: "Edit a single-file service in the angelbase console. The source editor lives on the service Overview tab and keeps your code with the service."
 ---
 
 Services created from the code editor keep their code in a single file that you edit in the console. The **Source editor** is on the service's **Overview** tab.

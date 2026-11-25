@@ -1,6 +1,6 @@
 ---
 title: Python 3
-description: "Deploy Python apps on angelcloud with Python 3.14. The runtime uses a virtual environment under /srv/.venv when you install packages with pip3."
+description: "Deploy Python apps on angelbase with Python 3.14. The runtime uses a virtual environment under /srv/.venv when you install packages with pip3."
 ---
 
 The Python 3 runtime is Python 3.14. Use `python3` / `python3.14` and `pip3` / `pip3.14`. `python3` uses `/srv/.venv` when that virtualenv exists, otherwise the runtime's Python. `pip3` creates the virtualenv the first time it is missing, then runs that environment's pip.
@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
-        self.wfile.write(b"Hello from angelcloud!")
+        self.wfile.write(b"Hello from angelbase!")
 
 HTTPServer(("0.0.0.0", int(os.getenv("PORT", 8080))), Handler).serve_forever()
 ```

@@ -1,6 +1,6 @@
 ---
 title: PostgreSQL
-description: "Run PostgreSQL 18 on angelcloud for a reliable relational database with JSON, full-text search, and extensions. A solid default for most apps."
+description: "Run PostgreSQL 18 on angelbase for a reliable relational database with JSON, full-text search, and extensions. A solid default for most apps."
 ---
 
 PostgreSQL 18 is an open source relational database known for reliability, standards compliance, and features like JSON, full-text search, and extensions. It's a solid default for most applications.

@@ -1,6 +1,6 @@
 ---
 title: MariaDB
-description: "Run MariaDB 11.8 on angelcloud as a drop-in replacement for MySQL. Set the admin password, create users, and connect from other services on the private network."
+description: "Run MariaDB 11.8 on angelbase as a drop-in replacement for MySQL. Set the admin password, create users, and connect from other services on the private network."
 ---
 
 MariaDB 11.8 is an open source relational database and a drop-in replacement for MySQL. Apps, drivers, and tools built for MySQL, such as WordPress, work with it unchanged.

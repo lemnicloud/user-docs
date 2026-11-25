@@ -24,7 +24,7 @@ The static artifact is `build/`. Docusaurus is needed at build time; production 
 
 ## Publish at /docs
 
-The intended public address is `https://angelcloud.lemniskett.moe/docs/`. To target another origin, set `SITE_URL` during the build:
+The intended public address is `https://angelbase.lemniskett.moe/docs/`. To target another origin, set `SITE_URL` during the build:
 
 ```sh
 SITE_URL=https://cloud.example.com bun run build
@@ -58,7 +58,7 @@ No backup or previous release is retained. Extraction and validation happen befo
 
 ### Routing on the existing host
 
-The `angelcloud.lemniskett.moe` site in `/data/srv/apps/caddy.service/conf/Caddyfile` serves `/docs/` directly from `www/docs`. `/docs` redirects to `/docs/`. Missing documentation files serve the generated `404.html` with HTTP status 404. Other requests continue through the backend proxy at `127.0.0.1:3000`.
+The `angelbase.lemniskett.moe` site in `/data/srv/apps/caddy.service/conf/Caddyfile` serves `/docs/` directly from `www/docs`. `/docs` redirects to `/docs/`. Missing documentation files serve the generated `404.html` with HTTP status 404. Other requests continue through the backend proxy at `127.0.0.1:3000`.
 
 `deploy/Caddyfile` records the routing directives used inside that existing site block. It is a **site-block excerpt**, not a standalone server configuration. Keep the host's existing TLS, logging, and access restrictions around these directives. No extra gateway service or change to the platform edge's `console_upstream` is needed for this host.
 

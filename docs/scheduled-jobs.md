@@ -1,6 +1,6 @@
 ---
 title: Scheduled jobs
-description: "Set up scheduled jobs in an angelcloud namespace for recurring volume snapshots and Google Drive exports. Jobs do not run arbitrary commands inside a service."
+description: "Set up scheduled jobs in an angelbase namespace for recurring volume snapshots and Google Drive exports. Jobs do not run arbitrary commands inside a service."
 ---
 
 **Scheduled jobs** at `/app/ns/<namespace>/cron` runs recurring platform tasks in a namespace. The tasks today are a volume snapshot and a volume export to Google Drive. Jobs do not run arbitrary commands inside a service.

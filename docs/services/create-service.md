@@ -1,6 +1,6 @@
 ---
 title: Create a service
-description: "Create an angelcloud service from your Git repository, the code editor, or a packaged application. Public services go through source, traffic, resources, and compute."
+description: "Create an angelbase service from your Git repository, the code editor, or a packaged application. Public services go through source, traffic, resources, and compute."
 ---
 
 Open **Services** and choose **New service**. Public services follow Service → Source → Traffic → Resources → Compute. Private applications skip Traffic, and the cost estimate and **Create & deploy** button appear on the last one. Creating the service starts its first deployment straight away.
@@ -13,7 +13,7 @@ You can deploy three kinds of source:
 
 ## Step 1: Service
 
-**Service identity** is the name: 3 to 50 lowercase letters, digits or dashes, starting and ending with a letter or digit. For a web service it becomes part of the address, `<name>.<namespace>.in.angelcloud.lemniskett.moe`. You can't rename a service later.
+**Service identity** is the name: 3 to 50 lowercase letters, digits or dashes, starting and ending with a letter or digit. For a web service it becomes part of the address, `<name>.<namespace>.in.angelbase.lemniskett.moe`. You can't rename a service later.
 
 Under **Runtime or application**, choose the **Runtime** tab for your own code or the **Application** tab for packaged software. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
@@ -24,7 +24,7 @@ Under **Runtime or application**, choose the **Runtime** tab for your own code o
 ### From a Git repository
 
 1. Choose the **Repository** tab and paste the repository URL. Use the **HTTPS** / **SSH** switch to pick the transport; switching rewrites the URL to the other form.
-2. Under **Credentials**, choose how angelcloud signs in to the repository. Public HTTPS repositories need none.
+2. Under **Credentials**, choose how angelbase signs in to the repository. Public HTTPS repositories need none.
 3. Set **Branch or tag**. It defaults to `master`, so change it if your repository uses `main`.
 4. Set **Working directory** if the app lives in a subdirectory, such as `apps/api` in a monorepo. Leave it empty for the repository root.
 
@@ -113,4 +113,4 @@ Choose **Create & deploy**. The console opens the new service's page, where you 
 
 ## Where your source is kept
 
-angelcloud keeps its own copy of each repository and editor file, plus a build cache per service. Both are listed under **Storage** and count towards the namespace's repository storage. If a stored repository gets into a bad state, **Reset repository** in the service's [Deployment workflow](build-and-run.md#reset-the-stored-repository) downloads it again.
+angelbase keeps its own copy of each repository and editor file, plus a build cache per service. Both are listed under **Storage** and count towards the namespace's repository storage. If a stored repository gets into a bad state, **Reset repository** in the service's [Deployment workflow](build-and-run.md#reset-the-stored-repository) downloads it again.

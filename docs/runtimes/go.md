@@ -1,6 +1,6 @@
 ---
 title: Go
-description: "Deploy Go services on angelcloud with the latest Go runtime, an open source language well suited to networked apps."
+description: "Deploy Go services on angelbase with the latest Go runtime, an open source language well suited to networked apps."
 ---
 
 Go is an open source language for networked services. This runtime provides the latest Go.
@@ -72,7 +72,7 @@ func main() {
 	}
 
 	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hello from angelcloud!")
+		fmt.Fprintln(w, "Hello from angelbase!")
 	})
 
 	log.Printf("Listening on port %s", port)

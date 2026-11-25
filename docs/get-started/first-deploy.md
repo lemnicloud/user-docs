@@ -1,6 +1,6 @@
 ---
 title: Deploy your first service
-description: "Deploy your first angelcloud service from the built-in editor, without a Git repository. You need a verified account and some credit."
+description: "Deploy your first angelbase service from the built-in editor, without a Git repository. You need a verified account and some credit."
 ---
 
 This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a verified account and some credit in the namespace.
@@ -50,7 +50,7 @@ For this service you don't need storage, a network or variables. Leave **Persist
 
 The console opens the service page. Under **Latest activity** you can follow the deployment as it goes from Queued to Checking out, Rolling out and Ready. The build output is under **Build log**.
 
-Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with `Hello from angelcloud!`.
+Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with `Hello from angelbase!`.
 
 ![Overview of docs-hello, with status Ready, release v2, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
 

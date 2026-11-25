@@ -22,7 +22,7 @@ DNS changes may take time to become visible. Checks are limited to once every 30
 
 ### Root domains
 
-For a root domain such as `example.com`, use your DNS provider's CNAME flattening, ALIAS, or ANAME record to point to the service hostname. Also add the `_angelcloud.example.com` TXT record and token shown in the console, then check DNS.
+For a root domain such as `example.com`, use your DNS provider's CNAME flattening, ALIAS, or ANAME record to point to the service hostname. Also add the `_angelbase.example.com` TXT record and token shown in the console, then check DNS.
 
 Root domains require TXT verification because flattening hides the original CNAME. If your DNS provider cannot point a root domain this way, connect `www.example.com` and redirect the root domain at the provider.
 
@@ -32,7 +32,7 @@ CNAME verification requires a directly visible CNAME. When using Cloudflare, cho
 
 ![docs-demo.lemniskett.moe with CNAME and TXT records, before the domain is ready](/img/networking/root-domain-txt.png)
 
-Automatic HTTPS requires DNS to point directly to angelcloud's load balancer. For a Cloudflare-proxied setup, [Origin Certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is recommended. Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
+Automatic HTTPS requires DNS to point directly to angelbase's load balancer. For a Cloudflare-proxied setup, [Origin Certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is recommended. Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
 
 ![Use your own certificate dialog, with a certificate pasted and the private key blurred](/img/networking/origin-certificate.png)
 

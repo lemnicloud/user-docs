@@ -1,6 +1,6 @@
 ---
 title: Accounts, namespaces, and billing
-description: "Manage personal and shared namespaces, credits, and compute or storage costs in angelcloud. See how billing works and where to find your balance."
+description: "Manage personal and shared namespaces, credits, and compute or storage costs in angelbase. See how billing works and where to find your balance."
 ---
 
 ## Personal and shared namespaces

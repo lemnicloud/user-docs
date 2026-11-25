@@ -28,7 +28,7 @@ async function main() {
 
     for (const [term, expected] of [
       ['lemniskett', ['Introduction', 'Create a service']],
-      ['angelcloud.lemniskett.moe', ['Introduction', 'Create a service']],
+      ['angelbase.lemniskett.moe', ['Introduction', 'Create a service']],
       ['PORT', ['Build and run']],
       ['ANGEL_', ['Environment and secrets']],
       ['quiescing', ['Backups']],

@@ -1,6 +1,6 @@
 ---
 title: PHP (Apache)
-description: "Deploy PHP apps on angelcloud with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
+description: "Deploy PHP apps on angelbase with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
 ---
 
 **PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as the [PHP runtime with lighttpd](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
@@ -52,7 +52,7 @@ The proxy also sets `X-Forwarded-For` to the client's IP address.
 <?php
 
 header('Content-Type: text/plain; charset=UTF-8');
-echo "Hello from angelcloud!";
+echo "Hello from angelbase!";
 ```
 
 Put public assets in the document root, typically `/srv`. Put database credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if uploads or other files need to survive a deploy.

@@ -1,4 +1,4 @@
-/** The angelcloud mark, copied from frontend/src/components/logo.tsx. */
+/** The angelbase mark, copied from frontend/src/components/logo.tsx. */
 export const MARK = [
   '.......TTTTTT.......',
   '......T......T......',

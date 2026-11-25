@@ -1,6 +1,6 @@
 ---
 title: Environment and secrets
-description: "Set run and build variables for an angelcloud service, including write-only secrets. Saving run variables rolls a new release without rebuilding."
+description: "Set run and build variables for an angelbase service, including write-only secrets. Saving run variables rolls a new release without rebuilding."
 ---
 
 A service has two sets of variables:
@@ -18,7 +18,7 @@ Saving creates a new release from the code that's already running and rolls the 
 
 Keys are uppercase letters, digits and underscores. Lowercase letters and other characters are converted as you type.
 
-![Environment tab with a secret variable hidden and the Set by the angelcloud](/img/services/service-environment.png)
+![Environment tab with a hidden secret and platform-managed variables](/img/services/service-environment.png)
 
 ## Secrets
 

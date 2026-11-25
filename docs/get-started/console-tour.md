@@ -1,6 +1,6 @@
 ---
 title: Console tour
-description: "A tour of the angelcloud console: the sidebar, top bar, your profile, and where to find services, storage, domains, and billing."
+description: "A tour of the angelbase console: the sidebar, top bar, your profile, and where to find services, storage, domains, and billing."
 ---
 
 The console lives at `/app/`. Every page has the same frame: the sidebar on the left, a top bar, and the page itself.

@@ -1,6 +1,6 @@
 ---
 title: Scaling
-description: "Scale an angelcloud service by changing the tier and the number of cells, or set cells to 0 to stop it and pause compute charges."
+description: "Scale an angelbase service by changing the tier and the number of cells, or set cells to 0 to stop it and pause compute charges."
 ---
 
 Scaling is under **Settings > Compute & scale**. **Reset** throws away changes you haven't applied.

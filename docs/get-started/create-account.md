@@ -1,6 +1,6 @@
 ---
 title: Create an account
-description: "Create an angelcloud account and a personal namespace, then confirm your email so you can create and deploy services."
+description: "Create an angelbase account and a personal namespace, then confirm your email so you can create and deploy services."
 ---
 
 Signing up gives you an account and a personal namespace. You need to confirm your email before you can create or deploy anything.

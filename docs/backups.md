@@ -1,6 +1,6 @@
 ---
 title: Backups
-description: "Protect angelcloud volume data with snapshots you can restore later, or with scheduled exports to Google Drive."
+description: "Protect angelbase volume data with snapshots you can restore later, or with scheduled exports to Google Drive."
 ---
 
 There are two ways to protect a volume: **snapshots**, which stay with the volume so you can restore a copy later, and **exports**, which send a scheduled archive to your Google Drive.
@@ -59,13 +59,13 @@ Owners, admins, and developers can connect an account. Viewers can see connected
 
 1. Enter a name for the connection and choose **Connect Google Drive**.
 2. Allow popups if your browser asks, then sign in to Google and grant access.
-3. Google lets angelcloud create and manage files it adds to your Drive, not your other Drive files. Credentials are encrypted and never shown.
+3. Google lets angelbase create and manage files it adds to your Drive, not your other Drive files. Credentials are encrypted and never shown.
 
 If connections are unavailable, ask your platform operator to enable them.
 
 ![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
 
-A new connection creates a folder in your Drive named `Angelcloud exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
+A new connection creates a folder in your Drive named `Angelbase exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
 
 **Disconnect** removes the account from the namespace. Existing Drive files are kept. Scheduled exports that still use that account will fail until you choose another connection. An upload already running may finish.
 

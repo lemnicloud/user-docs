@@ -1,6 +1,6 @@
 ---
 title: Node.js 24
-description: "Deploy JavaScript and TypeScript apps on angelcloud with Node.js 24. The runtime includes npm and yarn."
+description: "Deploy JavaScript and TypeScript apps on angelbase with Node.js 24. The runtime includes npm and yarn."
 ---
 
 Node.js 24 is a JavaScript runtime for servers, web apps, and scripts. npm and yarn are included.
@@ -24,7 +24,7 @@ const port = Number(process.env.PORT || 3000);
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('Hello from angelcloud!\n');
+  res.end('Hello from angelbase!\n');
 });
 
 server.listen(port, '0.0.0.0', () => {

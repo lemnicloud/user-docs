@@ -1,12 +1,12 @@
 ---
 slug: /
 title: Introduction
-description: "Run your apps on FreeBSD with angelcloud. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS."
+description: "Run your apps on FreeBSD with angelbase. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS."
 ---
 
-angelcloud runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and angelcloud builds it, starts it and puts it behind HTTPS.
+angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and angelbase builds it, starts it and puts it behind HTTPS.
 
-These docs assume you know your way around Git, environment variables, builds and ports. They explain the parts that are specific to angelcloud.
+These docs assume you know your way around Git, environment variables, builds and ports. They explain the parts that are specific to angelbase.
 
 ## Concepts
 
@@ -18,7 +18,7 @@ A namespace holds services, volumes, networks, secrets and a credit balance. Sig
 
 A service is one thing you deploy. Its type depends on its port:
 
-- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.in.angelcloud.lemniskett.moe`.
+- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.in.angelbase.lemniskett.moe`.
 - A worker has no port. It runs in the background and receives no traffic.
 - A private service is a ready-to-use application, such as a database, whose port is only reachable inside a private network.
 

@@ -4,9 +4,9 @@ import Logo from './Logo';
 
 export default function DocsBrand({ className = '' }) {
   return (
-    <Link to={useBaseUrl('/')} className={`docs-brand ${className}`.trim()} aria-label="angelcloud docs home">
+    <Link to={useBaseUrl('/')} className={`docs-brand ${className}`.trim()} aria-label="angelbase docs home">
       <Logo className="docs-brand__logo" />
-      <span className="docs-brand__name">angelcloud</span>
+      <span className="docs-brand__name">angelbase</span>
     </Link>
   );
 }

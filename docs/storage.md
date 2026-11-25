@@ -48,10 +48,10 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 
 ![S3 tab of angelweb-data set to Private, with the namespace endpoint](/img/storage/volume-s3.png)
 
-For the AWS CLI, configure a dedicated profile using `aws configure --profile angelcloud`, then upload a file:
+For the AWS CLI, configure a dedicated profile using `aws configure --profile angelbase`, then upload a file:
 
 ```sh
-aws --profile angelcloud --endpoint-url https://YOUR-NAMESPACE.YOUR-STORAGE-DOMAIN \
+aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.YOUR-STORAGE-DOMAIN \
   s3 cp ./notes.txt s3://YOUR-VOLUME/notes.txt
 ```
 

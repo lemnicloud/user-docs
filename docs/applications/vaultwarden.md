@@ -1,6 +1,6 @@
 ---
 title: Vaultwarden
-description: "Run Vaultwarden on angelcloud, an unofficial Bitwarden-compatible password manager server, as a public web service on port 8080."
+description: "Run Vaultwarden on angelbase, an unofficial Bitwarden-compatible password manager server, as a public web service on port 8080."
 ---
 
 Vaultwarden is an unofficial Bitwarden-compatible server. This application is the latest Vaultwarden. It is a public web service on port 8080.
