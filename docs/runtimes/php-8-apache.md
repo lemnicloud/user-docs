@@ -5,23 +5,20 @@ description: "Deploy PHP apps on angelcloud with Apache 2.4 and PHP-FPM 8.5, inc
 
 **PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as the [PHP runtime with lighttpd](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
 
-Apache serves the document root of your service. In the editor that is `/srv`, and the starter file is `index.php`.
-
 ## Build and start
 
-Apache serves static files from the document root and passes `.php` to PHP-FPM. `DirectoryIndex` is `index.php index.html`. `.htaccess` is honoured (`AllowOverride All`). PHP output and Apache's error log go to the service's stdout through fifos.
+The editor starter is `index.php`, started with `angelcloud-php-apache /srv`. For a Git repository with a dedicated public directory, set the start command to `angelcloud-php-apache public`.
+
+Apache serves static files from the document root and passes `.php` to PHP-FPM. Directory index files are `index.php` and `index.html`. `.htaccess` is honoured. PHP output and Apache's error log go to the service's output.
 
 See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
 ## Port and environment
 
-Apache listens on the service port, on all interfaces. The default port is 3000. The port must be 1024 or higher; the process cannot bind a privileged port.
-
-Useful environment variables:
+Apache listens on the service port, which defaults to 3000 and must be between 1024 and 65535. Set PHP options in the service's [environment](../services/environment.md).
 
 | Variable | Default |
 | --- | --- |
-| `PORT` | required, 1024–65535 |
 | `PHP_MEMORY_LIMIT` | `128M` |
 | `PHP_MAX_EXECUTION_TIME` | `30` |
 | `PHP_ERROR_REPORTING` | `E_ALL` |

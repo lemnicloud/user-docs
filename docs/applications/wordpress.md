@@ -112,6 +112,8 @@ The service's **Actions** tab is where you can change things after setup.
 
 ## Advanced settings
 
+WordPress is served by lighttpd and PHP 8.5. Pretty permalinks and the REST API work without `.htaccess`. lighttpd ignores `.htaccess`, so a plugin that depends on Apache directives will not apply those rules.
+
 PHP-FPM starts workers on demand and stops idle workers after 10 seconds by default. WordPress supports the same [PHP-FPM environment variables](../runtimes/php-8.md#port-and-environment) as the standalone PHP runtimes.
 
 Set the optional `WORDPRESS_SUB_PATH` [environment variable](../services/environment.md) to serve WordPress under a path such as `/blog`. It defaults to `/`, which serves WordPress at the root of your domain. With `/blog`, visitors who open the root are redirected to `/blog/`, and the dashboard is at `/blog/wp-admin/`.

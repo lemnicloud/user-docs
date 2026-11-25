@@ -3,15 +3,15 @@ title: PHP
 description: "Deploy PHP apps on angelcloud with lighttpd and PHP-FPM 8.5."
 ---
 
-Choose **PHP** on the **Runtime** tab to deploy your own PHP application with lighttpd. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md).
+Choose **PHP** on the **Runtime** tab to deploy your own PHP application with lighttpd. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
 
 ## Build and start
 
-The code editor starts with `index.php` and uses `angelcloud-php-lighttpd /srv`. For a Git repository with a dedicated public directory, set the start command to `angelcloud-php-lighttpd public`.
+The editor starter is `index.php`, started with `angelcloud-php-lighttpd /srv`. For a Git repository with a dedicated public directory, set the start command to `angelcloud-php-lighttpd public`.
 
-The launcher resolves `public` from your service's working directory. Keep private application files outside that directory. lighttpd serves existing static files and sends `.php` requests to PHP-FPM. If the document root has an `index.php`, requests whose paths do not match a file go to that front controller with the original URL and query string. Choose [PHP (Apache)](php-8-apache.md) for applications that rely on `.htaccess`.
+A relative document root is resolved from your service's working directory. Keep private application files outside that directory. lighttpd serves existing static files and sends `.php` requests to PHP-FPM. Directory index files are `index.php` and `index.html`. If the document root has an `index.php`, requests whose paths do not match a file go to that front controller with the original URL and query string. lighttpd does not read `.htaccess`. Choose [PHP (Apache)](php-8-apache.md) for applications that rely on it.
 
-See [Build and run](../services/build-and-run.md) and [Detecting HTTPS](php-8-apache.md#detecting-https).
+See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
 ## Port and environment
 
@@ -31,3 +31,28 @@ lighttpd listens on the service port, which defaults to 3000 and must be between
 | `PHP_OPCACHE_REVALIDATE_FREQ` | `120` |
 
 By default, PHP-FPM starts workers when requests arrive and stops them after 10 seconds idle. Set `PHP_FPM_PM_CONTROL=dynamic` to keep spare workers running.
+
+OPcache is enabled at FPM startup. With the default timestamp check, file changes can take up to 120 seconds to show up unless you restart the service.
+
+## Detecting HTTPS
+
+Traffic reaches your app over plain HTTP, so you can't rely on `$_SERVER['HTTPS']`. Check the `X-Forwarded-Proto` header instead. Put this early, for example at the top of `index.php` or your front controller, or in a file loaded before the framework, so checks like `is_ssl()` pick it up:
+
+```php
+if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+```
+
+The proxy also sets `X-Forwarded-For` to the client's IP address.
+
+## Starter
+
+```php
+<?php
+
+header('Content-Type: text/plain; charset=UTF-8');
+echo "Hello from angelcloud!";
+```
+
+Put public assets in the document root, typically `/srv`. Put database credentials in the service's [environment](../services/environment.md), and use [storage](../storage.md) if uploads or other files need to survive a deploy.
