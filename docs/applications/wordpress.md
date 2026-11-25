@@ -3,7 +3,7 @@ title: WordPress
 description: "Set up WordPress on angelcloud with a MariaDB database. This guide walks through creating the services and finishing the console setup."
 ---
 
-WordPress 7.1.4, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.
+WordPress 7.1.5, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.
 
 The console installs WordPress, so you won't see a language picker or the usual WordPress install screen. After setup, you sign in on the normal login page.
 
@@ -111,6 +111,8 @@ The service's **Actions** tab is where you can change things after setup.
 - **The step stays on Deploy.** Choose **Check again**. The service needs to finish starting before the next setup steps appear.
 
 ## Advanced settings
+
+PHP-FPM starts workers on demand and stops idle workers after 10 seconds by default. WordPress supports the same [PHP-FPM environment variables](../runtimes/php-8.md#port-and-environment) as the standalone PHP runtimes.
 
 Set the optional `WORDPRESS_SUB_PATH` [environment variable](../services/environment.md) to serve WordPress under a path such as `/blog`. It defaults to `/`, which serves WordPress at the root of your domain. With `/blog`, visitors who open the root are redirected to `/blog/`, and the dashboard is at `/blog/wp-admin/`.
 

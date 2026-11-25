@@ -29,6 +29,7 @@ module.exports = {
       items: [
         'runtimes/go',
         'runtimes/node-24',
+        'runtimes/php-8',
         'runtimes/php-8-apache',
         'runtimes/python-3',
         'runtimes/bun',

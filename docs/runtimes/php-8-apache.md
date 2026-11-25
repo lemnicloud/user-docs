@@ -1,9 +1,9 @@
 ---
-title: PHP
+title: PHP (Apache)
 description: "Deploy PHP apps on angelcloud with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
 ---
 
-The PHP runtime serves your application with Apache 2.4 and PHP-FPM 8.5. It includes common extensions such as mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, and imagick.
+**PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as [PHP (lighttpd)](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
 
 Apache serves the document root of your service. In the editor that is `/srv`, and the starter file is `index.php`.
 
@@ -35,8 +35,11 @@ Useful environment variables:
 | `PHP_OPCACHE_ENABLE` | `1` |
 | `PHP_OPCACHE_VALIDATE_TIMESTAMPS` | `1` |
 | `PHP_OPCACHE_REVALIDATE_FREQ` | `120` |
-| `PHP_FPM_PM_CONTROL` | `dynamic` |
+| `PHP_FPM_PM_CONTROL` | `ondemand` |
 | `PHP_FPM_PM_MAX_CHILDREN` | `5` |
+| `PHP_FPM_PM_PROCESS_IDLE_TIMEOUT` | `10s` |
+
+By default, PHP-FPM starts workers when requests arrive and stops them after 10 seconds idle. Set `PHP_FPM_PM_CONTROL=dynamic` to keep spare workers running.
 
 OPcache is enabled at FPM startup. With the default timestamp check, file changes can take up to 120 seconds to show up unless you restart the service.
 
