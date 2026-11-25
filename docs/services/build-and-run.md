@@ -37,7 +37,6 @@ npm run build
 ```
 
 - If any command fails, the deploy stops and the previous release keeps running.
-- A build has a time limit and a disk limit set by your administrator. The deploy fails with a message that says which one was hit.
 - Common package managers and compilers (npm, Yarn, pnpm, Bun, pip, uv, Poetry, Cargo, Go and others) already keep their caches in the build cache, so you don't need to configure them.
 - For anything else, `$ANGEL_BUILD_CACHE` points to a directory that survives between builds. Put custom caches there, for example `$ANGEL_BUILD_CACHE/my-tool`.
 - Leave the script empty if your app needs no build step.
@@ -47,6 +46,22 @@ The output is in the **Build log** on the [Deployments](service-page.md#deployme
 ### Build cache
 
 The build cache's size is shown under the build script. **Clear** empties it, and the next build downloads and compiles everything again. A service and its [branches](branches.md) share one cache.
+
+### Build limits
+
+Every build has a time limit and a disk limit. The defaults are 5 minutes and 1 GB. Your administrator can change them for a namespace. Contact us to increase the limits.
+
+The time limit covers only the build command itself. Cloning the repository, setting up the build and publishing the result don't count.
+
+The disk limit covers files the build writes outside the app directory and the build cache: `/tmp`, `/var/tmp` and the home directory (`$HOME`). The app's own files under `/srv` and the build cache don't count toward the build disk limit. They count toward the namespace's repository storage instead.
+
+When the build command finishes, anything it left running in the background is stopped. A build can't leave a process behind, so don't start daemons or watchers in the build command.
+
+When a build hits a limit, the deploy fails with one of these messages:
+
+- "The build took longer than 5 minutes." The number follows the namespace's limit. A limit that isn't a whole number of minutes is shown in seconds.
+- "The build used more than 1 GB of disk outside /srv and the build cache."
+- "Builds aren't allowed in this namespace." Your administrator has turned builds off for the namespace.
 
 ## Build output and the file system
 
