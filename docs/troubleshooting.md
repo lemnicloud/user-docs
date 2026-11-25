@@ -13,7 +13,7 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | Repository checks unavailable | Try again shortly. Contact the administrator if no build capacity becomes available. |
 | Repository host's identity changed | Ask the administrator to verify the host's key change. Replacing the deploy key does not resolve a host identity mismatch. |
 | Build fails | Find the first failing command in the build log. Check the working directory, dependency installation, build variables, and runtime compatibility. |
-| Build exceeds 30 minutes | Reduce work, make use of available build caching, or split the build. Check for commands waiting for interactive input. |
+| Build exceeds its time limit | Reduce work, make use of available build caching, or split the build. Check for commands waiting for interactive input. |
 | Build did not produce the binary | Check the compiled output path relative to the working directory, and ensure it is a regular file rather than a symlink or directory. |
 | Public URL returns 503 | Wait for a healthy cell; check the port, start command, binding to `0.0.0.0`, cell count, deployment status, and credit balance. |
 | Application reports a read-only filesystem | Move dependency installation to the build script. Write persistent data to a mounted volume and temporary files to scratch space. |

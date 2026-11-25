@@ -37,7 +37,7 @@ npm run build
 ```
 
 - If any command fails, the deploy stops and the previous release keeps running.
-- A build can take up to 30 minutes.
+- A build has a time limit and a disk limit set by your administrator. The deploy fails with a message that says which one was hit.
 - Common package managers and compilers (npm, Yarn, pnpm, Bun, pip, uv, Poetry, Cargo, Go and others) already keep their caches in the build cache, so you don't need to configure them.
 - For anything else, `$ANGEL_BUILD_CACHE` points to a directory that survives between builds. Put custom caches there, for example `$ANGEL_BUILD_CACHE/my-tool`.
 - Leave the script empty if your app needs no build step.
