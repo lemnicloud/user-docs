@@ -57,7 +57,7 @@ aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.YOUR-STORAGE-DOMAI
 
 Replace the uppercase placeholders with your namespace's endpoint and volume name. Path-style addressing is supported; use it for bucket names containing underscores.
 
-An S3 key grants read and write access to **all** ready, S3-enabled volumes in its namespace. Create separate namespaces when credentials need separate data boundaries. Delete a key on **Secrets** to revoke it.
+An S3 key grants read and write access to **all** ready, S3-enabled volumes in its namespace. Create separate namespaces when credentials need separate data boundaries. Delete a key on **Secrets** to revoke it. A namespace can have up to 100 S3 keys.
 
 | S3 access | Behavior |
 | --- | --- |
