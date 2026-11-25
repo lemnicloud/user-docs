@@ -3,7 +3,7 @@ title: WordPress
 description: "Set up WordPress on angelbase with a MariaDB database. This guide walks through creating the services and finishing the console setup."
 ---
 
-WordPress 7.1.5, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.
+WordPress, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.
 
 The console installs WordPress, so you won't see a language picker or the usual WordPress install screen. After setup, you sign in on the normal login page.
 
@@ -121,3 +121,9 @@ Set the optional `WORDPRESS_SUB_PATH` [environment variable](../services/environ
 Start the value with `/`. Use letters, numbers, hyphens, or underscores in each path segment. In **Install WordPress** or **Site settings**, enter only the HTTPS origin, such as `https://example.com`. WordPress adds the path from the variable.
 
 Set this before installing when possible. Changing it later changes public URLs and may require signing in again and updating absolute links stored in your content.
+
+### Upload size
+
+Uploads and other requests can be up to 64 MB by default. To allow larger media, theme, or plugin uploads, set the optional `WORDPRESS_MAX_UPLOAD_SIZE` [environment variable](../services/environment.md), for example `256M` or `1G`.
+
+Use a whole number followed by `M` or `G`. The largest value is `4G`. The same value sets the PHP upload and form size limits, so you don't need to change them separately. A request over the limit is refused.
