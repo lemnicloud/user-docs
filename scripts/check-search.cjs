@@ -27,13 +27,10 @@ async function main() {
     }
 
     for (const [term, expected] of [
-      ['ipv64', ['Introduction', 'Create a service']],
-      ['angelbase.ipv64.net', ['Introduction', 'Create a service']],
       ['PORT', ['Build and run']],
       ['ANGEL_', ['Environment and secrets']],
       ['quiescing', ['Backups']],
       ['SigV4', ['Troubleshooting']],
-      ['"angelbase.ipv64.net"', ['Introduction', 'Create a service']],
       ['"public HTTPS address"', ['Introduction']],
     ]) {
       const hits = await search(term);
@@ -64,7 +61,7 @@ async function main() {
     const home = await fs.readFile(path.join(build, 'index.html'), 'utf8');
     assert(home.includes('docs-search-trigger'), 'Navbar search trigger must render');
     assert(home.includes('role="combobox"'), 'Search input must render');
-    console.log(`Search checks passed: ${pages.length} pages; domain fragments, full domains, quoted terms, environment variables, body text, section links, and ${baseUrl} URLs verified.`);
+    console.log(`Search checks passed: ${pages.length} pages; quoted phrases, environment variables, body text, section links, and ${baseUrl} URLs verified.`);
   } finally {
     if (pagefind) await pagefind.destroy();
     globalThis.fetch = originalFetch;

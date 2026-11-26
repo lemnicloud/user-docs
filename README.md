@@ -103,9 +103,9 @@ Caddy changes are needed. To test locally, use `bun run build` followed by
 `bun run serve`. Development mode does not generate the search bundle.
 
 Run `bun run check:search` after building. It executes the generated Pagefind
-JavaScript and WASM against the built index, checking domain fragments such as
-`lemniskett`, full domains, quoted terms, environment variables, body-only text,
-section anchors, and `/docs/` result URLs. CI and `make deploy` run this check too.
+JavaScript and WASM against the built index, checking quoted phrases, environment
+variables, body-only text, section anchors, and `/docs/` result URLs. It doesn't
+search for hostnames, so changing the platform's domains doesn't break it. CI and `make deploy` run this check too.
 If guide wording changes, update the content-only examples accordingly.
 
 ## Content conventions
