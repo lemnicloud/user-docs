@@ -80,8 +80,6 @@ The Caddy discovery handler serves `/sitemap.xml` and `/robots.txt` from the doc
 
 Check `/docs` redirects to `/docs/`, `/docs/` returns 200, `/docs/get-started/first-deploy/` works when opened directly, an asset under `/docs/assets/` returns the correct content type, and an unknown documentation path returns 404. Confirm `/app/`, API requests, and interactive shell connections still work through the existing proxy.
 
-For CI, `.github/workflows/build.yml` installs the locked dependencies, builds the site, and uploads `build/` as an artifact. Publishing that artifact and configuring the host remain deployment steps; this workflow does not push to production.
-
 See the official [Docusaurus deployment guide](https://docusaurus.io/docs/deployment) for the static build and base URL conventions, and [Caddy proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) for proxy headers and trusted proxies.
 
 ## Search
@@ -105,7 +103,7 @@ Caddy changes are needed. To test locally, use `bun run build` followed by
 Run `bun run check:search` after building. It executes the generated Pagefind
 JavaScript and WASM against the built index, checking quoted phrases, environment
 variables, body-only text, section anchors, and `/docs/` result URLs. It doesn't
-search for hostnames, so changing the platform's domains doesn't break it. CI and `make deploy` run this check too.
+search for hostnames, so changing the platform's domains doesn't break it. `make deploy` runs this check too.
 If guide wording changes, update the content-only examples accordingly.
 
 ## Content conventions
