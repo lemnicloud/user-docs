@@ -51,11 +51,11 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 For the AWS CLI, configure a dedicated profile using `aws configure --profile angelbase`, then upload a file:
 
 ```sh
-aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.YOUR-STORAGE-DOMAIN \
+aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.angels3.ipv64.net \
   s3 cp ./notes.txt s3://YOUR-VOLUME/notes.txt
 ```
 
-Replace the uppercase placeholders with your namespace's endpoint and volume name. Path-style addressing is supported; use it for bucket names containing underscores.
+Replace the uppercase placeholders with your namespace slug and volume name. Path-style addressing is supported; use it for bucket names containing underscores.
 
 An S3 key grants read and write access to **all** ready, S3-enabled volumes in its namespace. Create separate namespaces when credentials need separate data boundaries. Delete a key on **Secrets** to revoke it. A namespace can have up to 100 S3 keys.
 
