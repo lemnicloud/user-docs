@@ -27,13 +27,13 @@ async function main() {
     }
 
     for (const [term, expected] of [
-      ['lemniskett', ['Introduction', 'Create a service']],
-      ['angelbase.lemniskett.moe', ['Introduction', 'Create a service']],
+      ['ipv64', ['Introduction', 'Create a service']],
+      ['angelbase.ipv64.net', ['Introduction', 'Create a service']],
       ['PORT', ['Build and run']],
       ['ANGEL_', ['Environment and secrets']],
       ['quiescing', ['Backups']],
       ['SigV4', ['Troubleshooting']],
-      ['"lemniskett"', ['Introduction', 'Create a service']],
+      ['"angelbase.ipv64.net"', ['Introduction', 'Create a service']],
       ['"public HTTPS address"', ['Introduction']],
     ]) {
       const hits = await search(term);
