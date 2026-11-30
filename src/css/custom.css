@@ -14,6 +14,11 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Match --app-sidebar-width in the console and API reference. */
+html:root {
+  --doc-sidebar-width: 16rem;
+}
+
 /* Palette and font families match frontend/src/styles/theme.css. Fonts are
    self-hosted here; Docusaurus still owns spacing and component shapes. */
 :root {
