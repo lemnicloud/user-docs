@@ -3,7 +3,7 @@ title: Secrets
 description: "Store git clone credentials and S3 credentials for backups and snapshots on angelbase. Values are encrypted and cannot be read back after you save them."
 ---
 
-The **Secrets** page at `/app/ns/<namespace>/secrets` holds only git clone credentials, and S3 credentials for backups and snapshots storage. Values are encrypted and can't be read back after you save them.
+The **Secrets** page at `/app/ns/<namespace>/secrets` holds git clone credentials, S3 credentials for backups and snapshots storage, and the namespace's [API keys](api-keys.md). Values are encrypted and can't be read back after you save them.
 
 These are not for application or runtime credentials, and they never appear in a service's environment. For values your code reads, use [environment variables](services/environment.md).
 
@@ -36,6 +36,10 @@ The namespace endpoint is listed on the page, of the form `https://<namespace>.<
 ![S3 key reveal dialog with the access keys blurred and the endpoint visible](/img/secrets/s3-reveal.png)
 
 Turn S3 access on for a volume before the key can reach its objects. Deleting a key revokes access immediately.
+
+## API keys
+
+API keys give scripts, CI jobs, and the CLI access to this namespace. Only owners and admins can see and manage them. See [API keys](api-keys.md).
 
 ## Replace or delete
 

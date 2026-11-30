@@ -11,7 +11,7 @@ In a shared namespace, [Members](members.md) is where you add people and assign 
 
 Email verification and [account approval](get-started/create-account.md) are required for changes, regardless of role.
 
-Your [profile](get-started/console-tour.md#profile) holds your name, picture, and time zone, and is where you create [API keys](api-keys.md). The time zone is used for times in Logs & Monitoring. [Scheduled jobs](scheduled-jobs.md) always use UTC.
+Your [profile](get-started/console-tour.md#profile) holds your name, picture, and time zone. The time zone is used for times in Logs & Monitoring. [Scheduled jobs](scheduled-jobs.md) always use UTC.
 
 ## Credits and cost
 
