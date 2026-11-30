@@ -5,9 +5,9 @@ description: "Create API keys on a namespace's Secrets page for scripts and CI. 
 
 API keys let a script, CI job, or the CLI work with a namespace without signing in to the console. A key belongs to its namespace, not to the person who created it, so it keeps working when members join or leave.
 
-Owners and admins create and revoke keys on the namespace's **Secrets** page, in the **API keys** section. Other members see that the section exists but not the keys. API keys are separate from the [S3 credentials](secrets.md#s3) and Git secrets on the same page.
+Owners and admins create and revoke keys on the namespace's **Secrets** page at `/app/ns/<namespace>/secrets`, in the **API keys** section. Other members see that the section exists but not the keys. API keys are separate from the [S3 credentials](secrets.md#s3) and Git secrets on the same page.
 
-See the [API reference](https://angelbase.ai.id/api) for supported endpoints, PocketBase collection fields, and the access each one needs.
+You need a verified, [approved account](get-started/create-account.md) to create or change a key.
 
 ## Create a key
 
@@ -18,9 +18,9 @@ See the [API reference](https://angelbase.ai.id/api) for supported endpoints, Po
    - **Read + Write + Delete** also deletes resources.
 3. Choose **Create key**.
 
-The full key is shown only once. Copy it immediately and store it as a secret. Keys begin with `ac_key_`. The list later shows only a short preview and when each key was last used.
+The full key is shown only once, on a dialog titled with the key's name. Copy it immediately and store it as a secret. Keys begin with `ac_key_`. The list later shows only a short preview and when each key was last used.
 
-No key can create or delete a namespace, change its owners, open a shell, browse or upload volume files, or manage API keys. Those stay in the console.
+No key can open a shell, browse volume files, or manage API keys. A key also can't create or delete a namespace, or change its owners.
 
 ## Change, revoke, or rotate
 
@@ -30,9 +30,9 @@ Choose **Revoke** in a key's menu, then confirm **Revoke key**. The key stops wo
 
 To rotate a key, create a new one, update your script or CI secret, then revoke the old key.
 
-A key does not expire on its own. A key for a personal namespace also stops working while that account is disabled.
+A key does not expire on its own. A key for a personal namespace also stops working if your administrator disables that account.
 
-Actions taken with a key appear on the namespace [Activity](activity.md) feed under the key's name.
+Actions taken with a key appear on the namespace [Activity](activity.md) feed as an API key under the key's name.
 
 ## Keep keys safe
 
