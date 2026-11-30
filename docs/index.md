@@ -18,7 +18,7 @@ A namespace holds services, volumes, networks, secrets and a credit balance. Sig
 
 A service is one thing you deploy. Its type depends on its port:
 
-- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.angelbase.ipv64.net`.
+- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.in.angelbase.ai.id`.
 - A worker has no port. It runs in the background and receives no traffic.
 - A private service is a ready-to-use application, such as a database, whose port is only reachable inside a private network.
 

@@ -51,7 +51,7 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 For the AWS CLI, configure a dedicated profile using `aws configure --profile angelbase`, then upload a file:
 
 ```sh
-aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.angels3.ipv64.net \
+aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.s3.angelbase.ai.id \
   s3 cp ./notes.txt s3://YOUR-VOLUME/notes.txt
 ```
 

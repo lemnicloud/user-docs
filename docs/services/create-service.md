@@ -13,7 +13,7 @@ You can deploy three kinds of source:
 
 ## Step 1: Service
 
-**Service identity** is the name: 3 to 50 lowercase letters, digits or dashes, starting and ending with a letter or digit. For a web service it becomes part of the address, `<name>.<namespace>.angelbase.ipv64.net`. You can't rename a service later.
+**Service identity** is the name: 3 to 50 lowercase letters, digits or dashes, starting and ending with a letter or digit. For a web service it becomes part of the address, `<name>.<namespace>.in.angelbase.ai.id`. You can't rename a service later.
 
 Under **Runtime or application**, choose the **Runtime** tab for your own code or the **Application** tab for packaged software. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
