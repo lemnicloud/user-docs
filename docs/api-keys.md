@@ -30,8 +30,6 @@ The list later shows only a short preview and when each key was last used.
 
 ![API keys list on the Secrets page, with ci-deploy, Read + Write, and a blurred preview](/img/api-keys/list.png)
 
-No key can open a shell, browse volume files, or manage API keys. A key also can't create or delete a namespace, or change its owners.
-
 ## Change, revoke, or rotate
 
 Choose **Edit** in a key's menu to rename it or change its access. The key itself stays the same, and the change applies to its next request.
