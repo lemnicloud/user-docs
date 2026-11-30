@@ -7,6 +7,8 @@ API keys let you work with angelbase from a script or CI job without signing in 
 
 You need a verified, [approved account](get-started/create-account.md) to create or use a key. Each key belongs to one namespace and follows your current access there.
 
+See the [API reference](https://angelbase.ai.id/api) for supported endpoints, PocketBase collection fields, and examples.
+
 ![API keys section on Profile, with no keys yet](/img/api-keys/section.png)
 
 ## Create a key
