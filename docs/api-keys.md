@@ -9,6 +9,8 @@ Owners and admins create and revoke keys on the namespace's **Secrets** page at 
 
 You need a verified, [approved account](get-started/create-account.md) to create or change a key.
 
+![API keys section on the Secrets page, with no keys yet](/img/api-keys/section.png)
+
 ## Create a key
 
 1. Open the namespace's **Secrets** page and choose **Add** next to **API keys**.
@@ -18,7 +20,15 @@ You need a verified, [approved account](get-started/create-account.md) to create
    - **Read + Write + Delete** also deletes resources.
 3. Choose **Create key**.
 
-The full key is shown only once, on a dialog titled with the key's name. Copy it immediately and store it as a secret. Keys begin with `ac_key_`. The list later shows only a short preview and when each key was last used.
+![New API key dialog, with the name ci-deploy and Read + Write selected](/img/api-keys/create.png)
+
+The full key is shown only once, on a dialog titled with the key's name. Copy it immediately and store it as a secret. Keys begin with `ac_key_`.
+
+![ci-deploy is ready dialog, with the key value blurred](/img/api-keys/reveal.png)
+
+The list later shows only a short preview and when each key was last used.
+
+![API keys list on the Secrets page, with ci-deploy, Read + Write, and a blurred preview](/img/api-keys/list.png)
 
 No key can open a shell, browse volume files, or manage API keys. A key also can't create or delete a namespace, or change its owners.
 
@@ -27,6 +37,8 @@ No key can open a shell, browse volume files, or manage API keys. A key also can
 Choose **Edit** in a key's menu to rename it or change its access. The key itself stays the same, and the change applies to its next request.
 
 Choose **Revoke** in a key's menu, then confirm **Revoke key**. The key stops working immediately. Webhooks and schedules created with the key stop running too.
+
+![Revoke ci-deploy confirmation, with Revoke key](/img/api-keys/revoke.png)
 
 To rotate a key, create a new one, update your script or CI secret, then revoke the old key.
 
