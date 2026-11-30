@@ -53,7 +53,7 @@ From left to right:
 
 ![Profile page with name, picture, time zone, and a read-only email and handle](/img/get-started/profile.png)
 
-**Profile** holds your name, picture and time zone. Your email and handle are shown but can't be edited here. The time zone is used for the times in **Logs & Monitoring**.
+**Profile** holds your name, picture and time zone. Your email and handle are shown but can't be edited here. The time zone is used for the times in **Logs & Monitoring**. Create and revoke [API keys](../api-keys.md) here when you want to call the API from a script or CI job.
 
 Use **Back** at the top of the sidebar to return to the namespace you came from.
 

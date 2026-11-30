@@ -59,6 +59,7 @@ module.exports = {
       label: 'Namespace',
       items: ['activity', 'members', 'settings'],
     },
+    'api-keys',
     'accounts-and-billing',
     'troubleshooting',
   ],
