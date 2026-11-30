@@ -561,8 +561,7 @@ article img,
   }
 }
 
-/* Plain Console link; a muted ghost fill appears only on hover. */
-.docs-console-link {
+.docs-site-link {
   padding: 0.25rem 0.5rem;
   background: transparent;
   border: 0;
@@ -570,11 +569,21 @@ article img,
   text-decoration: none;
 }
 
-.docs-console-link:hover,
-.docs-console-link:focus-visible {
+.docs-site-link:hover,
+.docs-site-link:focus-visible {
   background: var(--docs-muted);
   color: var(--ifm-navbar-link-color);
   text-decoration: none;
+}
+
+.navbar-sidebar .docs-site-link {
+  display: block;
+  padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
+}
+
+.navbar-sidebar .docs-site-link:hover,
+.navbar-sidebar .docs-site-link:focus-visible {
+  background: var(--docs-sidebar-accent);
 }
 
 /* ---- Pixel brand ---- */

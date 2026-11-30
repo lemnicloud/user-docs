@@ -121,7 +121,11 @@ const config = {
         width: 40,
         height: 26,
       },
-      items: [{ type: 'html', position: 'right', value: '<a class="navbar__item navbar__link docs-console-link" href="/app/">Console</a>' }],
+      // These links leave Docusaurus's /docs/ base URL.
+      items: [
+        { type: 'html', position: 'right', value: '<a class="navbar__link docs-site-link" href="/api">API</a>' },
+        { type: 'html', position: 'right', value: '<a class="navbar__link docs-site-link" href="/app/">Console</a>' },
+      ],
     },
     colorMode: { respectPrefersColorScheme: true },
     prism: {
