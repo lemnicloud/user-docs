@@ -1,4 +1,4 @@
-const siteUrl = process.env.SITE_URL || 'https://angelbase.lemniskett.moe';
+const siteUrl = process.env.SITE_URL || 'https://angelbase.ai.id';
 
 const siteDescription =
   'Run your apps on FreeBSD with angelbase. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS.';
@@ -63,9 +63,28 @@ const config = {
         priority: null,
         ignorePatterns: ['/docs/404.html'],
         createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
+          const { statSync } = require('node:fs');
+          const { join } = require('node:path');
           const items = await defaultCreateSitemapItems(params);
           // The site root and the legal pages are served by the console, outside /docs.
-          const root = ['/', '/privacy', '/tos'].map((page) => ({ url: new URL(page, params.siteConfig.url).href }));
+          // lastmod comes from the frontend source files, not the docs build time.
+          const lastmodOf = (relative) => {
+            try {
+              return statSync(join(__dirname, relative)).mtime.toISOString().slice(0, 10);
+            } catch {
+              return undefined;
+            }
+          };
+          const root = [
+            { page: '/', file: '../frontend/landing.html' },
+            { page: '/privacy', file: '../frontend/privacy.html' },
+            { page: '/tos', file: '../frontend/tos.html' },
+          ].map(({ page, file }) => {
+            const item = { url: new URL(page, params.siteConfig.url).href };
+            const lastmod = lastmodOf(file);
+            if (lastmod) item.lastmod = lastmod;
+            return item;
+          });
           return [...root, ...items];
         },
       },
@@ -75,6 +94,7 @@ const config = {
   plugins: [
     './plugins/catalog.js',
     './plugins/robots.js',
+    './plugins/noindex-404.js',
     [
       '@docusaurus/plugin-client-redirects',
       {
