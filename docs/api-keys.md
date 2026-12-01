@@ -44,6 +44,27 @@ A key does not expire on its own. A key for a personal namespace also stops work
 
 Actions taken with a key appear on the namespace [Activity](activity.md) feed as an API key under the key's name.
 
+## Use the CLI or MCP
+
+`abcli` uses `ANGELBASE_API_KEY` from your environment. Commands follow the
+API as `abcli <resource> <action>`. Run `abcli help` to see the resources or
+`abcli services list --help` for the arguments and required access level.
+You can build the CLI from the backend checkout with `go build ./cmd/abcli`.
+The [API reference](https://angelbase.ai.id/api) describes the available operations.
+
+To connect Codex, Claude Code, or another client that supports custom HTTP
+headers, set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. The
+endpoint is stateless. Configure `Authorization: Bearer <key>` using a secret
+or environment variable in your client. A **Read** key is enough for inspecting services and deployments.
+
+- `run_abcli_ro_command` runs GET commands at the Read access level.
+- `run_abcli_command` runs commands allowed by the key's access level.
+
+Pass arguments as an array, for example `["services", "list", "--per-page", "20"]`.
+Pass `["help"]` to discover commands or `["services", "list", "--help"]` for
+command details. For requests with a JSON body, pass JSON inline using
+`--data`. Use the terminal CLI for local file inputs and picture uploads.
+
 ## Keep keys safe
 
 Treat an API key like a password. Don't commit it to a repository, put it in a URL, or use it in a client-side app. Store it in your CI's secret store or a local environment variable. If a key leaks, revoke it and create a new one. Give each job or environment its own key, and choose the narrowest access it needs.
