@@ -46,11 +46,27 @@ Actions taken with a key appear on the namespace [Activity](activity.md) feed as
 
 ## Use the CLI or MCP
 
-`abcli` uses `ANGELBASE_API_KEY` from your environment. Commands follow the
-API as `abcli <resource> <action>`. Run `abcli help` to see the resources or
-`abcli services list --help` for the arguments and required access level.
-You can build the CLI from the backend checkout with `go build ./cmd/abcli`.
-The [API reference](https://angelbase.ai.id/api) describes the available operations.
+### Install abcli
+
+On Linux, macOS, or FreeBSD, download and run the installer.
+
+```sh
+curl -fsSLo abcli-install.sh https://angelbase.ai.id/cli/install.sh
+sh abcli-install.sh
+```
+
+The installer picks the correct binary, checks its SHA-256 checksum, and installs
+it in `~/.local/bin`. Run it again to update. On FreeBSD, you can also download
+the installer with `fetch https://angelbase.ai.id/cli/install.sh`.
+
+On Windows, download the executable and rename it to `abcli.exe`.
+[Windows amd64](https://angelbase.ai.id/cli/abcli/abcli-windows-amd64.exe) · [Windows arm64](https://angelbase.ai.id/cli/abcli/abcli-windows-arm64.exe)
+
+`abcli` reads `ANGELBASE_API_KEY` from your environment. Run `abcli help` to
+see the resources or `abcli services list --help` to see arguments and access
+requirements. [API reference](https://angelbase.ai.id/api)
+
+### Connect an MCP client
 
 To connect Codex, Claude Code, or another client that supports custom HTTP
 headers, set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. The
