@@ -66,6 +66,11 @@ On Windows, download the executable and rename it to `abcli.exe`.
 see the resources or `abcli services list --help` to see arguments and access
 requirements. [API reference](https://angelbase.ai.id/api/)
 
+Output is formatted for reading: lists become tables and records become
+aligned fields. Add `--format json`, `--format yaml`, or `--format toon` for
+machine-readable output, or set `ANGELBASE_CLI_FORMAT` to change the default.
+`--data` accepts JSON, YAML, or TOON.
+
 ### Connect an MCP client
 
 To connect Codex, Claude Code, or another client that supports custom HTTP
@@ -78,8 +83,8 @@ or environment variable in your client. A **Read** key is enough for inspecting 
 
 Pass arguments as an array, for example `["services", "list", "--per-page", "20"]`.
 Pass `["help"]` to discover commands or `["services", "list", "--help"]` for
-command details. For requests with a JSON body, pass JSON inline using
-`--data`. Use the terminal CLI for local file inputs and picture uploads.
+command details. Results are JSON. Add `"--format", "toon"` for a more
+compact result. For requests with a body, pass it inline using `--data`. Use the terminal CLI for local file inputs and picture uploads.
 
 ## Keep keys safe
 
