@@ -62,6 +62,9 @@ the installer with `fetch https://angelbase.ai.id/cli/install.sh`.
 On Windows, download the executable and rename it to `abcli.exe`.
 [Windows amd64](https://angelbase.ai.id/cli/abcli/abcli-windows-amd64.exe) · [Windows arm64](https://angelbase.ai.id/cli/abcli/abcli-windows-arm64.exe)
 
+Run `abcli update` to replace your installed `abcli` with the latest release.
+It checks the download's checksum before replacing anything.
+
 `abcli` reads `ANGELBASE_API_KEY` from your environment. Run `abcli help` to
 see the resources or `abcli services list --help` to see arguments and access
 requirements. [API reference](https://angelbase.ai.id/api/)
