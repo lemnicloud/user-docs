@@ -265,6 +265,9 @@ article img,
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  box-sizing: border-box;
+  width: 14rem;
+  height: 2.5rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--docs-border);
   border-radius: 0;
@@ -272,6 +275,7 @@ article img,
   color: var(--docs-muted-foreground);
   font: inherit;
   font-size: 0.875rem;
+  line-height: 1.65;
   cursor: pointer;
 }
 
@@ -281,6 +285,14 @@ article img,
 }
 
 .docs-search-trigger kbd {
+  margin-inline-start: auto;
+  padding: 0 0.25rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0;
+  background: var(--docs-background);
+  box-shadow: none;
+  color: inherit;
+  font-family: var(--ifm-font-family-monospace);
   font-size: 0.7rem;
 }
 
@@ -439,6 +451,11 @@ article img,
 }
 
 @media (max-width: 576px) {
+  .docs-search-trigger {
+    width: auto;
+    height: 2.25rem;
+  }
+
   .docs-search-trigger > span,
   .docs-search-trigger > kbd {
     display: none;
@@ -557,6 +574,15 @@ article img,
     display: none;
   }
 
+  .navbar__items--right {
+    gap: 0.75rem;
+  }
+
+  .navbar__items--right > .navbar__item:not(.docs-site-link),
+  .navbar__items--right > :has(> .docs-search-trigger) {
+    padding-inline: 0;
+  }
+
   /* Infima's .container/.row/.col only leave 1rem (--ifm-spacing-horizontal)
      between the sidebar and the article. Raise the container's left padding
      so the effective gap is 3rem; the row's negative margin still cancels
@@ -571,6 +597,8 @@ article img,
   background: transparent;
   border: 0;
   color: var(--ifm-navbar-link-color);
+  font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -579,6 +607,10 @@ article img,
   background: var(--docs-muted);
   color: var(--ifm-navbar-link-color);
   text-decoration: none;
+}
+
+.docs-site-link.navbar__link--active {
+  color: var(--ifm-color-primary);
 }
 
 .navbar-sidebar .docs-site-link {

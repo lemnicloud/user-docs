@@ -124,6 +124,7 @@ const config = {
       // These links leave Docusaurus's /docs/ base URL.
       items: [
         { type: 'html', position: 'right', value: '<a class="navbar__link docs-site-link" href="/api/">API</a>' },
+        { to: '/', label: 'Docs', position: 'right', className: 'docs-site-link', activeBasePath: '/' },
         { type: 'html', position: 'right', value: '<a class="navbar__link docs-site-link" href="/app/">Console</a>' },
       ],
     },
