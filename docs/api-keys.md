@@ -81,13 +81,18 @@ headers, set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. The
 endpoint is stateless. Configure `Authorization: Bearer <key>` using a secret
 or environment variable in your client. A **Read** key is enough for inspecting services and deployments.
 
+- `discover_abcli_commands` searches command documentation. Pass `{"query":""}`
+  to browse resources, `{"query":"show deployment logs"}` to search by intent,
+  or an exact command such as `{"query":"services list"}` for syntax, flags,
+  examples, and required access.
 - `run_abcli_ro_command` runs GET commands at the Read access level.
 - `run_abcli_command` runs commands allowed by the key's access level.
 
 Pass arguments as an array, for example `["services", "list", "--per-page", "20"]`.
-Pass `["help"]` to discover commands or `["services", "list", "--help"]` for
-command details. Results are JSON. Add `"--format", "toon"` for a more
-compact result. For requests with a body, pass it inline using `--data`. Use the terminal CLI for local file inputs and picture uploads.
+Discovery returns TOON. Structured output from the execution tools also defaults to TOON. Add
+`"--format", "json"` to the arguments for JSON, or choose `yaml` or `human`.
+For requests with a body, pass it inline using `--data`. Use the terminal CLI
+for local file inputs and picture uploads.
 
 ## Keep keys safe
 
