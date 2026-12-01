@@ -65,9 +65,13 @@ On Windows, download the executable and rename it to `abcli.exe`.
 Run `abcli update` to replace your installed `abcli` with the latest release.
 It checks the download's checksum before replacing anything.
 
-`abcli` reads `ANGELBASE_API_KEY` from your environment. Run `abcli help` to
-see the resources or `abcli services list --help` to see arguments and access
-requirements. [API reference](https://angelbase.ai.id/api/)
+Run `abcli login` to sign in with your Angelbase account. In the browser,
+choose the namespaces and access level to give the CLI. The CLI saves and
+refreshes its session locally. When `ANGELBASE_API_KEY` is set, the CLI uses
+that key for the command.
+
+Run `abcli help` to see the resources or `abcli services list --help` to see
+arguments and access requirements. [API reference](https://angelbase.ai.id/api/)
 
 Output is formatted for reading: lists become tables and records become
 aligned fields. Add `--format json`, `--format yaml`, or `--format toon` for
@@ -76,17 +80,22 @@ machine-readable output, or set `ANGELBASE_CLI_FORMAT` to change the default.
 
 ### Connect an MCP client
 
-To connect Codex, Claude Code, or another client that supports custom HTTP
-headers, set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. The
-endpoint is stateless. Configure `Authorization: Bearer <key>` using a secret
-or environment variable in your client. A **Read** key is enough for inspecting services and deployments.
+Set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. Angelbase supports
+OAuth for registered clients. If your client asks for an OAuth client ID, enter
+the one your Angelbase operator registered for its callback URL. Sign in and
+approve the namespaces and access level the client needs. **Read** is enough
+to inspect services and deployments. You can revoke the app or one session
+under **Profile → Connected Apps**.
+
+Clients that support custom HTTP headers can use `Authorization: Bearer <key>`.
+Store the key in your client's secret store or an environment variable.
 
 - `discover_abcli_commands` searches command documentation. Pass `{"query":""}`
   to browse resources, `{"query":"show deployment logs"}` to search by intent,
   or an exact command such as `{"query":"services list"}` for syntax, flags,
   examples, and required access.
 - `run_abcli_ro_command` runs GET commands at the Read access level.
-- `run_abcli_command` runs commands allowed by the key's access level.
+- `run_abcli_command` runs commands allowed by the connection's access level.
 
 Pass arguments as an array, for example `["services", "list", "--per-page", "20"]`.
 Discovery returns TOON. Structured output from the execution tools also defaults to TOON. Add
