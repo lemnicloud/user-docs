@@ -64,7 +64,7 @@ On Windows, download the executable and rename it to `abcli.exe`.
 
 `abcli` reads `ANGELBASE_API_KEY` from your environment. Run `abcli help` to
 see the resources or `abcli services list --help` to see arguments and access
-requirements. [API reference](https://angelbase.ai.id/api)
+requirements. [API reference](https://angelbase.ai.id/api/)
 
 ### Connect an MCP client
 
