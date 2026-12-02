@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: "Namespace Settings: credit balance and cost estimate, namespace picture, resource limit meters, Google Drive integrations, and deleting a shared namespace."
+description: "Namespace Settings: credit balance, cost estimates that exclude On-demand compute, namespace picture, resource limit meters, Google Drive integrations, and deleting a shared namespace."
 ---
 
 **Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits. The page has **General** and **Integrations** tabs. Use **Integrations** to connect a Google Drive account for [volume exports](backups.md#connect-google-drive).
@@ -11,7 +11,7 @@ description: "Namespace Settings: credit balance and cost estimate, namespace pi
 
 This section shows the current credit balance and estimated costs at current usage. Usage and balance displays update periodically, so they may lag recent changes.
 
-How credits are charged, what happens at zero or below, and the difference between allocated capacity and measured storage are explained in [Accounts, namespaces, and billing](accounts-and-billing.md#credits-and-cost).
+**Estimated compute hourly cost** and **Estimated monthly cost** include continuously running cells plus storage. The monthly figure also includes scheduled volume exports. They exclude [On-demand](services/scaling.md#on-demand) compute, because those services are not assumed to run all the time. Runway uses that same continuous rate. Actual On-demand charges still apply when a cell is allocated. The New service form's **Estimated compute cost** is different: it assumes an On-demand cell runs 25% of the time. See [Credits and cost](accounts-and-billing.md#credits-and-cost).
 
 ## General
 

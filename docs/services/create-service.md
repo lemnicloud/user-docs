@@ -1,6 +1,6 @@
 ---
 title: Create a service
-description: "Step-by-step reference for the New service form: name and runtime, Git repository or editor source, ports and routes, volumes and networks, variables, and compute size."
+description: "Step-by-step reference for the New service form: name and runtime, Git repository or editor source, ports and routes, volumes and networks, variables, compute size, and the On-demand cost estimate."
 ---
 
 Open **Services** and choose **New service**. Public services go through five steps: Service, Source, Traffic, Resources, and Compute. Private applications skip Traffic, so for them Resources is step 3 and Compute is step 4. The cost estimate and **Create & deploy** appear on the last step, and creating the service starts its first deployment straight away.
@@ -87,7 +87,7 @@ For your own code and public applications, ports and routes have their own step.
 - **Existing volume**: attach a volume that isn't attached to any service. Only volumes on the model you pick in Compute are listed.
 - **Mount path**: the volume is mounted at `/srv/<path>`. For your own code this is a directory in the repository, and anything the repository has there is hidden while the volume is mounted. Applications set their own path.
 
-A service with a volume runs exactly one cell.
+A service with a volume runs at most one cell. You can still choose **On-demand**, which also never runs more than one cell.
 
 **Private network** lets the service reach other services in the network by name, and be reached by them. See [Domains and private networks](../domains-and-networks.md#connect-services-privately).
 
@@ -99,11 +99,11 @@ Some applications ask for a private network that already contains another servic
 
 1. Pick a **Model**. Models that don't offer the runtime, or have no tier big enough for it, can't be selected.
 2. Slide to a tier. The CPU and memory shown are per cell.
-3. Set **Cells**, the number of copies to run.
+3. Set **Cells**, the number of copies to run. For an eligible public web service, the step between **0** and **1** is **On-demand**. See [On-demand](scaling.md#on-demand).
 
 ![The Compute step with a model and tier selected and the monthly estimate](/img/services/new-service-compute.png)
 
-The panel on the right shows the estimated compute cost per month, based on 720 hours, and per hour. Storage is billed separately, by the data stored. If the namespace doesn't have enough CPU or memory left under its limits, the form tells you how much is left.
+The panel on the right is titled **Estimated compute cost**. It shows a monthly figure based on 720 hours (30 days), and the matching hourly rate. For **On-demand**, that estimate assumes the cell runs 25% of the time, so it uses a quarter of one cell's rate. The 25% figure is a planning estimate, not a cap or a promised bill. Actual compute charges follow the time a cell is allocated, with a one-minute minimum, as explained in [Credits and cost](../accounts-and-billing.md#credits-and-cost). Sleeping compute is not billed after that minimum. Storage is billed separately, by the data stored, including while the service is sleeping or stopped. If the namespace doesn't have enough CPU or memory left under its limits, the form tells you how much is left.
 
 Choose **Create & deploy**. The console opens the new service's page, where you can follow the first deployment.
 

@@ -1,7 +1,7 @@
 ---
 slug: /
 title: Introduction
-description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, tiers, releases, volumes, and branches. Start here."
+description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, On-demand scale, tiers, releases, volumes, and branches. Start here."
 ---
 
 angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is, and how many copies to run. angelbase builds it, starts it, and puts it behind HTTPS on FreeBSD.
@@ -28,11 +28,11 @@ A runtime is the toolchain your own code builds and runs with, for example Go, N
 
 ### Cell
 
-A cell is one running copy of a service. Traffic to a web service is balanced across its cells. A service with a volume runs a single cell.
+A cell is one running copy of a service. Traffic to a web service is balanced across its cells. A service with a volume runs a single cell. Eligible public web services can scale to [On-demand](services/scaling.md#on-demand), which starts a cell when a request arrives and sleeps when idle.
 
 ### Tier and model
 
-A tier is the size of each cell: CPU and memory, plus disk and network limits on some tiers. Tiers are grouped into models, which describe the kind of machine they run on, such as general purpose or high disk throughput. You pay per cell per hour, so two cells cost twice as much as one.
+A tier is the size of each cell: CPU and memory, plus disk and network limits on some tiers. Tiers are grouped into models, which describe the kind of machine they run on, such as general purpose, compute optimized, or high disk throughput. You pay per cell per hour, so two cells cost twice as much as one.
 
 ### Release and deployment
 
