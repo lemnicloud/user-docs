@@ -1,6 +1,6 @@
 ---
 title: Build and run
-description: "How an angelbase deploy works: source checkout, the build script and cache, build time and disk limits, ports and workers, the read-only /srv file system, compiled binaries, and rollbacks."
+description: "How an angelbase deploy works: source checkout, the build script and cache, build time and disk limits, ports and workers, deploying a sleeping On-demand service, the read-only /srv file system, compiled binaries, and rollbacks."
 ---
 
 Every deploy goes through the same three stages, which match the numbered parts of **Settings > Deployment workflow**:
@@ -92,6 +92,8 @@ Rolling back code doesn't undo database migrations or restore volume data.
 ## How cells are replaced
 
 Without a volume, new cells start on the new release before the old ones stop, so there's no downtime. A volume can only be mounted by one cell at a time, so a service with a volume stops its old cell before the new one starts. Expect a short interruption when you deploy a stateful service.
+
+A sleeping [On-demand](scaling.md#on-demand) service can still deploy. The build finishes and the new release becomes current without starting a cell. The next public request, **Shell** session, or application action wakes the service on that release.
 
 ## Reset the stored repository
 

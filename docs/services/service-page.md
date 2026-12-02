@@ -1,11 +1,11 @@
 ---
 title: The service page
-description: "Reference for every tab on an angelbase service page: Overview, Logs & Monitoring, Deployments and their states, Environment, Shell, Custom Domains, Traffic, and Settings."
+description: "Reference for every tab on an angelbase service page: Overview, Sleeping and Waking status, Logs & Monitoring, Deployments, Environment, Shell (which wakes On-demand services), Custom Domains, Traffic, and Settings."
 ---
 
-Click a service on the **Services** page to open it. The header shows its status, source, and type. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
+Click a service on the **Services** page to open it. The header shows its status, source, and type. An [On-demand](scaling.md#on-demand) service shows **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
 
-**Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag, or commit once. See [Deploy another ref](build-and-run.md#deploy-another-ref).
+**Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag, or commit once. See [Deploy another ref](build-and-run.md#deploy-another-ref). A sleeping On-demand service can deploy without starting a cell; the new release starts on the next wake.
 
 ## Overview
 
@@ -15,13 +15,13 @@ The top row has three cards:
 
 - **Connectivity**: the public address, custom domains, and, if the service is in a private network, its private hostname.
 - **Repository**, **Editor source**, or **Application**: where the code comes from, the runtime, the branch or current release, and the start and build commands.
-- **Compute**: the model, tier, and cell count, with total CPU and memory. **Adjust scale** jumps to Settings.
+- **Compute**: the model, tier, and cell count, or **On-demand**, with total CPU and memory. **Adjust scale** jumps to Settings.
 
 Below that:
 
 - **Source editor**, for services created from the code editor. See [Source editor](source-editor.md).
 - **Branches**, for repository services. See [Branch services](branches.md).
-- **Cells**, one row per running copy with its slot, state, release, and start time. If a cell exited, the **Note** column says why.
+- **Cells**, one row per running copy with its slot, state, release, and start time. If a cell exited, the **Note** column says why. A sleeping On-demand service shows that it has no allocated cells.
 - **Latest activity**, the most recent deployment with its events and build log.
 
 ## Logs & Monitoring
@@ -60,7 +60,7 @@ Some applications also have an **Actions** tab, where you manage that app, for e
 
 ![Shell tab before connecting, with the Connect button](/img/services/service-shell.png)
 
-Choose **Connect** to open a terminal on a running cell. If the session ends, **Reconnect** starts a new one. The source under `/srv` is read-only. Files on a mounted volume are live data, so be careful what you change there.
+Choose **Connect** to open a terminal on a running cell. If the service is [On-demand](scaling.md#on-demand) and sleeping, **Connect** wakes it first and waits for a cell. If the session ends, **Reconnect** starts a new one. The source under `/srv` is read-only. Files on a mounted volume are live data, so be careful what you change there.
 
 ## Custom Domains
 
@@ -87,7 +87,7 @@ Route and Public traffic changes apply without redeploying. See [Ports and servi
 | Section | What it does | More |
 | --- | --- | --- |
 | Deployment workflow | Repository, branch, build script, build variables, and start command. Applies on the next deploy. | [Build and run](build-and-run.md) |
-| Compute & scale | Tier and number of running cells. | [Scaling](scaling.md) |
+| Compute & scale | Tier and number of running cells, including **On-demand**. | [Scaling](scaling.md) |
 | Automatic deploys | **Stay Current** and webhooks. | [Scaling](scaling.md#automatic-runtime-updates), [Webhooks](webhooks.md) |
 | Persistent storage | Attach, detach, and browse volumes. | [Persistent storage and S3](../storage.md) |
 | Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |

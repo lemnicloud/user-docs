@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Symptom and fix table for angelbase: failed builds and their limit messages, Git access errors, 503s, read-only file systems, volumes, S3, snapshots, schedules, domains, private networks, and credits."
+description: "Symptom and fix table for angelbase: failed builds, Git access errors, 503s and On-demand wake timeouts, volumes, S3, snapshots, schedules, domains, private networks, and credits."
 ---
 
 Start with the service's **Deployments** tab. Open the failed deployment's events and build log. For a service that deployed but does not serve requests, check **Overview** for its cell state, then **Logs & Monitoring** if available.
@@ -17,7 +17,9 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | "The build used more than 1 GB of disk outside /srv and the build cache." | Delete temporary files in the same step that creates them. Point tool caches at the build cache instead of `$HOME` or `/tmp`. Avoid downloading large artifacts you don't keep. |
 | "Builds aren't allowed in this namespace." | Your administrator has turned builds off for the namespace. Ask your administrator to turn them on. See [Build limits](services/build-and-run.md#build-limits). |
 | Build did not produce the binary | Check the compiled output path relative to the working directory, and ensure it is a regular file rather than a symlink or directory. |
-| Public URL returns 503 | Wait for a healthy cell; check the port, start command, binding to `0.0.0.0`, cell count, deployment status, and credit balance. |
+| Public URL returns 503 | Wait for a healthy cell; check the port, start command, binding to `0.0.0.0`, cell count, deployment status, and credit balance. For an [On-demand](services/scaling.md#on-demand) service, a 503 with a `Retry-After` header often means the app did not listen within the wake window (60 seconds by default). Check **Overview** for **Waking** or **Sleeping**, and confirm the start command binds promptly. |
+| On-demand is not in the cell stepper | On-demand is only for eligible public web services (Bun, Go, Node.js, PHP, Python, PocketBase, Pocket ID, Vaultwarden, and WordPress). Workers, private databases, and the None runtime cannot use it. If it is missing on an eligible web service, ask your administrator. |
+| Shell says it cannot wake, or timed out waiting for a cell | The namespace may be below zero, the service may not be eligible to wake, or the app may be taking too long to listen. Check the balance on [Settings](settings.md#billing) and the start command, then try **Connect** again. |
 | Application reports a read-only filesystem | Move dependency installation to the build script. Write persistent data to a mounted volume and temporary files to scratch space. |
 | A saved workflow change is not running | Choose **Deploy** after **Save workflow**. Source editor **Save** also requires a later deployment. |
 | Volume cannot attach or service cannot scale out | Check that the volume is unattached and compatible with the service's model. A service with a volume supports only one cell. |
@@ -31,7 +33,7 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | Snapshot retention reports an error | Check for snapshots used by unfinished restores and ensure there is room for a new capture. Paused [schedules](scheduled-jobs.md#retention-and-run-states) do not run retention. |
 | Volume export to Google Drive fails | Check the connected account in [Settings > Integrations](backups.md#connect-google-drive), and that your Drive has space. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
 | Domain is not Ready | Confirm the exact DNS target and verification record, wait for DNS propagation, and check HTTPS settings. TXT verification records must remain in place. |
-| Private hostname does not resolve | Join both services to the same network and namespace. Check the target service has healthy running cells. |
-| Out of credits | Check the affected namespace's balance on [Settings](settings.md#billing). Paid cells stop below zero and resume when the balance is back to zero or above. See [Credits and cost](accounts-and-billing.md#credits-and-cost). |
+| Private hostname does not resolve | Join both services to the same network and namespace. Check the target service has healthy running cells. A sleeping On-demand service is not reachable over its private hostname until a public request or the **Shell** tab wakes it. |
+| Out of credits | Check the affected namespace's balance on [Settings](settings.md#billing). Paid cells stop below zero and resume when the balance is back to zero or above. A paid On-demand service will not wake until the balance recovers. See [Credits and cost](accounts-and-billing.md#credits-and-cost). |
 
 If you need to ask your administrator for help, include the namespace, service or volume name, deployment or schedule time, and exact error message. Remove passwords, tokens, and private keys from copied logs. Do not send secret values to diagnose repository or storage access.
