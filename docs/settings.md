@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: "Open namespace Settings to see your credit balance, identity, and resource limits, and to manage billing and namespace options."
+description: "Namespace Settings: credit balance and cost estimate, namespace picture, resource limit meters, Google Drive integrations, and deleting a shared namespace."
 ---
 
 **Settings** at `/app/ns/<namespace>/settings` shows the namespace's balance, identity, and resource limits. The page has **General** and **Integrations** tabs. Use **Integrations** to connect a Google Drive account for [volume exports](backups.md#connect-google-drive).
@@ -15,7 +15,7 @@ How credits are charged, what happens at zero or below, and the difference betwe
 
 ## General
 
-The namespace slug and picture appear in the sidebar and namespace switcher. A personal namespace uses your account picture, which you can change on your [profile](get-started/console-tour.md#profile). On a shared namespace, owners and admins can change the workspace picture (up to 5 MB).
+The namespace slug and picture appear in the sidebar and namespace switcher. A personal namespace uses your account picture, which you can change on your [profile](get-started/console-tour.md#profile). On a shared namespace, owners and admins can change the picture with **Change workspace picture**, up to 5 MB.
 
 ![Change workspace picture dialog on the Settings page](/img/settings/change-picture.png)
 
@@ -23,16 +23,12 @@ The slug cannot be changed.
 
 ## Resource limits
 
-Meters show current usage against the limits set by your operator. Limits can cover CPU, memory, total volume capacities, private networks, and repository storage.
-
-If you cannot grow resources, scale down or remove unused resources, or ask for a higher limit. Stopping compute does not free volume capacity or remove repository storage. Snapshot retention also needs room for the next snapshot before old recovery points can be removed.
+Meters show current allocation against the limits your administrator set for the namespace. What the limits cover, and what to do when you hit one, is in [Resource limits](accounts-and-billing.md#resource-limits).
 
 ## Delete the namespace
 
 Only an owner can delete a **shared** namespace. Personal namespaces cannot be deleted from Settings.
 
 Remove its services and volumes first, including snapshots and enabled [schedules](scheduled-jobs.md) that block volume deletion. Wait for pending volume destruction to finish. The console lists what's still left and links to Services and Storage. Then type the namespace slug to confirm.
-
-<!-- screenshot: /app/ns/<ns>/settings: Danger zone Delete namespace confirmation dialog, slug typed in the confirm field -->
 
 Deletion removes the namespace, its networks, and everyone's access. It cannot be undone.

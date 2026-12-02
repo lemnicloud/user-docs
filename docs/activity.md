@@ -1,9 +1,9 @@
 ---
 title: Activity
-description: "The Activity feed lists namespace changes and automatic actions for the last 90 days, with filters for action, source, result, and resource."
+description: "The namespace Activity feed: who or what changed which resource and with what result, kept for 90 days. Filters, source values, and what Accepted, Skipped, and Outcome unknown mean."
 ---
 
-**Activity** at `/app/ns/<namespace>/activity` lists namespace changes and automatic actions. History is kept for 90 days. The feed starts when this feature is enabled; it does not import older deployment history.
+**Activity** at `/app/ns/<namespace>/activity` lists namespace changes and automatic actions. History is kept for 90 days.
 
 ![Activity list with several events, and Details expanded on one row](/img/activity/list.png)
 
@@ -17,7 +17,7 @@ You can filter by:
 - **Source**: `api`, `webhook`, `s3`, `runtime_upgrade`, or `schedule`.
 - **Result**: succeeded, accepted, failed, skipped, pending, or unknown (shown as **Outcome unknown**).
 - **Resource**: service, namespace, member, secret, domain, route, webhook, network, volume, snapshot, or scheduled job.
-- **Actor ID**: a user, schedule, or key id.
+- **Actor ID**: the ID of a user, schedule, or API key.
 
 Choose **Load more** for older events, and **Refresh** to reload the current view.
 

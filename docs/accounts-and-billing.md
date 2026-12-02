@@ -1,15 +1,15 @@
 ---
 title: Accounts, namespaces, and billing
-description: "Manage personal and shared namespaces, credits, and compute or storage costs in angelbase. See how billing works and where to find your balance."
+description: "How angelbase billing works: personal and shared namespaces, credit balances, the monthly free allowance, compute and storage charges, what happens below zero, and resource limits."
 ---
 
 ## Personal and shared namespaces
 
-Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a shared namespace for team projects; contact us if you need namespace creation for collaboration.
+Your personal namespace is created with your account, using your handle. It cannot be renamed or shared by adding members. Use a [shared namespace](get-started/console-tour.md#namespace-switcher) for team projects. If you can't create one, ask your administrator.
 
 In a shared namespace, [Members](members.md) is where you add people and assign roles. Namespace identity, limits, and deletion are under [Settings](settings.md).
 
-Email verification and [account approval](get-started/create-account.md) are required for changes, regardless of role.
+Every change also needs an [approved account](get-started/create-account.md#account-approval), whatever the role.
 
 Your [profile](get-started/console-tour.md#profile) holds your name, picture, and time zone. The time zone is used for times in Logs & Monitoring. [Scheduled jobs](scheduled-jobs.md) always use UTC.
 
@@ -29,9 +29,9 @@ Scaling compute to zero does not erase storage or stop storage charges. Delete u
 
 ## Resource limits
 
-The meters on [Settings](settings.md#resource-limits) show allocation and limits. Limits can cover CPU, memory, total volume capacities, private networks, and repository storage. Your administrator sets these limits.
+Your administrator sets limits per namespace. They can cover CPU, memory, total volume capacity, private networks, repository storage, and build time and disk. The meters on [Settings](settings.md#resource-limits) show allocation against them.
 
-If you cannot grow resources, scale down or remove unused resources, or ask for a higher limit. Stopping compute does not free volume capacity or remove repository storage. Snapshot retention also needs room for the next snapshot before old recovery points can be removed.
+If you can't grow resources, scale down or remove unused resources, or ask your administrator for a higher limit. Stopping compute does not free volume capacity or remove repository storage. Snapshot retention also needs room for the next snapshot before old recovery points can be removed.
 
 ## Delete resources
 

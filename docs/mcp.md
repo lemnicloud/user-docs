@@ -26,8 +26,8 @@ Browser pages can't call the server directly, so use a desktop or cloud client.
 | --- | --- | --- |
 | Best for | Everyday use from an AI app or editor | Scripts, CI, and tools that only take a static header |
 | You do | Paste the address and approve in the browser | Create a key and send it as a Bearer token |
-| Access | The namespaces and level you approve | The key's namespace and level |
-| Revoke | **Profile → Connected Apps** | Revoke the key on its **Secrets** or **Profile** page |
+| Access | The namespaces and level you approve | The key's namespaces and level |
+| Revoke | **Profile > Connected Apps** | Revoke the key on its **Secrets** or **Profile** page |
 
 Start with OAuth when your client supports it.
 
@@ -48,11 +48,11 @@ OAuth is the recommended setup. You approve the connection in the console, and n
 
 ![angelbase consent page for ChatGPT, with the angel namespace ticked and Read selected](/img/mcp/angelbase-consent.png)
 
-Start with **Read** when you are trying it out, and raise the level later by connecting again. The client never gets more than your role allows in each namespace. You need a verified, [approved account](get-started/create-account.md) to allow access.
+Start with **Read** when you are trying it out, and raise the level later by connecting again. The client never gets more than your role allows in each namespace. You need an [approved account](get-started/create-account.md#account-approval) to allow access.
 
 ### Review or revoke access
 
-Every client you approve appears under **Profile → Connected Apps** (`/app/account`), with its access level, its namespaces, and when it was last used. A client signed in on two computers shows two sessions.
+Every client you approve appears under **Profile > Connected Apps** (`/app/account`), with its access level, its namespaces, and when it was last used. A client signed in on two computers shows two sessions.
 
 ![Connected Apps on the Profile page, listing abcli, ChatGPT, and Cursor with their access levels](/img/mcp/angelbase-connected-apps.png)
 
@@ -69,8 +69,8 @@ Authorization: Bearer ac_key_...
 
 There are two kinds of key:
 
-- **Namespace API key.** Reaches one namespace, at the access level you choose, and isn't tied to the person who created it. Owners and admins create it on the namespace's **Secrets** page, in **API keys**. See [API keys](api-keys.md).
-- **User API key.** Created on your **Profile**, in **API keys**. It reaches the namespaces you belong to, with no more access than your role allows in each. When it reaches several namespaces, the agent adds `--namespace <slug>` to its commands, so tell it which namespace to use.
+- **Namespace API key.** Reaches one namespace, at the access level you choose, and isn't tied to the person who created it. Owners and admins create it on the namespace's **Secrets** page, in **API keys**. See [Namespace API keys](api-keys.md#namespace-api-keys).
+- **Personal API key.** Created on your **Profile**, in **API keys**. See [Personal API keys](api-keys.md#personal-api-keys). It reaches the namespaces you belong to, with no more access than your role allows in each. When it reaches several namespaces, the agent adds `--namespace <slug>` to its commands, so tell it which namespace to use.
 
 Treat a key like a password. Keep it in your client's secret store or an environment variable, never in a repository, and give each tool its own key so you can revoke one without disturbing the others.
 
@@ -78,7 +78,7 @@ Treat a key like a password. Keep it in your client's secret store or an environ
 
 ChatGPT connects to angelbase as a custom MCP server. The steps below use the current ChatGPT plugins page.
 
-1. Open ChatGPT, choose your profile icon at the bottom left, then **Settings** → **Integrations** → **Plugins** → **Browse directory**. You can also choose the **Plugins** icon in the left rail.
+1. Open ChatGPT, choose your profile icon at the bottom left, then **Settings** > **Integrations** > **Plugins** > **Browse directory**. You can also choose the **Plugins** icon in the left rail.
 2. Choose **Add**, then **Add custom MCP server**.
 3. Fill in the form:
    - **Name:** `Angelbase`
@@ -95,7 +95,7 @@ ChatGPT warns that custom servers carry risk. Only connect to servers you trust,
 ![ChatGPT dialog titled Angelbase with the Continue to Angelbase button](/img/mcp/chatgpt-continue.png)
 
 6. Sign in to angelbase if asked, choose your namespaces and access level, and choose **Allow access**. See [Connect with OAuth](#connect-with-oauth) for what each choice means.
-7. Back in ChatGPT, Angelbase appears under **Personal** → **Created by you**. Choose **Try in chat** to use it, or **Settings** to change it.
+7. Back in ChatGPT, Angelbase appears under **Personal** > **Created by you**. Choose **Try in chat** to use it, or **Settings** to change it.
 
 ![The Angelbase plugin page in ChatGPT, with the Settings and Try in chat buttons](/img/mcp/chatgpt-connected.png)
 
@@ -103,7 +103,7 @@ ChatGPT warns that custom servers carry risk. Only connect to servers you trust,
 
 ![ChatGPT answering List all my services in Angelbase with a table for each service](/img/mcp/chatgpt-example.png)
 
-Disconnect ChatGPT at any time under **Profile → Connected Apps** in angelbase, or by removing the plugin in ChatGPT.
+Disconnect ChatGPT at any time under **Profile > Connected Apps** in angelbase, or by removing the plugin in ChatGPT.
 
 ### Claude and Cursor cloud agents
 
@@ -196,7 +196,7 @@ claude mcp add --scope user --transport http angelbase https://angelbase.ai.id/m
 With an API key:
 
 ```sh
-claude mcp add  --scope user --transport http angelbase https://angelbase.ai.id/mcp \
+claude mcp add --scope user --transport http angelbase https://angelbase.ai.id/mcp \
   --header "Authorization: Bearer $ANGELBASE_API_KEY"
 ```
 

@@ -1,18 +1,18 @@
 ---
 slug: /
 title: Introduction
-description: "Run your apps on FreeBSD with angelbase. Deploy from Git or the console editor, or start from a ready-to-use app, then scale it behind HTTPS."
+description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, tiers, releases, volumes, and branches. Start here."
 ---
 
-angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is and how many copies to run, and angelbase builds it, starts it and puts it behind HTTPS.
+angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is, and how many copies to run. angelbase builds it, starts it, and puts it behind HTTPS on FreeBSD.
 
-These docs assume you know your way around Git, environment variables, builds and ports. They explain the parts that are specific to angelbase.
+These docs assume you know your way around Git, environment variables, builds, and ports. They explain the parts that are specific to angelbase.
 
 ## Concepts
 
 ### Namespace
 
-A namespace holds services, volumes, networks, secrets and a credit balance. Signing up creates a personal namespace named after your handle. Shared namespaces have members, so a team can work on the same services. Credits and resource limits are tracked per namespace.
+A namespace holds services, volumes, networks, secrets, and a credit balance. Signing up creates a personal namespace named after your handle. Shared namespaces have members, so a team can work on the same services. Credits and resource limits are tracked per namespace.
 
 ### Service
 
@@ -20,11 +20,11 @@ A service is one thing you deploy. Its type depends on its port:
 
 - A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.in.angelbase.ai.id`.
 - A worker has no port. It runs in the background and receives no traffic.
-- A private service is a ready-to-use application, such as a database, whose port is only reachable inside a private network.
+- A private service is an application, such as a database, whose port is reachable only inside a [private network](domains-and-networks.md#connect-services-privately).
 
 ### Runtime and application
 
-A runtime is the toolchain your own code builds and runs with, for example Go, Node.js or Python. An application is packaged software that brings its own start command. See [Runtimes](/runtimes/) and [Applications](/applications/). More can be added over time.
+A runtime is the toolchain your own code builds and runs with, for example Go, Node.js, or Python. An application is packaged software that brings its own start command. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
 ### Cell
 
@@ -36,15 +36,15 @@ A tier is the size of each cell: CPU and memory, plus disk and network limits on
 
 ### Release and deployment
 
-Each deploy creates a release, a numbered snapshot of your code and settings (v1, v2, and so on). A deployment checks out the code, builds it and moves the cells onto the new release. Saving environment variables also creates a release, without rebuilding.
+Each deploy creates a release, a numbered snapshot of your code and settings (v1, v2, and so on). A deployment checks out the code, builds it, and moves the cells onto the new release. Saving environment variables also creates a release, without rebuilding. See [Build and run](services/build-and-run.md).
 
 ### Volume
 
-A volume is persistent storage mounted into a service under `/srv/`. Anything a service writes outside a volume is gone after the next deploy or restart.
+A volume is persistent storage mounted into a service under `/srv/`. See [Persistent storage and S3](storage.md). Anything a service writes outside a volume is gone after the next deploy or restart.
 
 ### Branch
 
-A branch is a second service that deploys another Git branch of a repository-backed service, for example `staging`. It has its own address, variables, data and cost.
+A branch is a second service that deploys another Git branch of a repository-backed service, for example `staging`. It has its own address, variables, data, and cost. See [Branches](services/branches.md).
 
 ## Next steps
 

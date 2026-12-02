@@ -1,6 +1,6 @@
 ---
 title: Members
-description: "Invite teammates to a shared angelbase namespace and assign roles so they can help manage services. Personal namespaces do not have members."
+description: "Add people to a shared angelbase namespace and assign Owner, Admin, Developer, or Viewer roles. What each role can do, and the last-owner rule."
 ---
 
 **Members** at `/app/ns/<namespace>/members` lists the people who can access a shared namespace. Personal namespaces don't have members and don't show this item in the sidebar.
@@ -20,6 +20,6 @@ Open **Add member**, enter an existing user's handle, and choose a role. The def
 
 Owners and admins can change a member's role from the list (admins cannot change owners). A shared namespace must keep at least one owner, so the last owner's role can't be removed or lowered. You can remove members you are allowed to manage.
 
-Email verification and [account approval](get-started/create-account.md) are required for changes, regardless of role.
+Every change also needs an [approved account](get-started/create-account.md#account-approval), whatever the role.
 
 Credits, limits, and deleting the namespace are on [Settings](settings.md).

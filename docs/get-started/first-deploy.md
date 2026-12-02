@@ -1,26 +1,26 @@
 ---
 title: Deploy your first service
-description: "Deploy your first angelbase service from the built-in editor, without a Git repository. You need a verified account and some credit."
+description: "Walkthrough: deploy a hello-world web service from the console's code editor, check that it is running, change the code, and stop or delete it."
 ---
 
-This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a verified account and some credit in the namespace.
+This walkthrough deploys a small web service from the built-in code editor, so you don't need a repository yet. You need a [verified account](create-account.md#verify-your-email) and some credit in the namespace.
 
-The **New service** form has five steps for public services: Service, Source, Traffic, Resources and Compute. Private applications skip Traffic. Each step shows what's still missing next to its **Next** button.
+The **New service** form has five steps for public services: Service, Source, Traffic, Resources, and Compute. Private applications skip Traffic. Each step shows what's still missing next to its **Next** button.
 
 ## 1. Name it and pick a runtime
 
 1. Open **Services** in the sidebar and choose **New service**.
 2. Under **Service identity**, enter a name. Use 3 to 50 lowercase letters, digits or dashes. The public address appears under the field. Services can't be renamed later.
-3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime that comes with an editor starter.
+3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime, such as Go.
 4. Leave **Stay Current** on and choose **Next**.
 
 ![The first step of Create a service, with the Go runtime selected](/img/get-started/new-service-runtime.png)
 
 ## 2. Use the starter code
 
-1. Under **Source**, choose **Code editor**. The tab is greyed out for runtimes without a starter file.
+1. Under **Source**, choose **Code editor**.
 2. Keep the starter file. It's a small HTTP server that reads its port from `PORT`.
-3. Leave **Build script**, **Compiled binary** and the start **Command** as the runtime filled them in.
+3. Leave **Build script**, **Compiled binary**, and the start **Command** as the runtime filled them in.
 4. Choose **Next**.
 
 ![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)
@@ -29,7 +29,7 @@ The **New service** form has five steps for public services: Service, Source, Tr
 
 Leave **Public HTTP** on so the service gets a public HTTPS address. Turning it off would create a background worker with no inbound traffic.
 
-**Primary port** is already filled with a free port and exposed to the app as `PORT`, which the starter reads. Leave **Additional ports** and **Routes** alone for this walkthrough.
+**Primary port** is already set to `3000` and exposed to the app as `PORT`, which the starter reads. Leave **Additional ports** and **Routes** alone for this walkthrough.
 
 ![Traffic step with Public HTTP on, primary port 3000, and Additional ports collapsed](/img/get-started/first-deploy-traffic.png)
 
@@ -37,7 +37,7 @@ Choose **Next**.
 
 ## 4. Skip the extras
 
-For this service you don't need storage, a network or variables. Leave **Persistent storage** on **None** and **Private network** empty. If the runtime lists required variables under **Environment variables**, fill them in. Choose **Next**.
+For this service you don't need storage, a network, or variables. Leave **Persistent storage** on **None** and **Private network** empty. If the runtime lists required variables under **Environment variables**, fill them in. Choose **Next**.
 
 ## 5. Choose a size and deploy
 
@@ -48,9 +48,9 @@ For this service you don't need storage, a network or variables. Leave **Persist
 
 ## Check that it's running
 
-The console opens the service page. Under **Latest activity** you can follow the deployment as it goes from Queued to Checking out, Rolling out and Ready. The build output is under **Build log**.
+The console opens the service page. Under **Latest activity** you can follow the deployment as it goes from Queued to Checking out, Rolling out, and Ready. The build output is under **Build log**.
 
-Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with `Hello from angelbase!`.
+Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with a greeting such as `Hello from angelbase!`. The exact text depends on the runtime's starter file.
 
 ![Overview of docs-hello, with status Ready, release v2, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
 
@@ -67,6 +67,6 @@ The **Source editor** is on the service's **Overview** tab.
 
 ## Stop or delete it
 
-To stop paying for compute, open **Settings**, set **Running cells** to 0 under **Compute & scale** and choose **Apply scaling**. Stored source files and build caches are still billed while the service is stopped. Raise the count again to start it.
+To stop paying for compute, open **Settings**, set **Running cells** to 0 under **Compute & scale**, and choose **Apply scaling**. Stored source files and build caches are still billed while the service is stopped. Raise the count again to start it.
 
 To remove the service completely, use **Delete service** at the bottom of **Settings** and type the service name to confirm.
