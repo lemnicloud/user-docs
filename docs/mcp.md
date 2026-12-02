@@ -1,6 +1,6 @@
 ---
 title: MCP
-description: "Connect AI agents to angelbase through the hosted MCP server. Sign in with OAuth or use an API key, choose the namespaces and access level, then let the agent create, edit, deploy, and debug services."
+description: "Connect AI agents to angelbase through the hosted MCP server. Set up ChatGPT, Cursor, Claude, Claude Code, Codex, and VS Code with OAuth or an API key, then let the agent create, edit, deploy, and debug services."
 ---
 
 angelbase runs a hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server, so an AI agent can work with your namespaces the same way you do in the console or with [abcli](api-keys.md#install-abcli). Ask it to create a service, change its code, deploy it, or find out why a rollout failed.
@@ -15,10 +15,21 @@ It uses the Streamable HTTP transport. There is nothing to install or run on you
 
 ## Supported clients
 
-- **Local MCP clients.** Any client that supports remote MCP servers over Streamable HTTP, such as Claude Code, Cursor, Codex, or your own scripts. Sign in with OAuth, or send an [API key](#use-an-api-key).
-- **Cloud agents.** ChatGPT, Cursor, and Claude can connect from their hosted agents with OAuth.
+- **Local AI tools.** Every MCP client that supports remote servers over Streamable HTTP works, such as Claude Code, Cursor, Codex, VS Code, Windsurf, and Claude Desktop. Sign in with OAuth, or send an [API key](#connect-with-an-api-key).
+- **Cloud agents.** ChatGPT, Cursor, and Claude can connect from their hosted agents with OAuth. ChatGPT is covered step by step [below](#connect-chatgpt).
 
-If a client only supports local servers, check whether it offers a remote or HTTP option first. Browser pages can't call the server directly.
+Browser pages can't call the server directly, so use a desktop or cloud client.
+
+## Choose how to sign in
+
+| | OAuth | API key |
+| --- | --- | --- |
+| Best for | Everyday use from an AI app or editor | Scripts, CI, and tools that only take a static header |
+| You do | Paste the address and approve in the browser | Create a key and send it as a Bearer token |
+| Access | The namespaces and level you approve | The key's namespace and level |
+| Revoke | **Profile → Connected Apps** | Revoke the key on its **Secrets** or **Profile** page |
+
+Start with OAuth when your client supports it.
 
 ## Connect with OAuth
 
@@ -26,78 +37,188 @@ OAuth is the recommended setup. You approve the connection in the console, and n
 
 1. Add an MCP server in your client and paste `https://angelbase.ai.id/mcp` as its URL.
 2. When the client opens a browser window, sign in to angelbase.
-3. Choose the **namespaces** the client can use: **All namespaces**, which also covers namespaces you join later, or only the ones you pick.
+3. On the consent page, choose the **namespaces** the client can use:
+   - **All namespaces** also covers namespaces you join later.
+   - Or tick only the namespaces you want to share.
 4. Choose the **access level**:
-   - **Read** views services, deployments, logs, usage, and activity. This is selected by default.
-   - **Read + Write** also creates and changes resources, and deploys.
-   - **Read + Write + Delete** also deletes resources.
+   - **Read** views resources, deployments, and logs. This is selected by default.
+   - **Read + Write** also creates resources, makes changes, and deploys.
+   - **Read + Write + Delete** also removes resources from your namespaces.
 5. Choose **Allow access**. The client is connected.
 
-The client never gets more access than your role allows in each namespace. You need a verified, [approved account](get-started/create-account.md) to allow access.
+![angelbase consent page for ChatGPT, with the angel namespace ticked and Read selected](/img/mcp/angelbase-consent.png)
 
-{/* Screenshot slot: the consent page with namespaces and access level. */}
+Start with **Read** when you are trying it out, and raise the level later by connecting again. The client never gets more than your role allows in each namespace. You need a verified, [approved account](get-started/create-account.md) to allow access.
 
-### Examples
+### Review or revoke access
 
-Claude Code:
+Every client you approve appears under **Profile → Connected Apps** (`/app/account`), with its access level, its namespaces, and when it was last used. A client signed in on two computers shows two sessions.
 
-```sh
-claude mcp add --transport http angelbase https://angelbase.ai.id/mcp
-```
-
-Then run `/mcp` in Claude Code and choose **Authenticate**.
-
-Cursor, in `.cursor/mcp.json` or your global MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "angelbase": { "url": "https://angelbase.ai.id/mcp" }
-  }
-}
-```
-
-Codex:
-
-```sh
-codex mcp add angelbase --url https://angelbase.ai.id/mcp
-codex mcp login angelbase
-```
-
-ChatGPT and Claude: add a custom connector in the app's connector settings, paste the server URL, and sign in when asked.
-
-{/* Screenshot slot: adding the connector in a cloud agent. */}
-
-### Manage connected apps
-
-Every client you approve appears under **Profile → Connected Apps**, with its access level, its namespaces, and when it was last used. A client signed in on two computers shows two sessions.
+![Connected Apps on the Profile page, listing abcli, ChatGPT, and Cursor with their access levels](/img/mcp/angelbase-connected-apps.png)
 
 - Choose **End session** to sign out one session.
 - Choose **Revoke** in the app's menu to disconnect it everywhere. Webhooks and schedules it created stop running too. You can connect it again later.
 
-{/* Screenshot slot: Profile, Connected Apps. */}
+## Connect with an API key
 
-## Use an API key
-
-Clients and scripts that support custom HTTP headers can send a key instead of signing in:
+Use a key when a tool or script can't sign in through a browser, or when you want a fixed, narrow level of access. Send it as a Bearer token on every request:
 
 ```text
 Authorization: Bearer ac_key_...
 ```
 
-- A **namespace key** from the namespace's **Secrets** page reaches only that namespace. See [API keys](api-keys.md).
-- A **user key** from the **API keys** section of your **Profile** reaches the namespaces you belong to, with no more access than your role allows.
+There are two kinds of key:
 
-Keep the key in your client's secret store or an environment variable, never in a shared config file. For example, in Claude Code:
+- **Namespace API key.** Reaches one namespace, at the access level you choose, and isn't tied to the person who created it. Owners and admins create it on the namespace's **Secrets** page, in **API keys**. See [API keys](api-keys.md).
+- **User API key.** Created on your **Profile**, in **API keys**. It reaches the namespaces you belong to, with no more access than your role allows in each. When it reaches several namespaces, the agent adds `--namespace <slug>` to its commands, so tell it which namespace to use.
+
+Treat a key like a password. Keep it in your client's secret store or an environment variable, never in a repository, and give each tool its own key so you can revoke one without disturbing the others.
+
+## Connect ChatGPT
+
+ChatGPT connects to angelbase as a custom MCP server. The steps below use the current ChatGPT plugins page.
+
+1. Open ChatGPT, choose your profile icon at the bottom left, then **Settings** → **Integrations** → **Plugins** → **Browse directory**. You can also choose the **Plugins** icon in the left rail.
+2. Choose **Add**, then **Add custom MCP server**.
+3. Fill in the form:
+   - **Name:** `Angelbase`
+   - **Connection:** **Server URL**, with `https://angelbase.ai.id/mcp`
+   - **Authentication:** `OAuth`
+4. Tick **I understand and want to continue**, then choose **Create as a plugin**.
+
+![ChatGPT custom MCP server form with the angelbase address, OAuth, and the confirmation box ticked](/img/mcp/chatgpt-form.png)
+
+ChatGPT warns that custom servers carry risk. Only connect to servers you trust, and choose a **Read** level at first. If you don't see **Add**, your ChatGPT workspace administrator may have turned off custom servers.
+
+5. Choose **Continue to Angelbase**. This opens the angelbase consent page in your browser.
+
+![ChatGPT dialog titled Angelbase with the Continue to Angelbase button](/img/mcp/chatgpt-continue.png)
+
+6. Sign in to angelbase if asked, choose your namespaces and access level, and choose **Allow access**. See [Connect with OAuth](#connect-with-oauth) for what each choice means.
+7. Back in ChatGPT, Angelbase appears under **Personal** → **Created by you**. Choose **Try in chat** to use it, or **Settings** to change it.
+
+![The Angelbase plugin page in ChatGPT, with the Settings and Try in chat buttons](/img/mcp/chatgpt-connected.png)
+
+8. Open a new chat and ask in plain language, for example `List all my services in Angelbase`. ChatGPT calls the angelbase tools and answers from your namespaces.
+
+![ChatGPT answering List all my services in Angelbase with a table for each service](/img/mcp/chatgpt-example.png)
+
+Disconnect ChatGPT at any time under **Profile → Connected Apps** in angelbase, or by removing the plugin in ChatGPT.
+
+### Claude and Cursor cloud agents
+
+Claude and Cursor connect the same way: add a custom connector or MCP server in the app's settings, paste `https://angelbase.ai.id/mcp`, choose OAuth, and approve on the angelbase consent page.
+
+## Connect local AI tools
+
+Local tools read a small configuration file or take a command. The examples below use the address `https://angelbase.ai.id/mcp`.
+
+### MCP JSON
+
+Many clients share the same `mcpServers` format, including Cursor (`.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for every project), Windsurf, and Claude Desktop. With OAuth, the address is all you need. The client opens the browser the first time you use the server.
+
+```json
+{
+  "mcpServers": {
+    "angelbase": {
+      "url": "https://angelbase.ai.id/mcp"
+    }
+  }
+}
+```
+
+With an API key, add the `Authorization` header:
+
+```json
+{
+  "mcpServers": {
+    "angelbase": {
+      "url": "https://angelbase.ai.id/mcp",
+      "headers": {
+        "Authorization": "Bearer ac_key_your_token_here"
+      }
+    }
+  }
+}
+```
+
+Replace `ac_key_your_token_here` with your key, and keep the file out of version control. Cursor can also read the key from an environment variable with `"Authorization": "Bearer ${env:ANGELBASE_API_KEY}"`.
+
+### VS Code
+
+VS Code reads `.vscode/mcp.json` for a project, or your user `mcp.json` (run **MCP: Open User Configuration**). It uses `servers`, and each HTTP server needs `"type": "http"`.
+
+With OAuth:
+
+```json
+{
+  "servers": {
+    "angelbase": {
+      "type": "http",
+      "url": "https://angelbase.ai.id/mcp"
+    }
+  }
+}
+```
+
+With an API key, let VS Code ask for it once and store it, instead of writing it in the file:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "angelbase-key",
+      "description": "Angelbase API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "angelbase": {
+      "type": "http",
+      "url": "https://angelbase.ai.id/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:angelbase-key}"
+      }
+    }
+  }
+}
+```
+
+### Claude Code
+
+With OAuth, add the server, then run `/mcp` inside Claude Code and choose **Authenticate**:
+
+```sh
+claude mcp add --transport http angelbase https://angelbase.ai.id/mcp
+```
+
+With an API key:
 
 ```sh
 claude mcp add --transport http angelbase https://angelbase.ai.id/mcp \
   --header "Authorization: Bearer $ANGELBASE_API_KEY"
 ```
 
+### Codex CLI
+
+With OAuth, add the server, then sign in:
+
+```sh
+codex mcp add angelbase --url https://angelbase.ai.id/mcp
+codex mcp login angelbase
+```
+
+With an API key, put the key in an environment variable and give Codex the variable's name, not the key:
+
+```sh
+export ANGELBASE_API_KEY="ac_key_..."
+codex mcp add angelbase --url https://angelbase.ai.id/mcp --bearer-token-env-var ANGELBASE_API_KEY
+```
+
 ## Tools
 
-The server gives agents four tools. Most agents choose them on their own; you only need to describe what you want.
+The server gives agents four tools. Most agents choose them on their own, so you only need to describe what you want.
 
 | Tool | What it does | Access |
 | --- | --- | --- |
@@ -108,23 +229,23 @@ The server gives agents four tools. Most agents choose them on their own; you on
 
 The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["services", "list", "--per-page", "20"]`. Clients that show tool hints can run reads without asking and confirm changes first.
 
-### Skills
+## Built-in skills
 
 Skills guide the agent through a whole task, so it picks the right runtime and size, uses the right commands, and checks its own work.
 
 | Skill | For |
 | --- | --- |
-| `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing a service's runtime settings, size, repository, start command, port, or environment variables |
+| `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing a service's size, repository, start command, port, or environment variables |
 | `service-deploy` | Deploying a service, following the deployment until it succeeds or fails, checking that a web service answers, and finding the cause of a failed build or release |
 | `service-source-edit` | Reading, searching, and editing the code of a Code editor service, then deploying the change |
 
-### Example prompts
+## Example prompts
 
+- "List all my services in Angelbase."
 - "Create a Bun web service called `hello` that returns Hello from angelbase, and deploy it."
-- "Deploy `my-app` from its main branch and tell me when it answers."
-- "The last deployment of `api` failed. Find out why and suggest a fix."
 - "In the `hello` service, change the greeting and redeploy."
-- "List my services in the `acme` namespace with their sizes and how many copies each runs."
+- "The last deployment of `api` failed. Find out why and suggest a fix."
+- "Show the sizes and how many copies each service in the `acme` namespace runs."
 
 ## Limits
 
