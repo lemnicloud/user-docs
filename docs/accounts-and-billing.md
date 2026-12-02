@@ -17,7 +17,7 @@ Your [profile](get-started/console-tour.md#profile) holds your name, picture, an
 
 Each namespace has its own credit balance, also shown on [Settings](settings.md#billing). Compute charges depend on the tier, cell count, and measured time running. Storage charges depend on measured stored data, including retained snapshots and repository data. S3-enabled volumes can have a different storage rate. Use your console's current prices rather than assuming a fixed price from this guide.
 
-If your namespace has a free monthly allowance, charges spend it first. Any unused allowance expires when the next UTC month starts. The new grant covers outstanding usage debt before adding the remainder to your available balance. Billing shows both the remaining allowance and the non-expiring balance.
+If your namespace has a free monthly allowance, charges spend it first. The allowance resets at midnight UTC on the first day of each month. New namespaces receive their first grant at the next reset. The new grant covers outstanding usage debt before adding the remainder to your available balance. Billing shows both the remaining allowance and the non-expiring balance.
 
 Capacity allocation and storage usage are different: a volume's configured size counts toward allocation limits, while storage billing uses measured usage. Usage and balance displays update periodically, so they may lag recent changes.
 
