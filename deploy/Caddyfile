@@ -9,9 +9,25 @@ handle @discovery {
     file_server
 }
 
-handle_path /docs/* {
-    root * /data/srv/apps/angelcloud-backend.service/www/docs
-    file_server
+# Markdown for agents: the backend serves /docs/<page>.md with a text/markdown type, and
+# answers /docs/<page>/ with the page's Markdown when Accept prefers it over HTML. Requests
+# that merely mention text/markdown still get HTML from the backend. /llms.txt,
+# /llms-full.txt, /docs.md, and / fall through to the backend below.
+handle /docs/* {
+    header Vary Accept
+    @markdown {
+        path *.md
+    }
+    @asksMarkdown {
+        header_regexp Accept (?i)text/markdown
+    }
+    route {
+        reverse_proxy @markdown 127.0.0.1:3000
+        reverse_proxy @asksMarkdown 127.0.0.1:3000
+        uri strip_prefix /docs
+        root * /data/srv/apps/angelcloud-backend.service/www/docs
+        file_server
+    }
 }
 
 handle {

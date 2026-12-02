@@ -95,6 +95,7 @@ const config = {
     './plugins/catalog.js',
     './plugins/robots.js',
     './plugins/noindex-404.js',
+    './plugins/llms.js',
     [
       '@docusaurus/plugin-client-redirects',
       {

@@ -58,7 +58,7 @@ No backup or previous release is retained. Extraction and validation happen befo
 
 ### Routing on the existing host
 
-Caddy, configured in `/data/srv/apps/caddy.service/conf/Caddyfile`, serves `/docs/` directly from `www/docs`. `/docs` redirects to `/docs/`. Missing documentation files serve the generated `404.html` with HTTP status 404. Other requests continue through the backend proxy at `127.0.0.1:3000`.
+Caddy, configured in `/data/srv/apps/caddy.service/conf/Caddyfile`, serves `/docs/` directly from `www/docs`, except `.md` requests and requests whose `Accept` names `text/markdown`, which go to the backend. `/docs` redirects to `/docs/`. Missing documentation files serve the generated `404.html` with HTTP status 404. Other requests continue through the backend proxy at `127.0.0.1:3000`.
 
 `deploy/Caddyfile` records the routing directives used inside that existing site block. It is a **site-block excerpt**, not a standalone server configuration. Keep the host's existing TLS, logging, and access restrictions around these directives. No extra gateway service or change to the platform edge's `console_upstream` is needed for this host.
 
@@ -69,6 +69,18 @@ ssh edge.lemniskett.moe 'sudo service caddy configtest && sudo service caddy rel
 ```
 
 Normal documentation updates only require `make deploy`; they do not change or reload Caddy.
+
+### Markdown for AI agents
+
+`plugins/llms.js` runs after each Docusaurus build and writes, from the sources in `docs/` and the order in `sidebars.js`:
+
+- A Markdown copy of every page beside its HTML: `/docs/mcp/` is `build/mcp.md`, `/docs/get-started/first-deploy/` is `build/get-started/first-deploy.md`, and `/docs/` is `build/index.md`. Each starts with the title and a `Source:` line. Front matter, imports, and comments are dropped, admonitions become blockquotes, `<CatalogGrid>` becomes a list, and links point to the other pages' `.md` copies. Any other MDX component fails the build until `scripts/llms-lib.cjs` can convert it.
+- `build/llms.txt`, an index in the [llms.txt](https://llmstxt.org/) format: the agent entry points (MCP server, OAuth metadata, abcli, API reference), then every sidebar category with each page's title, `.md` address, and front matter `description`.
+- `build/llms-full.txt`, every page in sidebar order in one file.
+
+Every doc page also has `<link rel="alternate" type="text/markdown">` and **Copy Markdown** and **View .md** controls beside the breadcrumbs. `bun run check:llms` checks that every sidebar page has its `.md` copy and alternate link, that every page has a description, that no MDX or `:::` fences are left, and that every docs link in the generated files resolves. `make` runs it after `check:search`.
+
+The backend serves `/llms.txt`, `/llms-full.txt`, `/docs.md`, and `/docs/<page>.md` from the deployed `www/docs`, and answers `/` and `/docs/<page>/` with Markdown when `Accept` prefers `text/markdown` over HTML. The Caddy excerpt in `deploy/Caddyfile` sends those `/docs/` requests to it.
 
 ### Sitemap and crawler discovery
 
