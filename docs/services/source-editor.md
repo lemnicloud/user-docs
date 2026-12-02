@@ -1,6 +1,6 @@
 ---
 title: Source editor
-description: "Edit a single-file service in the angelbase console. The source editor lives on the service Overview tab and keeps your code with the service."
+description: "Edit a single-file angelbase service in the console: Save versus Save & deploy, comparing with the deployed release, browser drafts, and file limits (one file, 512 KB)."
 ---
 
 Services created from the code editor keep their code in a single file that you edit in the console. The **Source editor** is on the service's **Overview** tab.
@@ -27,8 +27,8 @@ While you type, the editor keeps a draft in your browser. If you leave with unsa
 ## Limits
 
 - One file per service, up to 512 KB.
-- The filename can be changed in the **Filename** field. It must start with a letter or digit and use only letters, digits, dots, dashes and underscores.
-- The build script, compiled binary setting and start command are edited under **Settings > Deployment workflow**, like any other service. See [Build and run](build-and-run.md).
+- The filename can be changed in the **Filename** field. It must start with a letter or digit and use only letters, digits, dots, dashes, and underscores.
+- The build script, compiled binary setting, and start command are edited under **Settings > Deployment workflow**, like any other service. See [Build and run](build-and-run.md).
 - Editor services don't support [branches](branches.md) or [webhooks](webhooks.md), since there's no Git repository behind them.
 
 Use the fullscreen button (F11) in the toolbar for more room. **Save** and **Save & deploy** are available there too.

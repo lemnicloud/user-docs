@@ -1,21 +1,21 @@
 ---
 title: Troubleshooting
-description: "Fix failed deploys and services that will not start. Begin with the Deployments tab, then check cell state, logs, credentials, and common error messages."
+description: "Symptom and fix table for angelbase: failed builds and their limit messages, Git access errors, 503s, read-only file systems, volumes, S3, snapshots, schedules, domains, private networks, and credits."
 ---
 
 Start with the service's **Deployments** tab. Open the failed deployment's events and build log. For a service that deployed but does not serve requests, check **Overview** for its cell state, then **Logs & Monitoring** if available.
 
 | Symptom | What to check |
 | --- | --- |
-| Changes or deployment controls are unavailable | Confirm your email, check your namespace role, and ask the administrator if account changes have been disabled. |
+| Changes or deployment controls are unavailable | Confirm your email and check your namespace role. If the console says "This account is disabled.", ask your administrator to turn access back on. See [Account approval](get-started/create-account.md#account-approval). |
 | Repository not found or authentication failed | Verify the URL, read permission, selected Git credentials, and transport. Add the generated SSH public key at the Git host. |
 | No branch or tag by that name | Check the configured ref, including `main` versus `master`, and confirm it still exists upstream. |
-| Repository checks unavailable | Try again shortly. Contact the administrator if no build capacity becomes available. |
-| Repository host's identity changed | Ask the administrator to verify the host's key change. Replacing the deploy key does not resolve a host identity mismatch. |
+| Repository checks unavailable | Try again shortly. If it keeps happening, ask your administrator. |
+| Repository host's identity changed | Ask your administrator to verify the host's key change. Replacing the deploy key does not resolve a host identity mismatch. |
 | Build fails | Find the first failing command in the build log. Check the working directory, dependency installation, build variables, and runtime compatibility. |
-| Build exceeds its time limit | The message is "The build took longer than 5 minutes." The number follows the namespace's limit. A limit that isn't a whole number of minutes is shown in seconds. Reduce work, make use of available build caching, or split the build. Check for commands waiting for interactive input. |
-| The build used more than 1 GB of disk outside /srv and the build cache. | Delete temporary files in the same step that creates them. Point tool caches at the build cache instead of `$HOME` or `/tmp`. Avoid downloading large artifacts you don't keep. |
-| Builds aren't allowed in this namespace. | Ask the namespace's administrator. |
+| "The build took longer than 5 minutes." | The number follows the namespace's limit, and a limit that isn't a whole number of minutes is shown in seconds. Reduce work, make use of available build caching, or split the build. Check for commands waiting for interactive input. |
+| "The build used more than 1 GB of disk outside /srv and the build cache." | Delete temporary files in the same step that creates them. Point tool caches at the build cache instead of `$HOME` or `/tmp`. Avoid downloading large artifacts you don't keep. |
+| "Builds aren't allowed in this namespace." | Your administrator has turned builds off for the namespace. Ask your administrator to turn them on. See [Build limits](services/build-and-run.md#build-limits). |
 | Build did not produce the binary | Check the compiled output path relative to the working directory, and ensure it is a regular file rather than a symlink or directory. |
 | Public URL returns 503 | Wait for a healthy cell; check the port, start command, binding to `0.0.0.0`, cell count, deployment status, and credit balance. |
 | Application reports a read-only filesystem | Move dependency installation to the build script. Write persistent data to a mounted volume and temporary files to scratch space. |
@@ -26,11 +26,12 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | S3 signature fails | Check endpoint, credentials, SigV4 configuration, and the client's clock. Do not mix keys and endpoints from different namespaces. |
 | Volume remains full after deleting files | Check retained snapshots. They may still hold the deleted data; remove unneeded snapshots or increase capacity within your limits. |
 | Snapshot deletion is blocked | Wait for an unfinished restore to complete, then retry. |
-| Scheduled job is skipped | Check whether its previous run is still active and whether storage execution is available. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
+| Scheduled job is skipped | Check whether its previous run is still in progress, or whether the volume's storage is temporarily unavailable. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
+| Scheduled job fails with "The schedule's execution account or API key is unavailable" | The account that last saved the schedule is disabled or lost access, or its API key was revoked. Save the schedule again with an approved account or an active key. |
 | Snapshot retention reports an error | Check for snapshots used by unfinished restores and ensure there is room for a new capture. Paused [schedules](scheduled-jobs.md#retention-and-run-states) do not run retention. |
-| Volume export to Google Drive fails | Check the connected account in [Settings → Integrations](backups.md#connect-google-drive), and that your Drive has space. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
+| Volume export to Google Drive fails | Check the connected account in [Settings > Integrations](backups.md#connect-google-drive), and that your Drive has space. Read the run's message on the [schedule page](scheduled-jobs.md#a-schedules-page). |
 | Domain is not Ready | Confirm the exact DNS target and verification record, wait for DNS propagation, and check HTTPS settings. TXT verification records must remain in place. |
 | Private hostname does not resolve | Join both services to the same network and namespace. Check the target service has healthy running cells. |
-| Out of credits | Check the affected namespace's balance. |
+| Out of credits | Check the affected namespace's balance on [Settings](settings.md#billing). Paid cells stop below zero and resume when the balance is back to zero or above. See [Credits and cost](accounts-and-billing.md#credits-and-cost). |
 
-When contacting us, include the namespace, service or volume name, deployment or schedule time, and exact error message. Remove passwords, tokens, and private keys from copied logs. Do not send secret values to diagnose repository or storage access.
+If you need to ask your administrator for help, include the namespace, service or volume name, deployment or schedule time, and exact error message. Remove passwords, tokens, and private keys from copied logs. Do not send secret values to diagnose repository or storage access.

@@ -1,11 +1,11 @@
 ---
 title: The service page
-description: "Open a service to see its status, deployments, logs, domains, and settings. Visit opens the public address; Deploy starts a new release."
+description: "Reference for every tab on an angelbase service page: Overview, Logs & Monitoring, Deployments and their states, Environment, Shell, Custom Domains, Traffic, and Settings."
 ---
 
-Click a service on the **Services** page to open it. The header shows its status, source and type. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
+Click a service on the **Services** page to open it. The header shows its status, source, and type. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
 
-**Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag or commit once.
+**Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag, or commit once. See [Deploy another ref](build-and-run.md#deploy-another-ref).
 
 ## Overview
 
@@ -13,22 +13,22 @@ Click a service on the **Services** page to open it. The header shows its status
 
 The top row has three cards:
 
-- **Connectivity**: the public address, custom domains and, if the service is in a private network, its private hostname.
-- **Repository**, **Editor source** or **Application**: where the code comes from, the runtime, the branch or current release, and the start and build commands.
-- **Compute**: the model, tier and cell count, with total CPU and memory. **Adjust scale** jumps to Settings.
+- **Connectivity**: the public address, custom domains, and, if the service is in a private network, its private hostname.
+- **Repository**, **Editor source**, or **Application**: where the code comes from, the runtime, the branch or current release, and the start and build commands.
+- **Compute**: the model, tier, and cell count, with total CPU and memory. **Adjust scale** jumps to Settings.
 
 Below that:
 
 - **Source editor**, for services created from the code editor. See [Source editor](source-editor.md).
 - **Branches**, for repository services. See [Branch services](branches.md).
-- **Cells**, one row per running copy with its slot, state, release and start time. If a cell exited, the **Note** column says why.
+- **Cells**, one row per running copy with its slot, state, release, and start time. If a cell exited, the **Note** column says why.
 - **Latest activity**, the most recent deployment with its events and build log.
 
 ## Logs & Monitoring
 
 ![Logs & Monitoring tab with the Source filter and the Overview charts](/img/services/service-logs-monitoring.png)
 
-A dashboard with CPU, memory, network, request and volume charts, HTTP requests and the service's logs. Use **Source** to filter between application, HTTP and build logs, and **Search** to filter log lines. Times follow the time zone in your [profile](../get-started/console-tour.md#profile).
+A dashboard with CPU, memory, network, request, and volume charts, HTTP requests, and the service's logs. Use **Source** to filter between application, HTTP, and build logs, and **Search** to filter log lines. Times follow the time zone in your [profile](../get-started/console-tour.md#profile).
 
 Your application's logs are whatever it writes to stdout and stderr.
 
@@ -46,7 +46,7 @@ The history of deployments, newest first. The latest one shows its events with t
 | Ready | Finished. |
 | Failed | Stopped with an error. The previous release keeps running. |
 
-Entries labelled "Environment variables changed" come from saving the **Environment** tab. They reuse the running build.
+Entries labeled "Environment variables changed" come from saving the **Environment** tab. They reuse the running build.
 
 ## Environment
 
@@ -74,8 +74,8 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 
 Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
 
-- **Ports:** edit the primary port (`PORT`) or expand Additional ports to configure up to nine stable slots (`ADDITIONAL_PORT_1` to `ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
-- **Routes:** numbered path cards use the same layout as service creation: match → service → port, with exact/prefix and strip-path summaries. New rules can target this service’s additional ports or another web service’s primary port in the same namespace. The default-route panel shows where unmatched requests go. Use **Add route** to configure a rule and the remove button to delete one.
+- **Ports:** edit the primary port (`PORT`), or expand **Additional ports** to configure up to nine stable slots (`ADDITIONAL_PORT_1` to `ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
+- **Routes:** each numbered card shows a path, the service it goes to, and the destination port, plus whether it matches exactly and strips the path. A route can target one of this service's additional ports or another web service's primary port in the same namespace. The default destination panel shows where unmatched requests go. Use **Add route** to add one.
 - **Public traffic:** optional HTTP protection that runs before requests reach the service. See [Public traffic](public-traffic.md).
 
 Route and Public traffic changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).
@@ -86,12 +86,11 @@ Route and Public traffic changes apply without redeploying. See [Ports and servi
 
 | Section | What it does | More |
 | --- | --- | --- |
-| Deployment workflow | Repository, branch, build script, build variables and start command. Applies on the next deploy. | [Build and run](build-and-run.md) |
+| Deployment workflow | Repository, branch, build script, build variables, and start command. Applies on the next deploy. | [Build and run](build-and-run.md) |
 | Compute & scale | Tier and number of running cells. | [Scaling](scaling.md) |
 | Automatic deploys | **Stay Current** and webhooks. | [Scaling](scaling.md#automatic-runtime-updates), [Webhooks](webhooks.md) |
-| Persistent storage | Attach, detach and browse volumes. | [Storage](../storage.md) |
+| Persistent storage | Attach, detach, and browse volumes. | [Persistent storage and S3](../storage.md) |
 | Private network | Join or leave a network. Cells are replaced one at a time. | [Domains and private networks](../domains-and-networks.md#connect-services-privately) |
 | Danger zone | **Delete service**. | |
 
-
-Deleting a service stops every cell and removes its releases, deployments and environment variables. A service with branches can't be deleted until its branches are gone.
+Deleting a service stops every cell and removes its releases, deployments, and environment variables. Volumes are kept, so delete them separately if you no longer need the data. A service with branches can't be deleted until its branches are gone.

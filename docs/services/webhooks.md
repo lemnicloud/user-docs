@@ -1,6 +1,6 @@
 ---
 title: Deploy on push
-description: "Redeploy an angelbase Git service when its branch is pushed. Add a webhook under Automatic deploys; each branch service needs its own."
+description: "Deploy an angelbase Git service on every push with a GitHub, GitLab, Gitea, or generic webhook. Setup per Git host, a curl example, which pushes deploy, and delivery history."
 ---
 
 A webhook redeploys a service whenever its branch is pushed. Webhooks are under **Settings > Automatic deploys > Webhooks** and are available for services built from a Git repository, including branch services. Each service has its own webhooks, so a branch needs its own to deploy on push. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have webhooks.
@@ -10,7 +10,7 @@ A webhook redeploys a service whenever its branch is pushed. Webhooks are under 
 ## Add a webhook
 
 1. Choose **Add webhook**.
-2. Pick the provider: **GitHub**, **GitLab**, **Gitea** (also works for its forks) or **Generic**. Optionally give it a **Name**.
+2. Pick the provider: **GitHub**, **GitLab**, **Gitea** (also works for its forks), or **Generic**. Optionally give it a **Name**.
 3. Choose **Create webhook**.
 4. Copy the **Payload URL** and the **Secret**. The secret is shown only this once.
 5. Add the webhook at your Git host, following the instructions in the dialog, then choose **I've saved it**.
@@ -25,7 +25,7 @@ A webhook redeploys a service whenever its branch is pushed. Webhooks are under 
 | GitLab | Project Settings > Webhooks | URL, the secret as the secret token, push events. |
 | Gitea | Repository Settings > Webhooks, type Gitea | URL, content type `application/json`, the secret, push events. |
 
-GitHub, GitLab and Gitea webhooks deploy the exact commit that was pushed.
+GitHub, GitLab, and Gitea webhooks deploy the exact commit that was pushed.
 
 ### Generic
 
@@ -49,9 +49,9 @@ Only pushes to the branch configured on the service start a deployment. These ar
 
 ## Check deliveries
 
-Click a webhook to expand it. **Recent deliveries** lists what arrived, with the event, branch, commit and result: Deployed, Ignored or Not deployed, plus the reason. A delivery your Git host reports as successful may still have been ignored; the reason tells you why. The deployment itself shows up on the **Deployments** tab.
+Click a webhook to expand it. **Recent deliveries** lists what arrived, with the event, branch, commit, and result: Deployed, Ignored, or Not deployed, plus the reason. A delivery your Git host reports as successful may still have been ignored; the reason tells you why. The deployment itself shows up on the **Deployments** tab.
 
-## Rename, rotate or delete
+## Rename, rotate, or delete
 
 Use the **...** menu on a webhook:
 

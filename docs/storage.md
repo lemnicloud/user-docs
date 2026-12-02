@@ -1,6 +1,6 @@
 ---
 title: Persistent storage and S3
-description: "Create and attach volumes so your data survives deploys and restarts. The Storage page also lists repository copies and build caches toward your limits."
+description: "Create, attach, resize, and delete angelbase volumes for data that survives deploys, browse files in the console, and reach volumes as S3 buckets with the AWS CLI or any SigV4 client."
 ---
 
 **Storage** at `/app/ns/<namespace>/storage` lists repository copies, build caches, and volumes in the namespace, with usage toward the namespace's storage limits.
@@ -20,7 +20,7 @@ A volume keeps data across deployments and restarts. Create one from **Storage**
 
 Mount paths are relative to `/srv`, even when your application's working directory is deeper in the repository. A mount hides any repository files at the same path; it does not copy them into the volume.
 
-A volume attaches to one service, and an attached volume limits that service to one cell. Attaching or detaching restarts the service. Detaching preserves the volume's files. Volumes also constrain which resources and locations are available for the service.
+A volume attaches to one service, and an attached volume limits that service to one cell. Attaching or detaching restarts the service. Detaching preserves the volume's files. A volume lives on one storage model, so the service can only use tiers on that model.
 
 ## Browse and edit files
 
@@ -32,7 +32,7 @@ The **Files** tab is `/app/ns/<namespace>/storage/<volume>/files`.
 
 ![Files tab of angelweb-data, with two folders and the upload controls](/img/storage/volume-files.png)
 
-The file browser requires namespace write access. Viewers cannot inspect file contents. Enabling S3 can change the storage rate; review your console's prices.
+The file browser requires namespace write access. Viewers cannot inspect file contents. Enabling S3 can change the volume's storage rate; the console shows the current prices.
 
 Uploads show progress in a tray and continue while you browse other folders. Leaving the file browser cancels active uploads after a prompt. If a file changed since you opened it, reload it before saving over the newer version.
 
@@ -44,11 +44,11 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 
 1. Set the volume's S3 access to **Private** or **Public** on `/app/ns/<namespace>/storage/<volume>/s3`.
 2. Create an **S3** credential on the namespace's [Secrets](secrets.md) page. Save the secret access key immediately; it is shown only once.
-3. Configure an S3 client with that access key ID, secret access key, and the namespace's endpoint. Use AWS Signature Version 4. A conventional region such as `us-east-1` is accepted.
+3. Configure an S3 client with that access key ID, secret access key, and the namespace's endpoint. Use AWS Signature Version 4 and region `auto`, which is what the console shows. Clients that require a conventional region can use `us-east-1` instead.
 
 ![S3 tab of angelweb-data set to Private, with the namespace endpoint](/img/storage/volume-s3.png)
 
-For the AWS CLI, configure a dedicated profile using `aws configure --profile angelbase`, then upload a file:
+For the AWS CLI, create a profile with `aws configure --profile angelbase`, entering the key ID, the secret, and region `auto`. Then upload a file:
 
 ```sh
 aws --profile angelbase --endpoint-url https://YOUR-NAMESPACE.s3.angelbase.ai.id \

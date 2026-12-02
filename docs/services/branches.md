@@ -1,9 +1,9 @@
 ---
 title: Branch services
-description: "Deploy another Git branch as its own angelbase service, with its own cells, variables, volumes, address, and cost. It stays until you delete it."
+description: "Create a branch service that deploys another Git branch of a repository service, with its own address, variables, and volumes. What it copies, how volumes are handled, and how to remove it."
 ---
 
-A branch service deploys another Git branch of a repository service as a service of its own, for example `my-app-staging` next to `my-app`. It has its own cells, variables, volumes, address and costs, and stays until you delete it. It's not a temporary preview.
+A branch service deploys another Git branch of a repository service as a service of its own, for example `my-app-staging` next to `my-app`. It has its own cells, variables, volumes, address, and costs, and stays until you delete it. It's not a temporary preview.
 
 Only services built from a Git repository can have branches, and a branch can't have branches of its own. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have branches.
 
@@ -11,7 +11,7 @@ Only services built from a Git repository can have branches, and a branch can't 
 
 1. Open the parent service. The **Branches** card is on its **Overview** tab.
 2. Choose **New branch**.
-3. Enter the **Name** suffix. The parent's name is the fixed prefix: suffix `staging` on `my-app` gives `my-app-staging`. The full name can be up to 63 characters.
+3. Enter the **Name** suffix. The parent's name is the fixed prefix: suffix `staging` on `my-app` gives `my-app-staging`. The full name, prefix included, can be up to 63 characters.
 4. Enter the **Git branch** to deploy. It must be a branch or tag other than the parent's, and each Git branch can only be deployed once per family.
 5. Under **Compute**, pick a tier. Branches start with one cell.
 6. Review **Environment variables**. They're copied from the parent, so this is where you point the branch at its own database and swap out production credentials. A secret left empty keeps the parent's value.
@@ -19,7 +19,7 @@ Only services built from a Git repository can have branches, and a branch can't 
 8. If the parent is in a private network, decide whether to **Join** it. This is off by default.
 9. Choose **Create and deploy**.
 
-![The New branch dialog with a name, Git branch and Compute filled in](/img/services/branch-dialog.png)
+![The New branch dialog with a name, Git branch, and Compute filled in](/img/services/branch-dialog.png)
 
 ## Volumes
 
@@ -38,9 +38,9 @@ Joining the parent's network lets the branch reach every service on it, includin
 
 ## What a branch inherits
 
-At creation, a branch copies the parent's runtime, build script, compiled binary setting, start command, port, tier, [Public traffic](public-traffic.md) settings and **Stay Current**. After that, the two are independent: changing the parent's workflow or variables doesn't change the branch.
+At creation, a branch copies the parent's runtime, build script, compiled binary setting, start command, port, tier, [Public traffic](public-traffic.md) settings, and **Stay Current**. After that, the two are independent: changing the parent's workflow or variables doesn't change the branch.
 
-Not copied: custom domains, routes and webhooks. Set them up on the branch if you need them.
+Not copied: custom domains, routes, and webhooks. Set them up on the branch if you need them.
 
 The repository and Git credentials always come from the parent. While a service has branches, its repository URL can't change. The build cache is shared by the whole family, and **Reset repository** resets it for all of them.
 

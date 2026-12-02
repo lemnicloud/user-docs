@@ -1,9 +1,9 @@
 ---
 title: Create a service
-description: "Create an angelbase service from your Git repository, the code editor, or a packaged application. Public services go through source, traffic, resources, and compute."
+description: "Step-by-step reference for the New service form: name and runtime, Git repository or editor source, ports and routes, volumes and networks, variables, and compute size."
 ---
 
-Open **Services** and choose **New service**. Public services follow Service → Source → Traffic → Resources → Compute. Private applications skip Traffic, and the cost estimate and **Create & deploy** button appear on the last one. Creating the service starts its first deployment straight away.
+Open **Services** and choose **New service**. Public services go through five steps: Service, Source, Traffic, Resources, and Compute. Private applications skip Traffic, so for them Resources is step 3 and Compute is step 4. The cost estimate and **Create & deploy** appear on the last step, and creating the service starts its first deployment straight away.
 
 You can deploy three kinds of source:
 
@@ -13,7 +13,7 @@ You can deploy three kinds of source:
 
 ## Step 1: Service
 
-**Service identity** is the name: 3 to 50 lowercase letters, digits or dashes, starting and ending with a letter or digit. For a web service it becomes part of the address, `<name>.<namespace>.in.angelbase.ai.id`. You can't rename a service later.
+**Service identity** is the name: 3 to 50 lowercase letters, digits, or dashes, starting and ending with a letter or digit. The limit leaves room for [branch](branches.md) names, which add a suffix. For a web service it becomes part of the address, `<name>.<namespace>.in.angelbase.ai.id`. You can't rename a service later.
 
 Under **Runtime or application**, choose the **Runtime** tab for your own code or the **Application** tab for packaged software. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
@@ -30,7 +30,7 @@ Under **Runtime or application**, choose the **Runtime** tab for your own code o
 
 When you pick a repository, the service name follows the repository name until you edit the name yourself.
 
-Don't put a username, password or token in the URL. The form rejects it; use credentials instead.
+Don't put a username, password, or token in the URL. The form rejects it; use credentials instead.
 
 #### Private repositories
 
@@ -45,7 +45,7 @@ Credentials are stored as git clone secrets on the [Secrets](../secrets.md) page
 
 ### From the code editor
 
-Choose the **Code editor** tab to write a single source file in the browser. Each runtime that supports this comes with a starter file, and the tab is disabled for runtimes that don't. The file can be up to 512 KB.
+Choose the **Code editor** tab to write a single source file in the browser. Each runtime comes with a starter file. The file can be up to 512 KB.
 
 After creation you edit the file on the service's **Overview** tab. See [Source editor](source-editor.md).
 
@@ -60,30 +60,26 @@ These fields apply to both repository and editor sources:
 
 ### From a ready-to-use application
 
-On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step. 
+On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
+
 ![The Application tab with PocketBase selected](/img/services/new-service-application.png)
 
 ## Step 3: Traffic
 
 ![Traffic step with a path route draft for /api to my-app](/img/services/new-service-traffic.png)
 
-For your own code and public applications, ports and routes have their own step, separate from Source. Private applications such as PostgreSQL skip this step and keep their internal listener.
+For your own code and public applications, ports and routes have their own step. Private applications such as PostgreSQL skip it and keep their internal listener.
 
-**Public HTTP** gives the service a public HTTPS address. Turn it off to create a background worker for queues, bots, or scheduled work.
+- **Public HTTP** gives the service a public HTTPS address. Turn it off to create a background worker for queues, bots, or scheduled work.
+- **Primary port** is where your app listens, exposed as `PORT`. It starts at `3000` for your own code. The **Default destination** panel shows the public address and the listener that receives unmatched requests.
+- **Additional ports** adds up to nine more HTTP listeners, exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`.
+- **Routes** sends a path to one of this service's additional ports or to another web service's primary port. Namespace owners and admins can add them here or later on the **Traffic** tab.
 
-**Primary port** is where your app listens, exposed as `PORT`. The Default destination panel shows the public address and the listener that receives unmatched requests.
-
-- **Additional ports** lets you add up to nine HTTP ports, with optional labels. Each slot is exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`; deleting a port never renumbers the remaining slots. Namespace owners and admins can add **Routes** before the first deploy. Enter a path, choose this service’s additional port (or another web service’s primary port in the namespace), and optionally enable Exact path or Strip path. Routes can also be changed later in the Traffic tab.
-
-The Public HTTP switch chooses whether your own code runs as a web service or worker. [Build and run](build-and-run.md) covers these fields in depth.
-
-When a route targets another service, it uses that service’s primary port. Only this service’s additional ports can be chosen as a destination on this service; primary remains the default for unmatched paths.
+[Ports and service types](build-and-run.md#ports-and-service-types) explains how ports, slots, and workers behave. [Route a path to another service](../domains-and-networks.md#route-a-path-to-another-service) covers route options.
 
 ## Step 4: Resources
 
 ![Resources step with persistent storage set to None, no networks, and environment variables](/img/services/new-service-resources.png)
-
-For private applications, Resources is step 3 and Compute is step 4.
 
 **Persistent storage** is optional for your own code and starts as **New volume** for applications, since most of them keep data.
 
@@ -107,7 +103,7 @@ Some applications ask for a private network that already contains another servic
 
 ![The Compute step with a model and tier selected and the monthly estimate](/img/services/new-service-compute.png)
 
-The panel on the right shows the estimated compute cost per month (based on 720 hours) and per hour. Storage is billed separately, by the data stored. If the namespace doesn't have enough CPU or memory left under its limits, the form tells you how much is left.
+The panel on the right shows the estimated compute cost per month, based on 720 hours, and per hour. Storage is billed separately, by the data stored. If the namespace doesn't have enough CPU or memory left under its limits, the form tells you how much is left.
 
 Choose **Create & deploy**. The console opens the new service's page, where you can follow the first deployment.
 

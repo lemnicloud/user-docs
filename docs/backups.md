@@ -1,6 +1,6 @@
 ---
 title: Backups
-description: "Protect angelbase volume data with snapshots you can restore later, or with scheduled exports to Google Drive."
+description: "Protect angelbase volume data: take snapshots and restore them into a new volume, or schedule full .tar.zst exports to Google Drive with retention, and recover files from an export."
 ---
 
 There are two ways to protect a volume: **snapshots**, which stay with the volume so you can restore a copy later, and **exports**, which send a scheduled archive to your Google Drive.
@@ -37,7 +37,7 @@ Restoring creates a **new volume**; it does not overwrite the current one.
 
 The restored volume is independent. A snapshot needed by an unfinished restore cannot be deleted yet. Source volume deletion also requires its snapshots to be removed.
 
-Restores need space for a new volume and a positive credit balance. Storage work may be unavailable while the volume's host is disconnected; the console reports its status.
+Restores need space for a new volume and a positive credit balance. If the volume's storage is temporarily unavailable, snapshot and restore work waits, and the console shows the volume's status.
 
 ### Automatic snapshots {#automatic-snapshots}
 
@@ -53,7 +53,7 @@ Create a schedule for recurring copies, then use **Run now** on that schedule wh
 
 ### Connect Google Drive
 
-Open the namespace **Integrations** settings at `/app/ns/<namespace>/settings/integrations`, from **Settings → Integrations**.
+Open the namespace **Integrations** settings at `/app/ns/<namespace>/settings/integrations`, from **Settings > Integrations**.
 
 Owners, admins, and developers can connect an account. Viewers can see connected accounts and open the Drive folder, but cannot connect or disconnect.
 
@@ -61,7 +61,7 @@ Owners, admins, and developers can connect an account. Viewers can see connected
 2. Allow popups if your browser asks, then sign in to Google and grant access.
 3. Google lets angelbase create and manage files it adds to your Drive, not your other Drive files. Credentials are encrypted and never shown.
 
-If connections are unavailable, ask your platform operator to enable them.
+If **Connect Google Drive** isn't available, ask your administrator to turn on Google Drive connections.
 
 ![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
 
@@ -98,7 +98,7 @@ The archive includes regular files, folders, and symbolic links from the volume.
 
 **Keep all** leaves exports in Drive until you remove them yourself. **Keep latest** deletes older exports made by that schedule after a successful backup, and only those. Other files in the folder are left alone. Choose a count from 1 to 10000.
 
-If an upload succeeds but cleanup cannot finish, the run reports that the backup completed but remote retention could not finish. Failed runs ask you to check the storage connection and available space, then run the schedule again. A still-running export prevents overlapping runs of the same schedule. If a run says the volume's host must be upgraded to support these exports, contact your operator.
+If an upload succeeds but cleanup cannot finish, the run reports that the backup completed but remote retention could not finish. Failed runs ask you to check the storage connection and available space, then run the schedule again. A still-running export prevents overlapping runs of the same schedule. If a run says the volume doesn't support Zstandard exports yet, ask your administrator; snapshots of that volume still work in the meantime.
 
 Deleting the schedule or disconnecting Drive keeps existing exports. Work already running can finish. Before you delete a volume, pause or delete its enabled recovery schedules, including export schedules.
 

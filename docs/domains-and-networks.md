@@ -1,7 +1,9 @@
 ---
 title: Domains and private networks
-description: "Add custom domains to your public services, upload certificates, and connect services on a private network so they can talk without a public address."
+description: "Point a custom domain or root domain at an angelbase web service (CNAME, TXT, Cloudflare proxy, own certificates), route paths to other services, and connect services on a private network."
 ---
+
+This page covers the ways traffic reaches a service: custom domains on the public side, path routes between web services, and private networks between services in a namespace.
 
 ## Add a custom domain
 
@@ -30,23 +32,23 @@ Root domains require TXT verification because flattening hides the original CNAM
 
 CNAME verification requires a directly visible CNAME. When using Cloudflare, choose **CNAME + TXT (Cloudflare Proxy)** and keep the provided TXT record in place. Switching verification methods clears verification until the new record is checked.
 
-![docs-demo.lemniskett.moe with CNAME and TXT records, before the domain is ready](/img/networking/root-domain-txt.png)
+![A custom domain with CNAME and TXT records, before the domain is ready](/img/networking/root-domain-txt.png)
 
-Automatic HTTPS requires DNS to point directly to angelbase's load balancer. For a Cloudflare-proxied setup, [Origin Certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) is recommended. Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
+Automatic HTTPS requires DNS to point directly to angelbase's load balancer. For a Cloudflare-proxied setup, use a Cloudflare [Origin Certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/). Upload the PEM certificate chain and its matching, unencrypted PEM private key. The certificate must cover the hostname.
 
 ![Use your own certificate dialog, with a certificate pasted and the private key blurred](/img/networking/origin-certificate.png)
 
-![docs-demo.lemniskett.moe Ready, with an uploaded certificate and an expiry warning](/img/networking/domain-verified.png)
+![A custom domain marked Ready, with an uploaded certificate and an expiry warning](/img/networking/domain-verified.png)
 
 Uploaded certificates are not renewed automatically. The console warns before they expire; replace them in time, and check that your proxy trusts the origin certificate. Switching back to automatic HTTPS removes the uploaded pair.
 
 ## Route a path to another service
 
-Owners and admins can use **Traffic → Routes** at `/app/ns/<namespace>/services/<service>/traffic` on a web service to send paths to its own additional ports, or another public web service's primary port in the same namespace. Other services' additional ports and private applications cannot be selected.
+Owners and admins can use **Traffic > Routes** at `/app/ns/<namespace>/services/<service>/traffic` on a web service to send paths to its own additional ports, or another public web service's primary port in the same namespace. Other services' additional ports and private applications cannot be selected.
 
 ![Routes on the Traffic tab](/img/networking/service-routes.png)
 
-Choose **Add route**, enter a path such as `/api`, and select the target service and destination port. Selecting another service locks and greys out Destination port: only its primary port can be reached. For this service, only additional ports are selectable; primary already receives unmatched requests. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
+Choose **Add route**, enter a path such as `/api`, and select the target service and destination port. Selecting another service locks **Destination port**, because only its primary port can be reached. For this service, only additional ports are selectable; primary already receives unmatched requests. By default, a prefix route matches the path and everything below it, and keeps the path: `/api/users` arrives at the target as `/api/users`.
 
 ![Add route dialog](/img/networking/route-dialog.png)
 
@@ -66,7 +68,7 @@ The **Networks** page is `/app/ns/<namespace>/networks`.
 
 1. Open **Networks** and choose **Create network**.
 2. Enter a name such as `backend` and use the suggested private IP range, or another allowed non-overlapping range.
-3. Join both services to it, during creation or from their **Settings → Network** card.
+3. Join both services to it, during creation or from the **Private network** card on each service's **Settings** tab.
 4. Copy the private hostname from the console and use it with the target application's port and credentials.
 
 ![Create a network dialog with the name placeholder and suggested IP range 10.10.0.0/16](/img/networking/create-network.png)

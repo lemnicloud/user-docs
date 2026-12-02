@@ -1,6 +1,6 @@
 ---
 title: Environment and secrets
-description: "Set run and build variables for an angelbase service, including write-only secrets. Saving run variables rolls a new release without rebuilding."
+description: "Set run and build variables for an angelbase service, mark values as write-only secrets, and see the variables the platform sets, such as PORT and ANGEL_SERVICE_NAME."
 ---
 
 A service has two sets of variables:
@@ -16,7 +16,7 @@ A service has two sets of variables:
 
 Saving creates a new release from the code that's already running and rolls the cells onto it. Nothing is rebuilt, and services without a volume see no downtime. The change shows up on the **Deployments** tab as "Environment variables changed".
 
-Keys are uppercase letters, digits and underscores. Lowercase letters and other characters are converted as you type.
+Keys are uppercase letters, digits, and underscores. Lowercase letters and other characters are converted as you type.
 
 ![Environment tab with a hidden secret and platform-managed variables](/img/services/service-environment.png)
 
@@ -53,8 +53,8 @@ These are always present and can't be overridden:
 
 Builds also get `ANGEL_BUILD_CACHE`, the path of the [build cache](build-and-run.md#build-cache).
 
-You can't define your own variables named `PORT`, `HOME`, `USER`, `LOGNAME`, `SHELL` or `PATH`, or any name starting with `ANGEL_`.
+You can't define your own variables named `PORT`, `ADDITIONAL_PORT_1` to `ADDITIONAL_PORT_9`, `HOME`, `USER`, `LOGNAME`, `SHELL`, or `PATH`, or any name starting with `ANGEL_`.
 
 ## Namespace secrets are something else
 
-The [Secrets](../secrets.md) page holds only git clone credentials, and S3 credentials for backups and snapshots storage. Your application never sees them. For values your code reads, use the variables on this page.
+The namespace [Secrets](../secrets.md) page holds Git clone credentials, S3 credentials, and API keys. Your application never sees them. For values your code reads, use the variables on this page.

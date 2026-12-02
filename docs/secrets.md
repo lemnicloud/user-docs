@@ -1,9 +1,9 @@
 ---
 title: Secrets
-description: "Store git clone credentials and S3 credentials for backups and snapshots on angelbase. Values are encrypted and cannot be read back after you save them."
+description: "The namespace Secrets page: Git over HTTPS and SSH clone credentials, S3 access keys for volumes, and namespace API keys. Values are encrypted and can't be read back after saving."
 ---
 
-The **Secrets** page at `/app/ns/<namespace>/secrets` holds git clone credentials, S3 credentials for backups and snapshots storage, and the namespace's [API keys](api-keys.md). Git and S3 values are encrypted and can't be read back after you save them.
+The **Secrets** page at `/app/ns/<namespace>/secrets` holds Git clone credentials, S3 access keys for volumes, and the namespace's [API keys](api-keys.md). Git and S3 values are encrypted and can't be read back after you save them.
 
 These are not for application or runtime credentials, and they never appear in a service's environment. For values your code reads, use [environment variables](services/environment.md).
 
@@ -29,13 +29,13 @@ If you generate one, copy the public key and add it as a deploy key in the repos
 
 ## S3
 
-S3 secrets are access keys for backups and snapshots storage, used with an [S3 client](storage.md#use-an-s3-client) to reach volumes in this namespace. This group is shown when S3 is available on the platform.
+S3 secrets are access keys for an [S3 client](storage.md#use-an-s3-client) to reach volumes in this namespace. This group appears only when S3 is available.
 
 The namespace endpoint is listed on the page, of the form `https://<namespace>.<storage-domain>`. After you create a key, the access key id and secret are shown once, together with `AWS_ENDPOINT_URL` and `AWS_REGION=auto`. Copy them immediately.
 
 ![S3 key reveal dialog with the access keys blurred and the endpoint visible](/img/secrets/s3-reveal.png)
 
-Turn S3 access on for a volume before the key can reach its objects. Deleting a key revokes access immediately.
+Turn S3 access on for a volume before the key can reach its objects. Deleting a key revokes access immediately. A namespace can have up to 100 S3 keys.
 
 ## API keys
 
