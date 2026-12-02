@@ -190,13 +190,13 @@ With an API key, let VS Code ask for it once and store it, instead of writing it
 With OAuth, add the server, then run `/mcp` inside Claude Code and choose **Authenticate**:
 
 ```sh
-claude mcp add --transport http angelbase https://angelbase.ai.id/mcp
+claude mcp add --scope user --transport http angelbase https://angelbase.ai.id/mcp
 ```
 
 With an API key:
 
 ```sh
-claude mcp add --transport http angelbase https://angelbase.ai.id/mcp \
+claude mcp add  --scope user --transport http angelbase https://angelbase.ai.id/mcp \
   --header "Authorization: Bearer $ANGELBASE_API_KEY"
 ```
 
