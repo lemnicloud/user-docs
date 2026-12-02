@@ -25,6 +25,8 @@ Creating or increasing paid compute requires enough balance for the one-hour for
 
 When a namespace's combined balance falls below zero, paid cells stop and S3 and the file manager block uploads and downloads. Listing, metadata checks, and deletion remain available. Configured scale and stored data remain. Bringing the balance back to zero or above allows paid cells to resume at their configured count. Free compute tiers can remain running.
 
+On-demand compute is charged for allocated cell time, with a one-minute minimum for each allocated cell, including failed wakes. Sleeping services reserve CPU and memory capacity and incur storage charges. The continuous hourly compute estimate excludes them.
+
 Scaling compute to zero does not erase storage or stop storage charges. Delete unused retained data and resources when you no longer need them.
 
 ## Resource limits

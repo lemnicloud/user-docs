@@ -17,6 +17,16 @@ Tiers too small for the runtime are unavailable, with a note saying what the run
 
 A service with a volume is limited to one cell, because a volume can only be mounted by one cell at a time. To attach a volume to a service with more cells, scale it to one first.
 
+### On-demand
+
+For eligible public web services, the step between **0** and **1** is **On-demand**. At **0** the service stays stopped. At **1** one cell runs continuously. **On-demand** reserves one cell of CPU and memory against namespace limits and starts a cell when a request arrives. Workers and private databases use fixed cell counts.
+
+After the last request or WebSocket finishes, the idle timer starts. The default is five minutes. The first request after sleep waits for the app to listen, up to 60 seconds by default. Both timeouts are platform-wide. If the app takes longer, the edge returns HTTP 503 with a `Retry-After` header. Opening a Console Shell or using a service operation also wakes the service.
+
+Sleep discards the cell’s temporary files. Volumes, the release, environment, and domains persist. Compute is billed from allocation, with a one-minute minimum per cell, including failed starts. Stored data keeps billing during sleep.
+
+Stopping an On-demand service explicitly keeps its scale setting. Starting it again leaves it sleeping until needed. Stay Current can build and activate a release during sleep.
+
 ## Stop a service
 
 Set **Running cells** to 0 and apply. The service shows as Stopped and compute charges stop. Its configuration, releases, and volumes stay. Storage, including volumes, the stored repository, and the build cache, is still billed. Set the count back to start it again.
