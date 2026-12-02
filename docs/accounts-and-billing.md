@@ -17,11 +17,13 @@ Your [profile](get-started/console-tour.md#profile) holds your name, picture, an
 
 Each namespace has its own credit balance, also shown on [Settings](settings.md#billing). Compute charges depend on the tier, cell count, and measured time running. Storage charges depend on measured stored data, including retained snapshots and repository data. S3-enabled volumes can have a different storage rate. Use your console's current prices rather than assuming a fixed price from this guide.
 
+If your namespace has a free monthly allowance, charges spend it first. Any unused allowance expires when the next UTC month starts. The new grant covers outstanding usage debt before adding the remainder to your available balance. Billing shows both the remaining allowance and the non-expiring balance.
+
 Capacity allocation and storage usage are different: a volume's configured size counts toward allocation limits, while storage billing uses measured usage. Usage and balance displays update periodically, so they may lag recent changes.
 
 Creating or increasing paid compute requires enough balance for the one-hour forecast of the resulting running services and current storage. Creating a volume requires a balance above zero. A change that reduces a service's hourly compute price is allowed even when the namespace is short of credits.
 
-When a namespace's balance falls below zero, paid cells stop and S3 and file-manager requests are refused. Configured scale and stored data remain. A balance of exactly zero does not trigger the automatic stop. Bringing the balance back to zero or above allows paid cells to resume at their configured count; adding enough for continued usage avoids another stop at the next charge. Free compute tiers can remain running.
+When a namespace's combined balance falls below zero, paid cells stop and S3 and the file manager block uploads and downloads. Listing, metadata checks, and deletion remain available. Configured scale and stored data remain. Bringing the balance back to zero or above allows paid cells to resume at their configured count. Free compute tiers can remain running.
 
 Scaling compute to zero does not erase storage or stop storage charges. Delete unused retained data and resources when you no longer need them.
 
