@@ -1,13 +1,13 @@
 ---
 title: MariaDB
-description: "Run MariaDB 11.8 on angelbase as a drop-in replacement for MySQL. Set the admin password, create users, and connect from other services on the private network."
+description: "Run MariaDB 11.8, a MySQL-compatible database, on angelbase: set the root password, create users and databases from the Actions tab, connect over a private network, and back it up."
 ---
 
 MariaDB 11.8 is an open source relational database and a drop-in replacement for MySQL. Apps, drivers, and tools built for MySQL, such as WordPress, work with it unchanged.
 
 ## Create the service
 
-Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume. A service with a volume runs one cell.
+Create it from the **Application** tab when you [create a service](../services/create-service.md). Keep the new volume, which is mounted at `/srv/data`. A service with a volume runs one cell.
 
 ## First run
 
@@ -48,4 +48,4 @@ Snapshot the volume from [Snapshots](../backups.md#snapshots), or schedule that 
 
 ## Good to know
 
-Recreating a deleted user name may restore access for previously granted accounts.
+MariaDB keeps database privileges after a database is deleted. If you create a database with the same name again, users who had access to the old one can use the new one. Active sessions block deleting a user or a database, so close them first.

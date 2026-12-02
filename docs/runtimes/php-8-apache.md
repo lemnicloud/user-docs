@@ -1,6 +1,6 @@
 ---
 title: PHP (Apache)
-description: "Deploy PHP apps on angelbase with Apache 2.4 and PHP-FPM 8.5, including common extensions such as mysqli, pdo_pgsql, curl, and mbstring."
+description: "Run PHP 8.5 apps that need .htaccess on angelbase with Apache 2.4 and PHP-FPM: document root, extensions, PHP-FPM and OPcache variables, and HTTPS detection."
 ---
 
 **PHP (Apache)** serves your application with Apache 2.4 and PHP-FPM 8.5. It includes the same PHP extensions as the [PHP runtime with lighttpd](php-8.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.
@@ -9,7 +9,7 @@ description: "Deploy PHP apps on angelbase with Apache 2.4 and PHP-FPM 8.5, incl
 
 The editor starter is `index.php`, started with `angelcloud-php-apache /srv`. For a Git repository with a dedicated public directory, set the start command to `angelcloud-php-apache public`.
 
-Apache serves static files from the document root and passes `.php` to PHP-FPM. Directory index files are `index.php` and `index.html`. `.htaccess` is honoured. PHP output and Apache's error log go to the service's output.
+Apache serves static files from the document root and passes `.php` to PHP-FPM. Directory index files are `index.php` and `index.html`. `.htaccess` files are honored. PHP output and Apache's error log go to the service's output.
 
 See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 

@@ -1,6 +1,6 @@
 ---
 title: PHP
-description: "Deploy PHP apps on angelbase with lighttpd and PHP-FPM 8.5."
+description: "Run PHP 8.5 apps on angelbase with lighttpd and PHP-FPM: document root, front controller routing, extensions, PHP-FPM and OPcache variables, and HTTPS detection. No .htaccess support."
 ---
 
 Choose **PHP** on the **Runtime** tab to deploy your own PHP application with lighttpd. It runs PHP 8.5 with the same PHP extensions as [PHP (Apache)](php-8-apache.md) and [WordPress](../applications/wordpress.md), including mysqli, pdo_mysql, pdo_pgsql, gd, curl, intl, mbstring, redis, zip, imagick, and posix.

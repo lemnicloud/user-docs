@@ -1,13 +1,13 @@
 ---
 title: PostgreSQL
-description: "Run PostgreSQL 18 on angelbase for a reliable relational database with JSON, full-text search, and extensions. A solid default for most apps."
+description: "Run PostgreSQL 18 on angelbase: set the postgres password, create users and databases from the Actions tab, connect over a private network, and back it up with snapshots."
 ---
 
-PostgreSQL 18 is an open source relational database known for reliability, standards compliance, and features like JSON, full-text search, and extensions. It's a solid default for most applications.
+PostgreSQL 18 is an open source relational database with JSON, full-text search, and extension support.
 
 ## Create the service
 
-Create it from the **Application** tab when you [create a service](../services/create-service.md). Attach a volume. A service with a volume runs one cell.
+Create it from the **Application** tab when you [create a service](../services/create-service.md). Keep the new volume, which is mounted at `/srv/data`. A service with a volume runs one cell.
 
 ## First run
 

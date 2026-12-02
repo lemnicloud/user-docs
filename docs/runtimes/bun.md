@@ -1,24 +1,28 @@
 ---
 title: Bun
-description: "Deploy JavaScript and TypeScript apps on angelbase with the latest Bun runtime, an all-in-one toolkit for your code."
+description: "Run JavaScript and TypeScript on angelbase with Bun: starter file, start commands, a working bun build script, and the PORT the server must listen on."
 ---
 
-Bun is an all-in-one toolkit for JavaScript and TypeScript apps. This runtime provides the latest Bun.
+Bun runs JavaScript and TypeScript directly, and includes a package manager and a bundler. The runtime tracks current Bun releases; with [Stay Current](../services/scaling.md#automatic-runtime-updates) on, services are rebuilt when it updates.
 
 ## Build and start
 
-The editor starter is `index.ts`, started with `bun index.ts`. For a repository, a typical start command is `bun src/index.ts`. The example build script is:
+The editor starter is `index.ts`, started with `bun index.ts`. For a repository, a typical start command is `bun src/index.ts`.
+
+Bun runs TypeScript without a compile step, so `bun install` is often the whole build script. To bundle the app first, give `bun build` an entrypoint and an output directory:
 
 ```sh
 bun install
-bun build
+bun build ./src/index.ts --outdir dist --target bun
 ```
+
+Then start it with `bun dist/index.js`. The **Build script** field shows `bun build` without arguments as a placeholder, but that command fails without an entrypoint.
 
 See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
 ## Port and environment
 
-The default service port is 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset.
+The default service port is 3000. The starter binds `0.0.0.0` and reads `PORT`, falling back to 3000 if it is unset. It answers `/` with `Hello from angelbase`.
 
 ## Starter
 

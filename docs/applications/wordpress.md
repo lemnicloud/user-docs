@@ -1,9 +1,9 @@
 ---
 title: WordPress
-description: "Set up WordPress on angelbase with a MariaDB database. This guide walks through creating the services and finishing the console setup."
+description: "Set up WordPress on angelbase end to end: a MariaDB user and database, a private network, the WordPress service, guided install, later management, sub-path hosting, and upload size."
 ---
 
-WordPress, with PHP 8.5, is a public website you can start from the **Application** tab. This guide walks you through the whole setup: a database, the WordPress service, and the steps the console runs for you.
+WordPress, with PHP 8.5, is a public website you can start from the **Application** tab. Setting it up takes a database, the WordPress service, and a few guided steps the console runs for you.
 
 The console installs WordPress, so you won't see a language picker or the usual WordPress install screen. After setup, you sign in on the normal login page.
 
@@ -31,7 +31,7 @@ Copy the password somewhere safe before you continue. You'll type it again when 
 
 ![Create a service with the Application tab and WordPress in the list](/img/applications/wordpress-application-picker.png)
 
-2. Under Network, choose the same private network MariaDB is on. Keep the persistent storage volume, so your themes, plugins, and uploads stay put when the service is replaced.
+2. Under **Private network**, choose the same network MariaDB is on. Keep the persistent storage volume, mounted at `/srv/wp-content`, so your themes, plugins, and uploads stay put when the service is replaced.
 3. Choose a tier if you want, then choose **Create & deploy**.
 
 ![Create form with a volume, network docs-net, tier xp2, and Create & deploy](/img/applications/wordpress-create-form.png)
@@ -57,7 +57,7 @@ On **Install WordPress**, enter a **Site title**, check the **Public site addres
 ![Install WordPress step with site title, public site address, username, and Generate password](/img/applications/wordpress-install.png)
 
 :::tip Save your admin password
-Copy the administrator password somewhere safe before you continue. You'll use it to sign in. **Generate password** is a solid way to make a strong one.
+Copy the administrator password somewhere safe before you continue. You'll use it to sign in. **Generate password** makes a strong one.
 :::
 
 :::tip Your public site address
@@ -103,7 +103,7 @@ The service's **Actions** tab is where you can change things after setup.
 - In the WordPress dashboard, choose a theme and add plugins.
 - Add a [custom domain](../domains-and-networks.md) so people can reach the site at your own address. **Visit** on the service page opens the current public URL.
 - Back up the WordPress volume and the [MariaDB](mariadb.md) service together, using [Snapshots](../backups.md#snapshots) and [Scheduled jobs](../scheduled-jobs.md) if you like. Restore both together so the files and the database stay in sync.
-- Mail sent by the site, such as password resets, needs your own mail setup.
+- Mail sent by the site, such as password resets, needs your own mail setup, for example an SMTP plugin pointed at your mail provider.
 
 ## If something goes wrong
 

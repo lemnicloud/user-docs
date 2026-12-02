@@ -1,6 +1,6 @@
 ---
 title: None runtime
-description: "Use the None runtime on angelbase for a minimal FreeBSD environment, when you already have a statically linked binary or a start script with no language runtime."
+description: "Run a static FreeBSD binary or a shell script on angelbase with the None runtime: bundled tools, cross-compiling, downloading a release such as Caddy at build time, and shell workers."
 sidebar_label: None
 ---
 
@@ -37,7 +37,7 @@ done
 
 ## A binary you built elsewhere
 
-Cross-compile a static FreeBSD amd64 binary on your machine, then put it in the repository (or copy it in during the build) and start it:
+Cross-compile a static FreeBSD amd64 binary on your machine, put it in the repository or download it during the build, and start it. For Go:
 
 ```sh
 GOOS=freebsd GOARCH=amd64 CGO_ENABLED=0 go build -o app .
@@ -92,6 +92,6 @@ done
 
 ## Serve a static site
 
-Put the site in a `public` directory in the repository, download Caddy in the build script as above, and use the same start command. Traffic should point at the service port.
+Put the site in a `public` directory in the repository, download Caddy in the build script as above, and use the same start command. Caddy listens on `$PORT`, so keep the service port as it is.
 
-If you generate the site during the build (for example with a pinned Hugo FreeBSD amd64 tarball), write the output into `public` and still have Caddy serve that directory at run time.
+If you generate the site during the build, for example with a pinned Hugo FreeBSD amd64 tarball, write the output into `public` and have Caddy serve that directory at run time.

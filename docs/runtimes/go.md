@@ -1,15 +1,15 @@
 ---
 title: Go
-description: "Deploy Go services on angelbase with the latest Go runtime, an open source language well suited to networked apps."
+description: "Build and run Go on angelbase: the default build script, Compiled binary, PORT, CGO_ENABLED=0 and what it rules out, and the starter HTTP server."
 ---
 
-Go is an open source language for networked services. This runtime provides the latest Go.
+The Go runtime tracks current Go releases; with [Stay Current](../services/scaling.md#automatic-runtime-updates) on, services are rebuilt when it updates.
 
 The runtime sets `CGO_ENABLED=0`; see [CGO limitations](#cgo-limitations) for what that rules out. **Compiled binary** is on by default.
 
 ## Build and start
 
-The editor starter is `main.go`. The example build script initializes a module if `go.mod` is missing, then writes `./target`:
+The editor starter is `main.go`. The build script is filled in for you. It initializes a module if `go.mod` is missing, then writes `./target`:
 
 ```sh
 [ -f go.mod ] || go mod init example.com/app
@@ -22,22 +22,12 @@ See [Build and run](../services/build-and-run.md) for how the build script and s
 
 ## Port and environment
 
-The default service port is 3000, and `PORT` is set to it. The starter listens on `PORT`, or 8080 if `PORT` is unset:
-
-```go
-port := os.Getenv("PORT")
-if port == "" {
-	port = "8080"
-}
-```
-
-`http.ListenAndServe(":"+port, nil)` binds all interfaces, which is what you want behind Traffic.
+The default service port is 3000, and `PORT` is set to it. The [starter](#starter) listens on `PORT`, falling back to 8080 only if it is unset. `http.ListenAndServe(":"+port, nil)` binds all interfaces, which is what you want behind Traffic.
 
 | Variable | Value |
 | --- | --- |
 | `CGO_ENABLED` | `0` |
 | `PORT` | Set from the service port |
-
 
 ## CGO limitations
 

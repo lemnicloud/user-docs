@@ -1,6 +1,6 @@
 ---
 title: Node.js 24
-description: "Deploy JavaScript and TypeScript apps on angelbase with Node.js 24. The runtime includes npm and yarn."
+description: "Run Node.js 24 apps on angelbase with npm or yarn: build script, start commands, PORT, and the starter HTTP server."
 ---
 
 Node.js 24 is a JavaScript runtime for servers, web apps, and scripts. npm and yarn are included.
@@ -14,6 +14,10 @@ npm install
 ```
 
 `yarn` is also installed if you prefer it in your own build script. See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
+
+## Port and environment
+
+The default service port is 3000, and `PORT` is set to it. The starter reads `PORT` and falls back to 3000 if it is unset. The runtime also sets `NODE_REPL_HISTORY` to an empty value, which turns off saved history for a `node` REPL in the [Shell](../services/service-page.md#shell) tab.
 
 ## Starter
 

@@ -1,9 +1,9 @@
 ---
 title: Python 3
-description: "Deploy Python apps on angelbase with Python 3.14. The runtime uses a virtual environment under /srv/.venv when you install packages with pip3."
+description: "Run Python 3.14 apps on angelbase: pip installs into a /srv/.venv virtual environment during the build, python3 uses it at run time, plus the starter and PORT."
 ---
 
-The Python 3 runtime is Python 3.14. Use `python3` / `python3.14` and `pip3` / `pip3.14`. `python3` uses `/srv/.venv` when that virtualenv exists, otherwise the runtime's Python. `pip3` creates the virtualenv the first time it is missing, then runs that environment's pip.
+The Python 3 runtime is Python 3.14. `pip`, `pip3`, and `pip3.14` are the same command: it creates a virtual environment at `/srv/.venv` the first time it runs, then installs into it. `python`, `python3`, and `python3.14` use that environment when it exists, and the runtime's Python otherwise. Install packages in the build script, because `/srv` is read-only at run time.
 
 ## Build and start
 
@@ -13,7 +13,16 @@ The example build script is:
 pip install -r requirements.txt
 ```
 
-The start command, in both the editor and a typical repository, is `python3 main.py`. The editor starter filename is `main.py`. See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
+The start command, in both the editor and a typical repository, is `python3 main.py`. The editor starter file is `main.py`. See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
+
+## Port and environment
+
+The default service port is 3000, and `PORT` is set to it. The starter reads `PORT` and falls back to 8080 only if it is unset.
+
+| Variable | Value |
+| --- | --- |
+| `PYTHONUNBUFFERED` | `1`, so `print` output reaches the logs right away |
+| `PATH` | Starts with `/srv/.venv/bin` |
 
 ## Starter
 

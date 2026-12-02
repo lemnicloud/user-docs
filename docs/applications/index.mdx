@@ -1,16 +1,16 @@
 ---
 title: Applications
-description: "Run packaged applications on angelbase without bringing a repository. Create MariaDB, PostgreSQL, WordPress, PocketBase, and more from the console."
+description: "Packaged applications you can run on angelbase without a repository: MariaDB, PostgreSQL, WordPress, PocketBase, Pocket ID, and Vaultwarden. Public versus private apps and the Actions tab."
 ---
 
 import CatalogGrid from '@site/src/components/CatalogGrid';
 
 Applications are packaged services you run without bringing a repository. [Runtimes](/runtimes/) are for your own code.
 
-Create one from the **Application** tab when you [create a service](/services/create-service/). The form usually attaches a new volume. Each application has a default port. Private applications stay on the [private network](/domains-and-networks/#connect-services-privately) and do not get a public address or Traffic.
+Create one from the **Application** tab when you [create a service](/services/create-service/). The form starts with a new volume, mounted at the path the application needs. Each application has a default port. Private applications stay on the [private network](/domains-and-networks/#connect-services-privately) and do not get a public address or Traffic.
 
 ![Create a service with the Application tab and MariaDB selected](/img/applications/create-application-picker.png)
 
-On many applications, the service's **Actions** tab is where you manage the app after you create it, for example setting a password or creating a user. [Vaultwarden](vaultwarden.md) has no Actions tab.
+Most applications have an **Actions** tab on the service page, where you manage the app after you create it, for example setting a password or creating a user. [Vaultwarden](vaultwarden.md) has no Actions tab.
 
 <CatalogGrid kind="applications" />
