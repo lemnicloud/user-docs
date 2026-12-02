@@ -80,28 +80,10 @@ machine-readable output, or set `ANGELBASE_CLI_FORMAT` to change the default.
 
 ### Connect an MCP client
 
-Set the Streamable HTTP URL to `https://angelbase.ai.id/mcp`. Angelbase supports
-OAuth for registered clients. If your client asks for an OAuth client ID, enter
-the one your Angelbase operator registered for its callback URL. Sign in and
-approve the namespaces and access level the client needs. **Read** is enough
-to inspect services and deployments. You can revoke the app or one session
-under **Profile → Connected Apps**.
-
-Clients that support custom HTTP headers can use `Authorization: Bearer <key>`.
-Store the key in your client's secret store or an environment variable.
-
-- `discover_abcli_commands` searches command documentation. Pass `{"query":""}`
-  to browse resources, `{"query":"show deployment logs"}` to search by intent,
-  or an exact command such as `{"query":"services list"}` for syntax, flags,
-  examples, and required access.
-- `run_abcli_ro_command` runs GET commands at the Read access level.
-- `run_abcli_command` runs commands allowed by the connection's access level.
-
-Pass arguments as an array, for example `["services", "list", "--per-page", "20"]`.
-Discovery returns TOON. Structured output from the execution tools also defaults to TOON. Add
-`"--format", "json"` to the arguments for JSON, or choose `yaml` or `human`.
-For requests with a body, pass it inline using `--data`. Use the terminal CLI
-for local file inputs and picture uploads.
+AI agents can use angelbase through the hosted MCP server at
+`https://angelbase.ai.id/mcp`. Sign in with OAuth, or send a key as
+`Authorization: Bearer <key>`. See [MCP](mcp.md) for client setup, the
+available tools and skills, and limits.
 
 ## Keep keys safe
 

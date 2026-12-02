@@ -51,3 +51,4 @@ A branch is a second service that deploys another Git branch of a repository-bac
 - [Create an account](get-started/create-account.md)
 - [Deploy your first service](get-started/first-deploy.md)
 - [Find your way around the console](get-started/console-tour.md)
+- [Connect an AI agent through MCP](mcp.md)

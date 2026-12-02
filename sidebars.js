@@ -60,6 +60,7 @@ module.exports = {
       items: ['activity', 'members', 'settings'],
     },
     'api-keys',
+    'mcp',
     'accounts-and-billing',
     'troubleshooting',
   ],
