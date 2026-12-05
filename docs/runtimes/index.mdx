@@ -1,6 +1,6 @@
 ---
 title: Runtimes
-description: "Pick the runtime for your own code on angelbase: Go, Node.js 24, Python 3, Bun, PHP with lighttpd or Apache, or None for static binaries and scripts."
+description: "Pick the runtime for your own code on angelbase: Go, Node.js 24, Python 3, Bun, PHP with lighttpd or Apache, workerd for Cloudflare Workers projects, or None for static binaries and scripts."
 ---
 
 import CatalogGrid from '@site/src/components/CatalogGrid';
@@ -11,6 +11,6 @@ Pick a runtime on the **Runtime** tab when you [create a service](/services/crea
 
 ![Create a service with the Runtime tab and Go selected](/img/runtimes/create-runtime-picker.png)
 
-Use the runtime that matches the language you already write. **Go** compiles to a binary by default. PHP offers [lighttpd](php-8.md) and [Apache](php-8-apache.md). **None** is a bare FreeBSD environment if you are bringing a static binary or your own start script.
+Use the runtime that matches the language you already write. **Go** compiles to a binary by default. PHP offers [lighttpd](php-8.md) and [Apache](php-8-apache.md). [workerd](workerd.md) runs Cloudflare Workers projects. **None** is a bare FreeBSD environment if you are bringing a static binary or your own start script.
 
 <CatalogGrid kind="runtimes" />

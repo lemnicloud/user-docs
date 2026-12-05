@@ -34,6 +34,7 @@ module.exports = {
         'runtimes/python-3',
         'runtimes/bun',
         'runtimes/none',
+        'runtimes/workerd',
       ],
     },
     {
