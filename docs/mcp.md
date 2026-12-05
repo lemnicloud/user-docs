@@ -224,10 +224,10 @@ The server gives agents four tools. Most agents choose them on their own, so you
 | --- | --- | --- |
 | `load_abcli_skill` | Loads a skill: step-by-step instructions for a common task | Any |
 | `discover_abcli_commands` | Searches the available commands by intent, resource, or exact name, and returns their arguments, examples, and required access | Any |
-| `run_abcli_ro_command` | Runs read-only commands, such as listing services or reading logs | Read |
+| `run_abcli_ro_command` | Runs commands that change nothing, such as listing services, reading logs, or reading a service's actions | Read, or Read + Write for a service's actions |
 | `run_abcli_command` | Runs any command the connection's access level allows, such as creating, changing, deploying, or deleting | Read and up |
 
-The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["services", "list", "--per-page", "20"]`. Clients that show tool hints can run reads without asking and confirm changes first.
+The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["services", "list", "--per-page", "20"]`. Clients that show tool hints can run reads without asking and confirm changes first. A service can be named by its name or its ID. Waiting for a deployment in the same call stops after 40 seconds; the agent then follows the deployment until it finishes.
 
 ## Built-in skills
 
