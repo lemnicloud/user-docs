@@ -56,7 +56,6 @@ To use a secret, add it to `secrets_store_secrets` in the config. Then, on the *
 
 ## Requests and logs
 
-- `request.url` starts with `https://` when the client used HTTPS.
 - The `CF-Connecting-IP` header has the client's IP address, as it does on Cloudflare.
 - `console.log` output and errors appear in the service's logs.
 
@@ -71,6 +70,5 @@ workerd runs your Worker code the way Cloudflare does, but not Cloudflare's whol
 - Secrets are read-only from your Worker.
 - Calling other Workers through service bindings isn't supported.
 - Python Workers aren't supported.
-- Data isn't shared between cells. Keep a service that stores data at one cell, with a volume.
 
 Cloudflare's [workerd repository](https://github.com/cloudflare/workerd) has more detail on what each feature supports.
