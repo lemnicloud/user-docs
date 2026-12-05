@@ -2,31 +2,6 @@
   "source": "runtimes/catalog",
   "runtimes": [
     {
-      "name": "workerd",
-      "display_name": "workerd",
-      "description": "Cloudflare Workers compatible JavaScript runtime.",
-      "icon": "/img/catalog/workerd.svg",
-      "application": false,
-      "private": false,
-      "default_port": 0,
-      "entrypoint": "",
-      "example_entrypoint": "angelcloud-workerd",
-      "example_entrypoint_editor": "angelcloud-workerd",
-      "example_source_filename": "index.js",
-      "required_mount_path": ".wrangler",
-      "env_reference": "https://developers.cloudflare.com/workers/wrangler/configuration/#environments",
-      "required_envs": null,
-      "envs": {
-        "PATH": "/usr/local/workerd/bin:/usr/local/bin:/usr/bin:/bin"
-      },
-      "requirements": null,
-      "compiled_default": false,
-      "min_cpu": 0.5,
-      "min_memory_mb": 512,
-      "has_rpc": false,
-      "sort_order": -1
-    },
-    {
       "name": "bun",
       "display_name": "Bun",
       "description": "All-in-one toolkit for JavaScript and TypeScript apps.",
@@ -163,6 +138,31 @@
       "envs": {
         "PATH": "/srv/.venv/bin:/usr/local/python/bin:/usr/local/bin:/usr/bin:/bin",
         "PYTHONUNBUFFERED": "1"
+      },
+      "requirements": null,
+      "compiled_default": false,
+      "min_cpu": 0.5,
+      "min_memory_mb": 512,
+      "has_rpc": false,
+      "sort_order": 0
+    },
+    {
+      "name": "workerd",
+      "display_name": "workerd",
+      "description": "Cloudflare Workers compatible JavaScript runtime.",
+      "icon": "/img/catalog/workerd.svg",
+      "application": false,
+      "private": false,
+      "default_port": 0,
+      "entrypoint": "",
+      "example_entrypoint": "angelcloud-workerd",
+      "example_entrypoint_editor": "angelcloud-workerd",
+      "example_source_filename": "index.js",
+      "required_mount_path": ".wrangler",
+      "env_reference": "https://developers.cloudflare.com/workers/wrangler/configuration/#environments",
+      "required_envs": null,
+      "envs": {
+        "PATH": "/usr/local/workerd/bin:/usr/local/bin:/usr/bin:/bin"
       },
       "requirements": null,
       "compiled_default": false,
