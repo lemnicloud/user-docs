@@ -48,12 +48,6 @@ Settings that only apply to Cloudflare's platform, such as `routes`, `account_id
 
 Set `compatibility_date` to today or earlier. A very recent date can be newer than the runtime supports yet; if the service doesn't start, use an earlier date.
 
-## Keep data
-
-Your Worker's data, such as KV entries, D1 databases, R2 objects, and Durable Objects, starts empty on angelbase.
-
-By default it's lost whenever the service restarts or is deployed. To keep it, [add a volume](../storage.md). A service with a volume runs one cell.
-
 ## Variables and secrets
 
 Your Worker reads `env` values from `vars` in the wrangler config. The service's [environment variables](../services/environment.md) don't appear in `env`.
