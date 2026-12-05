@@ -25,7 +25,7 @@ For an eligible public web service, the step between **0** and **1** is **On-dem
 - **On-demand** reserves one cell of CPU and memory against namespace limits, sleeps when idle, and starts a cell when a request arrives.
 - **1** or more keeps that many cells running continuously.
 
-**On-demand** is available for a public web service when its runtime supports it. The **On-demand** step appears in the cell stepper in that case. Workers and private services cannot use it. If the step is missing on a public web service, the runtime does not support On-demand, or the platform may not offer it yet. Ask your administrator if you think it should be available.
+**On-demand** is available for a public web service when its runtime supports it. The **On-demand** step appears in the cell stepper in that case. Workers and private services cannot use it. If the step is missing on a public web service, the runtime does not support On-demand.
 
 The service status is **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. The **Cells** table on Overview says the service has no allocated cells while it is sleeping.
 
