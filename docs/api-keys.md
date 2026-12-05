@@ -96,14 +96,28 @@ To use a key instead, set it in the environment. The CLI then uses that key for 
 
 ```sh
 export ANGELBASE_API_KEY=ac_key_...
-abcli services list
+abcli service list
 ```
 
 ### Commands and output
 
-Run `abcli help` to see the resources, or `abcli services list --help` to see arguments and access requirements. The [API reference](https://angelbase.ai.id/api/) documents the same operations over HTTP.
+Commands read as `abcli <noun> <verb>`, and you refer to everything by the name you gave it:
 
-Output is formatted for reading: lists become tables and records become aligned fields. Add `--format json`, `--format yaml`, or `--format toon` for machine-readable output, or set `ANGELBASE_CLI_FORMAT` to change the default. `--data` accepts JSON, YAML, or TOON.
+```sh
+abcli service create web --runtime node-24 --tier x1 --repo https://github.com/acme/web
+abcli service deploy web
+abcli env set web LOG_LEVEL=debug DATABASE_URL=postgres://... --secret DATABASE_URL
+abcli service logs web -f
+abcli action run blog site.install --title "My blog" --username admin --email me@example.com
+```
+
+`service deploy` and `action run` show progress until the work finishes. Press Ctrl-C to stop watching; the work keeps going.
+
+Run `abcli help` to see every noun, or add `--help` to any command for its flags and examples. `abcli api` sends a raw request for anything without a command; the [API reference](https://angelbase.ai.id/api/) documents the HTTP API.
+
+When your login reaches several namespaces, choose one with `abcli namespace use <slug>`, or add `--namespace <slug>` to a command. `abcli whoami` shows who you're signed in as and the current namespace.
+
+Output is formatted for reading: lists become tables and records become aligned fields. Add `--format json`, `--format yaml`, or `--format toon` for machine-readable output, or set `ANGELBASE_CLI_FORMAT` to change the default.
 
 ### Connect an MCP client
 

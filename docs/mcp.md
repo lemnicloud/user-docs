@@ -218,16 +218,17 @@ codex mcp add angelbase --url https://angelbase.ai.id/mcp --bearer-token-env-var
 
 ## Tools
 
-The server gives agents four tools. Most agents choose them on their own, so you only need to describe what you want.
+The server gives agents five tools. Most agents choose them on their own, so you only need to describe what you want.
 
 | Tool | What it does | Access |
 | --- | --- | --- |
 | `load_abcli_skill` | Loads a skill: step-by-step instructions for a common task | Any |
-| `discover_abcli_commands` | Searches the available commands by intent, resource, or exact name, and returns their arguments, examples, and required access | Any |
-| `run_abcli_ro_command` | Runs read-only commands, such as listing services, reading logs, or reading a service's actions | Read |
-| `run_abcli_command` | Runs any command the connection's access level allows, such as creating, changing, deploying, or deleting | Read and up |
+| `discover_abcli_commands` | Looks up commands by noun, exact name, or intent, and returns their arguments, flags, examples, and which tool runs them | Any |
+| `run_abcli_read_command` | Runs commands that only read, such as listing services, reading logs, or listing a service's actions | Read |
+| `run_abcli_write_command` | Runs commands that create or change something, such as creating, deploying, or setting variables | Read + Write |
+| `run_abcli_delete_command` | Runs commands that delete or remove something | Read + Write + Delete |
 
-The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["services", "list", "--per-page", "20"]`. Clients that show tool hints can run reads without asking and confirm changes first. A service can be named by its name or its ID. Waiting for a deployment in the same call stops after 40 seconds; the agent then follows the deployment until it finishes.
+The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["service", "deploy", "web"]`. Each tool runs only its own kind of command, so clients that show tool hints can run reads without asking, confirm changes, and always ask before deleting. The agent refers to services and other resources by name. A deployment or action that's still running after about 40 seconds comes back with its progress so far, and the agent keeps following it.
 
 ## Built-in skills
 
@@ -235,9 +236,13 @@ Skills guide the agent through a whole task, so it picks the right runtime and s
 
 | Skill | For |
 | --- | --- |
-| `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing a service's size, repository, start command, port, or environment variables |
+| `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing its size, repository, start command, port, or environment variables |
 | `service-deploy` | Deploying a service, following the deployment until it succeeds or fails, checking that a web service answers, and finding the cause of a failed build or release |
+| `service-investigate` | Finding out why a service is slow, failing, or unhealthy, from its logs, metrics, and deployments |
+| `service-operations` | Running a service's actions, such as first-time setup of a ready-to-use application |
 | `service-source-edit` | Reading, searching, and editing the code of a Code editor service, then deploying the change |
+
+Ready-to-use applications and runtimes have their own skills too, such as `use-runtime-wordpress`, which the agent loads alongside these.
 
 ## Example prompts
 
@@ -250,6 +255,6 @@ Skills guide the agent through a whole task, so it picks the right runtime and s
 ## Limits
 
 - When a connection reaches several namespaces, the agent adds `--namespace <slug>` to each command. Tell it which namespace to use if it isn't obvious.
-- Each tool result returns at most 64 KiB of output and says when it was cut short. Ask for fewer fields or a smaller page if that happens.
-- Request bodies are sent inline. Uploading local files or pictures, and reading from stdin, need the terminal [abcli](api-keys.md#install-abcli).
+- Each tool result returns at most 64 KiB of output and says when it was cut short.
+- Commands that read local files, such as `env import` or `--source-file`, and namespace picture uploads need the terminal [abcli](api-keys.md#install-abcli). Through MCP the agent passes the content inline instead.
 - Actions taken through MCP appear on the namespace [Activity](activity.md) feed, like any other change.
