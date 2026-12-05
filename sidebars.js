@@ -27,14 +27,14 @@ module.exports = {
       label: 'Runtimes',
       link: { type: 'doc', id: 'runtimes/index' },
       items: [
+        'runtimes/workerd',
+        'runtimes/bun',
         'runtimes/go',
         'runtimes/node-24',
         'runtimes/php-8',
         'runtimes/php-8-apache',
         'runtimes/python-3',
-        'runtimes/bun',
         'runtimes/none',
-        'runtimes/workerd',
       ],
     },
     {
