@@ -222,7 +222,7 @@ The server gives agents four tools. Most agents choose them on their own, so you
 
 | Tool | What it does | Access |
 | --- | --- | --- |
-| `load_skill` | Loads a skill: step-by-step instructions for a common task | Any |
+| `load_abcli_skill` | Loads a skill: step-by-step instructions for a common task | Any |
 | `discover_abcli_commands` | Searches the available commands by intent, resource, or exact name, and returns their arguments, examples, and required access | Any |
 | `run_abcli_ro_command` | Runs read-only commands, such as listing services or reading logs | Read |
 | `run_abcli_command` | Runs any command the connection's access level allows, such as creating, changing, deploying, or deleting | Read and up |
