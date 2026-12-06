@@ -1,6 +1,6 @@
 ---
 title: MCP
-description: "Connect AI agents to angelbase through the hosted MCP server. Set up ChatGPT, Cursor, Claude, Claude Code, Codex, and VS Code with OAuth or an API key, then let the agent create, edit, deploy, and debug services."
+description: "Connect AI agents to angelbase through the hosted MCP server. Set up ChatGPT, Claude, Cursor, Gemini, Grok, Claude Code, Codex, and VS Code with OAuth or an API key, then let the agent create, edit, deploy, and debug services."
 ---
 
 angelbase runs a hosted [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server, so an AI agent can work with your namespaces the same way you do in the console or with [abcli](api-keys.md#install-abcli). Ask it to create a service, change its code, deploy it, or find out why a rollout failed.
@@ -16,7 +16,7 @@ It uses the Streamable HTTP transport. There is nothing to install or run on you
 ## Supported clients
 
 - **Local AI tools.** Every MCP client that supports remote servers over Streamable HTTP works, such as Claude Code, Cursor, Codex, VS Code, Windsurf, and Claude Desktop. Sign in with OAuth, or send an [API key](#connect-with-an-api-key).
-- **Cloud agents.** ChatGPT, Cursor, and Claude can connect from their hosted agents with OAuth. ChatGPT is covered step by step [below](#connect-chatgpt).
+- **Cloud agents.** ChatGPT, Claude, Cursor, Gemini, and Grok can connect from their hosted agents with OAuth. ChatGPT is covered step by step [below](#connect-chatgpt).
 
 Browser pages can't call the server directly, so use a desktop or cloud client.
 
@@ -105,9 +105,9 @@ ChatGPT warns that custom servers carry risk. Only connect to servers you trust,
 
 Disconnect ChatGPT at any time under **Profile > Connected Apps** in angelbase, or by removing the plugin in ChatGPT.
 
-### Claude and Cursor cloud agents
+### Claude, Cursor, Gemini, and Grok
 
-Claude and Cursor connect the same way: add a custom connector or MCP server in the app's settings, paste `https://angelbase.ai.id/mcp`, choose OAuth, and approve on the angelbase consent page.
+These connect the same way: add a custom connector or MCP server in the app's settings, paste `https://angelbase.ai.id/mcp`, choose OAuth if asked, and approve on the angelbase consent page. Gemini and Grok don't ask for a client ID or secret; leave any header fields empty.
 
 ## Connect local AI tools
 
