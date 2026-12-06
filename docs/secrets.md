@@ -31,7 +31,9 @@ If you generate one, copy the public key and add it as a deploy key in the repos
 
 S3 secrets are access keys for an [S3 client](storage.md#use-an-s3-client) to reach volumes in this namespace. This group appears only when S3 is available.
 
-The namespace endpoint is listed on the page, of the form `https://<namespace>.<storage-domain>`. After you create a key, the access key id and secret are shown once, together with `AWS_ENDPOINT_URL` and `AWS_REGION=auto`. Copy them immediately.
+The namespace's endpoint is listed on the page, of the form `https://<namespace>.<region S3 domain>`, for example `https://<namespace>.s3.angelbase.ai.id` in Singapore. When S3 is available in more than one region, there's one endpoint per region, listed with the region's flag and name. A key works in every region; use the endpoint of the region your volume is in.
+
+After you create a key, the access key id and secret are shown once, together with `AWS_REGION=auto` and, when S3 is available in one region, `AWS_ENDPOINT_URL`. With several regions, set `AWS_ENDPOINT_URL` yourself from the listed endpoints. Copy them immediately.
 
 ![S3 key reveal dialog with the access keys blurred and the endpoint visible](/img/secrets/s3-reveal.png)
 

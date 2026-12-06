@@ -3,7 +3,7 @@ title: The service page
 description: "Reference for every tab on an angelbase service page: Overview, Sleeping and Waking status, Logs & Monitoring, Deployments, Environment, Shell (which wakes On-demand services), Custom Domains, Traffic, and Settings."
 ---
 
-Click a service on the **Services** page to open it. The header shows its status, source, and type. An [On-demand](scaling.md#on-demand) service shows **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
+Click a service on the **Services** page to open it. The header shows its status, source, type, and region. An [On-demand](scaling.md#on-demand) service shows **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
 
 **Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag, or commit once. See [Deploy another ref](build-and-run.md#deploy-another-ref). A sleeping On-demand service can deploy without starting a cell; the new release starts on the next wake.
 

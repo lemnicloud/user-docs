@@ -9,7 +9,7 @@ Scaling is under **Settings > Compute & scale**. **Reset** throws away changes y
 
 The tier sets the resources of each cell. The slider shows the CPU and memory per cell, and the disk and network limits if the tier has any. Network limits don't apply to traffic inside private networks.
 
-Tiers too small for the runtime are unavailable, with a note saying what the runtime needs.
+Tiers too small for the runtime are unavailable, with a note saying what the runtime needs. Only tiers in the service's region are offered, so changing the tier keeps the service at the same address.
 
 ## Cells
 

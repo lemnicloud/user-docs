@@ -14,13 +14,15 @@ Web services have a default URL and a **Custom Domains** tab at `/app/ns/<namesp
 ### Subdomains
 
 1. Add the exact hostname, such as `app.example.com`, under **Custom Domains**.
-2. At your DNS provider, create a CNAME pointing to the service hostname shown in the console. Use just the hostname, without `https://` or a path.
+2. At your DNS provider, create a CNAME pointing to the service hostname shown in the console. Use just the hostname, without `https://` or a path. The hostname includes the domain of the service's region, such as `in.angelbase.ai.id` in Singapore.
 3. For the default CNAME verification, keep the record DNS-only: disable proxying and CNAME flattening.
 4. Choose **Check DNS**, then wait for the binding to become **Ready**. Readiness includes HTTPS, not only DNS verification.
 
 ![Add a domain dialog with app.example.com entered](/img/networking/add-domain.png)
 
 DNS changes may take time to become visible. Checks are limited to once every 30 seconds per binding. Wildcard domain bindings are not supported.
+
+If you change the service's tier to one in another region, its hostname changes. A domain verified by CNAME goes back to waiting with "The service hostname changed. Update the CNAME and check DNS again." Point the CNAME at the new hostname and check DNS again. A domain verified by TXT stays verified, but still needs its CNAME updated before traffic reaches the service in the new region.
 
 ### Root domains
 
@@ -62,12 +64,14 @@ Public traffic protections also apply to these routes. See [Public traffic](serv
 
 A private network lets services within a namespace reach each other by name. Use it to connect a web service to a private database, for example.
 
+A network belongs to one region, chosen when you create it. Only services in that region can join it, so put the services that talk to each other in the same region.
+
 The **Networks** page is `/app/ns/<namespace>/networks`.
 
 ![Networks page with no networks yet](/img/networking/networks-list.png)
 
 1. Open **Networks** and choose **Create network**.
-2. Enter a name such as `backend` and use the suggested private IP range, or another allowed non-overlapping range.
+2. Enter a name such as `backend`, choose the region of the services that will join it, and use the suggested private IP range, or another allowed non-overlapping range.
 3. Join both services to it, during creation or from the **Private network** card on each service's **Settings** tab.
 4. Copy the private hostname from the console and use it with the target application's port and credentials.
 
@@ -77,4 +81,4 @@ For a service named `database` on network `backend`, the hostname is `database.b
 
 Each service joins at most one network. Names resolve only inside that network, and all ports between its members are reachable. Keep application authentication enabled and join staging services only when they should reach the network's other services.
 
-Changing membership replaces the service's cells. Network names and ranges are fixed; create a replacement network to change them. Move all services out before deleting a network.
+Changing membership replaces the service's cells. A service in a network can't change to a tier in another region; leave the network first. Network names, regions, and ranges are fixed; create a replacement network to change them. Move all services out before deleting a network.

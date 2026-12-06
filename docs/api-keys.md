@@ -113,6 +113,8 @@ abcli action run blog site.install --title "My blog" --username admin --email me
 
 `service deploy` and `action run` show progress until the work finishes. Press Ctrl-C to stop watching; the work keeps going.
 
+`abcli region list` shows the regions you can use. Tier names are unique within a region, so when more than one region has a tier called `x1`, add `--region`, for example `--tier x1 --region sgp1`. `abcli tier list --region sgp1` lists one region's tiers. `network create` and `volume create` (for a volume without `--service`) also take `--region`, which you can leave out when there's only one region.
+
 Run `abcli help` to see every noun, or add `--help` to any command for its flags and examples. `abcli api` sends a raw request for anything without a command; the [API reference](https://angelbase.ai.id/api/) documents the HTTP API.
 
 When your login reaches several namespaces, choose one with `abcli namespace use <slug>`, or add `--namespace <slug>` to a command. `abcli whoami` shows who you're signed in as and the current namespace.

@@ -1,7 +1,7 @@
 ---
 slug: /
 title: Introduction
-description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, On-demand scale, tiers, releases, volumes, and branches. Start here."
+description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, On-demand scale, regions, tiers, releases, volumes, and branches. Start here."
 ---
 
 angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is, and how many copies to run. angelbase builds it, starts it, and puts it behind HTTPS on FreeBSD.
@@ -18,7 +18,7 @@ A namespace holds services, volumes, networks, secrets, and a credit balance. Si
 
 A service is one thing you deploy. Its type depends on its port:
 
-- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.in.angelbase.ai.id`.
+- A web service has a port and gets a public HTTPS address of the form `<service>.<namespace>.<region domain>`, for example `<service>.<namespace>.in.angelbase.ai.id` in Singapore.
 - A worker has no port. It runs in the background and receives no traffic.
 - A private service is an application, such as a database, whose port is reachable only inside a [private network](domains-and-networks.md#connect-services-privately).
 
@@ -29,6 +29,10 @@ A runtime is the toolchain your own code builds and runs with, for example Go, N
 ### Cell
 
 A cell is one running copy of a service. Traffic to a web service is balanced across its cells. A service with a volume runs a single cell. Eligible public web services can scale to [On-demand](services/scaling.md#on-demand), which starts a cell when a request arrives and sleeps when idle.
+
+### Region
+
+A region is where a service runs, such as Singapore. You choose it when you create a service, and it decides the domain in the service's address and which models and tiers you can pick. Volumes and private networks belong to a region too, and only services in the same region can use them.
 
 ### Tier and model
 

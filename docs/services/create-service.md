@@ -13,7 +13,11 @@ You can deploy three kinds of source:
 
 ## Step 1: Service
 
-**Service identity** is the name: 3 to 50 lowercase letters, digits, or dashes, starting and ending with a letter or digit. The limit leaves room for [branch](branches.md) names, which add a suffix. For a web service it becomes part of the address, `<name>.<namespace>.in.angelbase.ai.id`. You can't rename a service later.
+**Service identity** is the name: 3 to 50 lowercase letters, digits, or dashes, starting and ending with a letter or digit. The limit leaves room for [branch](branches.md) names, which add a suffix. For a web service it becomes part of the address, `<name>.<namespace>.<region domain>`. You can't rename a service later.
+
+**Region** is where the service runs, shown with its country's flag. It sets the domain in the service's address: in Singapore that's `in.angelbase.ai.id`, so the address is `<name>.<namespace>.in.angelbase.ai.id`. The models and tiers in Compute, the private networks you can join, and whether On-demand is offered all depend on the region. When only one region is available, it's shown without a choice. A region that doesn't offer the runtime you picked can't be selected.
+
+Pick the region closest to your visitors. A service with a volume stays in its region, because volumes can't move between regions.
 
 Under **Runtime or application**, choose the **Runtime** tab for your own code or the **Application** tab for packaged software. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
@@ -89,7 +93,7 @@ For your own code and public applications, ports and routes have their own step.
 
 A service with a volume runs at most one cell. You can still choose **On-demand**, which also never runs more than one cell.
 
-**Private network** lets the service reach other services in the network by name, and be reached by them. See [Domains and private networks](../domains-and-networks.md#connect-services-privately).
+**Private network** lets the service reach other services in the network by name, and be reached by them. Only networks in the service's region are listed. See [Domains and private networks](../domains-and-networks.md#connect-services-privately).
 
 Some applications ask for a private network that already contains another service, such as MariaDB. The form shows a warning naming what is missing. Pick a matching network, or choose **Ignore requirements** to continue. That choice applies only to this creation.
 
@@ -97,7 +101,7 @@ Some applications ask for a private network that already contains another servic
 
 ## Step 5: Compute
 
-1. Pick a **Model**. Models that don't offer the runtime, or have no tier big enough for it, can't be selected.
+1. Pick a **Model**. Only the models in the region you chose are shown. Models that don't offer the runtime, or have no tier big enough for it, can't be selected.
 2. Slide to a tier. The CPU and memory shown are per cell.
 3. Set **Cells**, the number of copies to run. For an eligible public web service, the step between **0** and **1** is **On-demand**. See [On-demand](scaling.md#on-demand).
 
