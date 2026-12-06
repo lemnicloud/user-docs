@@ -48,6 +48,8 @@ OAuth is the recommended setup. You approve the connection in the console, and n
 
 ![angelbase consent page for ChatGPT, with the angel namespace ticked and Read selected](/img/mcp/angelbase-consent.png)
 
+The consent page also shows where the access goes. Apps angelbase has checked, such as ChatGPT, Claude, Cursor, Gemini, and Grok, are marked **Verified app**. Any other app can still connect, but the page marks it **Unverified app**, because its name could be made up. Allow it only if you started the connection yourself and recognise the address shown. A local tool's access goes to an app on your computer.
+
 Start with **Read** when you are trying it out, and raise the level later by connecting again. The client never gets more than your role allows in each namespace. You need an [approved account](get-started/create-account.md#account-approval) to allow access.
 
 ### Review or revoke access
