@@ -15,7 +15,7 @@ You can deploy three kinds of source:
 
 **Service identity** is the name: 3 to 50 lowercase letters, digits, or dashes, starting and ending with a letter or digit. The limit leaves room for [branch](branches.md) names, which add a suffix. For a web service it becomes part of the address, `<name>.<namespace>.<region domain>`. You can't rename a service later.
 
-**Region** is where the service runs, shown with its country's flag. It sets the domain in the service's address: in Singapore that's `in.angelbase.ai.id`, so the address is `<name>.<namespace>.in.angelbase.ai.id`. The models and tiers in Compute, the private networks you can join, and whether On-demand is offered all depend on the region. When only one region is available, it's shown without a choice. A region that doesn't offer the runtime you picked can't be selected.
+**Region** is where the service runs. Choose it first, from the cards under the name in **Service identity**, each shown with its country's flag. The region decides the runtimes and applications listed, the models and tiers in Compute, the private networks you can join, whether On-demand is offered, and the public address. In Singapore the domain is `in.angelbase.ai.id`, so the address is `<name>.<namespace>.in.angelbase.ai.id`. When only one region is available, it's shown as a single selected card.
 
 Pick the region closest to your visitors. A service with a volume stays in its region, because volumes can't move between regions.
 
@@ -89,7 +89,7 @@ For your own code and public applications, ports and routes have their own step.
 
 - **New volume**: give it a name and size. You're billed for the data actually written, up to the size. Volumes can grow later but never shrink.
 - **Existing volume**: attach a volume that isn't attached to any service. Only volumes on the model you pick in Compute are listed.
-- **Mount path**: the volume is mounted at `/srv/<path>`. For your own code this is a directory in the repository, and anything the repository has there is hidden while the volume is mounted. Applications set their own path.
+- **Mount path**: the volume is mounted at `/srv/<path>`. For your own code this is a directory in the repository, and anything the repository has there is hidden while the volume is mounted. Applications set their own path, and so do some runtimes: workerd keeps its data at `.wrangler`, and the form shows that path instead of letting you change it.
 
 A service with a volume runs at most one cell. You can still choose **On-demand**, which also never runs more than one cell.
 

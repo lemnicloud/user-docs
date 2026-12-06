@@ -7,12 +7,13 @@ This walkthrough deploys a small web service from the built-in code editor, so y
 
 The **New service** form has five steps for public services: Service, Source, Traffic, Resources, and Compute. Private applications skip Traffic. Each step shows what's still missing next to its **Next** button.
 
-## 1. Name it and pick a runtime
+## 1. Name it, pick a region and a runtime
 
 1. Open **Services** in the sidebar and choose **New service**.
 2. Under **Service identity**, enter a name. Use 3 to 50 lowercase letters, digits or dashes. The public address appears under the field. Services can't be renamed later.
-3. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime, such as Go.
-4. Leave **Stay Current** on and choose **Next**.
+3. Under the name, choose a **Region** card, the one closest to your visitors. The runtimes on offer and the address depend on it. With one region, it's already selected.
+4. Under **Runtime or application**, keep the **Runtime** tab and pick a runtime, such as Go.
+5. Leave **Stay Current** on and choose **Next**.
 
 ![The first step of Create a service, with the Go runtime selected](/img/get-started/new-service-runtime.png)
 

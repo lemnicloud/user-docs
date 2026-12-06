@@ -22,7 +22,7 @@ Web services have a default URL and a **Custom Domains** tab at `/app/ns/<namesp
 
 DNS changes may take time to become visible. Checks are limited to once every 30 seconds per binding. Wildcard domain bindings are not supported.
 
-If you change the service's tier to one in another region, its hostname changes. A domain verified by CNAME goes back to waiting with "The service hostname changed. Update the CNAME and check DNS again." Point the CNAME at the new hostname and check DNS again. A domain verified by TXT stays verified, but still needs its CNAME updated before traffic reaches the service in the new region.
+Moving a service to a tier in another region is done with the CLI, `abcli service update <service> --tier <tier> --region <region>`, not the console. When it moves, its hostname changes. A domain verified by CNAME goes back to waiting with "The service hostname changed. Update the CNAME and check DNS again." Point the CNAME at the new hostname and check DNS again. A domain verified by TXT stays verified, but still needs its CNAME updated before traffic reaches the service in the new region.
 
 ### Root domains
 
@@ -81,4 +81,4 @@ For a service named `database` on network `backend`, the hostname is `database.b
 
 Each service joins at most one network. Names resolve only inside that network, and all ports between its members are reachable. Keep application authentication enabled and join staging services only when they should reach the network's other services.
 
-Changing membership replaces the service's cells. A service in a network can't change to a tier in another region; leave the network first. Network names, regions, and ranges are fixed; create a replacement network to change them. Move all services out before deleting a network.
+Changing membership replaces the service's cells. A service in a network can't change to a tier in another region; leave the network first. The move itself is done with the CLI (`abcli service update <service> --tier <tier> --region <region>`), not the console. Network names, regions, and ranges are fixed; create a replacement network to change them. Move all services out before deleting a network.

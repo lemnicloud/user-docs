@@ -230,7 +230,9 @@ The server gives agents five tools. Most agents choose them on their own, so you
 | `run_abcli_write_command` | Runs commands that create or change something, such as creating, deploying, or setting variables | Read + Write |
 | `run_abcli_delete_command` | Runs commands that delete or remove something | Read + Write + Delete |
 
-The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["service", "deploy", "web"]`. Each tool runs only its own kind of command, so clients that show tool hints can run reads without asking, confirm changes, and always ask before deleting. The agent refers to services and other resources by name. A deployment or action that's still running after about 40 seconds comes back with its progress so far, and the agent keeps following it.
+The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["service", "deploy", "web"]`. Each tool runs only its own kind of command, so clients that show tool hints can run reads without asking, confirm changes, and always ask before deleting. The agent refers to services and other resources by name. A deployment or action that's still running after about 40 seconds comes back as unfinished, with the next command to run, and the agent runs it again until the work ends.
+
+By default the agent assumes you want only the result. It chooses names, regions, tiers, and sizes itself, asks only what only you can decide, and reports plainly: the address, logins, and next steps. Once you use technical terms, such as a tier, volume, network, variable, branch, or command, it tells you what it will use before acting and asks before choices that cost money or are hard to change. Either way, it asks before deleting data you didn't ask to delete.
 
 ## Built-in skills
 
@@ -258,5 +260,5 @@ Ready-to-use applications and runtimes have their own skills too, such as `use-r
 
 - When a connection reaches several namespaces, the agent adds `--namespace <slug>` to each command. Tell it which namespace to use if it isn't obvious.
 - Each tool result returns at most 64 KiB of output and says when it was cut short.
-- Commands that read local files, such as `env import` or `--source-file`, and namespace picture uploads need the terminal [abcli](api-keys.md#install-abcli). Through MCP the agent passes the content inline instead.
+- Commands that read local files need the terminal [abcli](api-keys.md#install-abcli): `env import <file>`, `--source-file`, `domain cert-upload --cert-file` and `--key-file`, and `secret create` or `secret update --private-key-file`. Through MCP the agent passes the content inline instead, for example with `env set`, `--source-code`, `--cert` and `--key`, or `--private-key`. Following logs with `service logs -f` also needs the terminal; through MCP the agent reads the recent lines.
 - Actions taken through MCP appear on the namespace [Activity](activity.md) feed, like any other change.

@@ -27,12 +27,14 @@ Copy the password somewhere safe before you continue. You'll type it again when 
 
 ## Create the WordPress service
 
-1. Choose **New service**, open the **Application** tab, and pick **WordPress**. Give the service a name.
+1. Choose **New service** and give the service a name. Under the name, choose the **Region** your MariaDB service is in: only that region's private networks are offered later. Then open the **Application** tab and pick **WordPress**.
 
 ![Create a service with the Application tab and WordPress in the list](/img/applications/wordpress-application-picker.png)
 
-2. Under **Private network**, choose the same network MariaDB is on. Keep the persistent storage volume, mounted at `/srv/wp-content`, so your themes, plugins, and uploads stay put when the service is replaced.
-3. Choose a tier if you want, then choose **Create & deploy**.
+2. **Startup** needs nothing from you, since WordPress brings its own command. Choose **Next**.
+3. On **Traffic**, keep the defaults and choose **Next**.
+4. On **Resources**, under **Private network**, choose the same network MariaDB is on. Keep the persistent storage volume, mounted at `/srv/wp-content`, so your themes, plugins, and uploads stay put when the service is replaced. Add `WORDPRESS_TABLE_PREFIX` or another [advanced setting](#advanced-settings) here if you need one.
+5. On **Compute**, choose a model and tier if you want, then choose **Create & deploy**.
 
 ![Create form with a volume, network docs-net, tier xp2, and Create & deploy](/img/applications/wordpress-create-form.png)
 
@@ -121,6 +123,8 @@ Set the optional `WORDPRESS_SUB_PATH` [environment variable](../services/environ
 Start the value with `/`. Use letters, numbers, hyphens, or underscores in each path segment. In **Install WordPress** or **Site settings**, enter only the HTTPS origin, such as `https://example.com`. WordPress adds the path from the variable.
 
 Set this before installing when possible. Changing it later changes public URLs and may require signing in again and updating absolute links stored in your content.
+
+Set the optional `WORDPRESS_TABLE_PREFIX` [environment variable](../services/environment.md) to change the prefix of WordPress's database tables. It defaults to `wp_`. Use up to 32 letters, numbers, or underscores. The prefix is fixed once the database is connected in **Connect database**, so set it when you create the service. Changing the variable later has no effect.
 
 ### Upload size
 

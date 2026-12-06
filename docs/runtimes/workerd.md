@@ -1,6 +1,6 @@
 ---
 title: workerd
-description: "Run Cloudflare Workers projects on angelbase with workerd: deploy a wrangler project or a single-file Worker, keep data on a volume, and see which Cloudflare features aren't available."
+description: "Run Cloudflare Workers projects on angelbase with workerd: deploy a wrangler project or a single-file Worker, and see which Cloudflare features aren't available."
 ---
 
 workerd runs Cloudflare Workers projects. A project made with `npm create cloudflare` deploys as it is, TypeScript included.

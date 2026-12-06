@@ -11,6 +11,10 @@ The editor starter is `index.php`, started with `angelcloud-php-lighttpd /srv`. 
 
 A relative document root is resolved from your service's working directory. Keep private application files outside that directory. lighttpd serves existing static files and sends `.php` requests to PHP-FPM. Directory index files are `index.php` and `index.html`. If the document root has an `index.php`, requests whose paths do not match a file go to that front controller with the original URL and query string. lighttpd does not read `.htaccess`. Choose [PHP (Apache)](php-8-apache.md) for applications that rely on it.
 
+lighttpd answers 403 for any path containing `/.`, including `/.well-known/`, and for `.inc`, `.phtml`, `.phar`, `.phps`, and `.php5`-style files. Keep such files outside the document root, or rename them to `.php`. If your app must serve `/.well-known/`, choose [PHP (Apache)](php-8-apache.md), which allows it.
+
+PHP accepts uploads of up to 2 MB per file and 8 MB per request. With a larger upload, `$_FILES` or `$_POST` arrives empty.
+
 See [Build and run](../services/build-and-run.md) and the [source editor](../services/source-editor.md).
 
 ## Port and environment

@@ -26,7 +26,7 @@ Everything in the sidebar belongs to the current namespace.
 | Members | People with access and their roles. Only shown for shared namespaces. See [Members](../members.md). |
 | Settings | Balance, namespace details, integrations, resource limits, and deleting the namespace. See [Settings](../settings.md). |
 
-On the Services page, the counters at the top (**All services**, **Ready**, **Deploying**, **Needs attention**, **Inactive**) double as filters. Branches are listed under the service they belong to and can be folded away.
+On the Services page, the counters at the top (**All services**, **Ready**, **Sleeping**, **Deploying**, **Needs attention**, **Inactive**) double as filters. Branches are listed under the service they belong to and can be folded away.
 
 ### Service status
 
@@ -34,6 +34,8 @@ On the Services page, the counters at the top (**All services**, **Ready**, **De
 | --- | --- |
 | Ready | Every configured cell is running. |
 | Deploying | A deployment is in progress, or cells are still starting. |
+| Sleeping | An [On-demand](../services/scaling.md#on-demand) service is asleep, with no cell running. The next request wakes it. |
+| Waking | An On-demand service is starting a cell to answer a request. |
 | Degraded | Some cells are running, but fewer than configured. |
 | Failed | The latest deployment failed and the service isn't fully running. |
 | Stopped | The service is scaled to zero cells. |
