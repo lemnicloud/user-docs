@@ -18,6 +18,7 @@ module.exports = {
         'services/source-editor',
         'services/environment',
         'services/scaling',
+        'services/changing-the-runtime',
         'services/branches',
         'services/webhooks',
       ],
