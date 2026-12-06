@@ -62,6 +62,21 @@ Some applications also have an **Actions** tab, where you manage that app, for e
 
 Choose **Connect** to open a terminal on a running cell. If the service is [On-demand](scaling.md#on-demand) and sleeping, **Connect** wakes it first and waits for a cell. If the session ends, **Reconnect** starts a new one. The source under `/srv` is read-only. Files on a mounted volume are live data, so be careful what you change there.
 
+A service has one shell session at a time. You can also open it from your own terminal with [abcli](../api-keys.md#install-abcli):
+
+```sh
+abcli service shell web
+```
+
+To run a single command and get its output, use `abcli service exec`. It runs in `/srv` with the service's variables, and abcli exits with the command's exit status, so it works in scripts:
+
+```sh
+abcli service exec web -- ls -la
+abcli service exec web -- "php artisan migrate --force"
+```
+
+Put the command after `--`. Quote it as one argument to use pipes or `&&`. A command stops after 60 seconds unless you set `--timeout` (up to 600), and output over 1 MB is cut off. Both need the Developer role or above in the namespace, or a Read + Write key. Every command you run this way is listed on the namespace [Activity](../activity.md) feed, so don't put passwords or tokens in it; use the shell for those.
+
 ## Custom Domains
 
 ![Custom Domains tab with the default address and one custom domain](/img/services/service-domains.png)

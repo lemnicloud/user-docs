@@ -109,9 +109,13 @@ abcli service deploy web
 abcli env set web LOG_LEVEL=debug DATABASE_URL=postgres://... --secret DATABASE_URL
 abcli service logs web -f
 abcli action run blog site.install --title "My blog" --username admin --email me@example.com
+abcli service exec web -- "ls -la /srv"
+abcli service shell web
 ```
 
 `service deploy` and `action run` show progress until the work finishes. Press Ctrl-C to stop watching; the work keeps going.
+
+`service exec` runs one command in a service and prints its output, then exits with the command's exit status (124 if it timed out). `service shell` opens an interactive shell, like the [Shell tab](services/service-page.md#shell). Both need a Read + Write key or login. See [Shell](services/service-page.md#shell) for details.
 
 `abcli region list` shows the regions you can use. Tier names are unique within a region, so when more than one region has a tier called `x1`, add `--region`, for example `--tier x1 --region sgp1`. `abcli tier list --region sgp1` lists one region's tiers. `network create` and `volume create` (for a volume without `--service`) also take `--region`, which you can leave out when there's only one region.
 

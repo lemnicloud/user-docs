@@ -106,6 +106,7 @@ The service's **Actions** tab is where you can change things after setup.
 - Add a [custom domain](../domains-and-networks.md) so people can reach the site at your own address. **Visit** on the service page opens the current public URL.
 - Back up the WordPress volume and the [MariaDB](mariadb.md) service together, using [Snapshots](../backups.md#snapshots) and [Scheduled jobs](../scheduled-jobs.md) if you like. Restore both together so the files and the database stay in sync.
 - Mail sent by the site, such as password resets, needs your own mail setup, for example an SMTP plugin pointed at your mail provider.
+- Use WP-CLI as `wp` in the service's [Shell](../services/service-page.md#shell) tab, or from your terminal with `abcli service exec`, for example `abcli service exec blog -- "wp plugin list"`.
 
 ## If something goes wrong
 

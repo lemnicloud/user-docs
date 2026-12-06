@@ -30,3 +30,5 @@ Choose **Load more** for older events, and **Refresh** to reload the current vie
 - **Outcome unknown** means the API could not establish the result of an interrupted file or storage operation. Inspect the resource before retrying.
 
 Expand **Details** for safe change information. Inputs, passwords, and file bodies are not recorded there.
+
+Running a command in a service with `abcli service exec`, or by an agent, is recorded with the command itself (up to 512 characters) and its timeout, but not its output. Opening a shell from the console or `abcli service shell` is recorded too, but nothing you type in it. Because commands are shown here, don't put passwords or tokens in them.

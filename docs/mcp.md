@@ -234,6 +234,8 @@ The run tools take the same commands as `abcli`, as a list of arguments without 
 
 By default the agent assumes you want only the result. It chooses names, regions, tiers, and sizes itself, asks only what only you can decide, and reports plainly: the address, logins, and next steps. Once you use technical terms, such as a tier, volume, network, variable, branch, or command, it tells you what it will use before acting and asks before choices that cost money or are hard to change. Either way, it asks before deleting data you didn't ask to delete.
 
+With Read + Write access, the agent can run commands in your services with `service exec`, for example to list files, check disk space, run a database query, or use WP-CLI. It asks you first before a command that deletes or overwrites data, and it never puts passwords or tokens in a command, because every command is listed on the [Activity](activity.md) feed. Through MCP, a command stops after at most 35 seconds. For anything longer, or that needs a password, the agent asks you to use the [Shell tab](services/service-page.md#shell) or `abcli service shell`.
+
 ## Built-in skills
 
 Skills guide the agent through a whole task, so it picks the right runtime and size, uses the right commands, and checks its own work.
@@ -242,8 +244,8 @@ Skills guide the agent through a whole task, so it picks the right runtime and s
 | --- | --- |
 | `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing its size, repository, start command, port, or environment variables |
 | `service-deploy` | Deploying a service, following the deployment until it succeeds or fails, checking that a web service answers, and finding the cause of a failed build or release |
-| `service-investigate` | Finding out why a service is slow, failing, or unhealthy, from its logs, metrics, and deployments |
-| `service-operations` | Running a service's actions, such as first-time setup of a ready-to-use application |
+| `service-investigate` | Finding out why a service is slow, failing, or unhealthy, from its logs, metrics, and deployments, and with your OK, read-only commands inside it |
+| `service-operations` | Running a service's actions, such as first-time setup of a ready-to-use application, and running commands in a service |
 | `service-source-edit` | Reading, searching, and editing the code of a Code editor service, then deploying the change |
 
 Ready-to-use applications and runtimes have their own skills too, such as `use-runtime-wordpress`, which the agent loads alongside these.
@@ -260,5 +262,5 @@ Ready-to-use applications and runtimes have their own skills too, such as `use-r
 
 - When a connection reaches several namespaces, the agent adds `--namespace <slug>` to each command. Tell it which namespace to use if it isn't obvious.
 - Each tool result returns at most 64 KiB of output and says when it was cut short.
-- Commands that read local files need the terminal [abcli](api-keys.md#install-abcli): `env import <file>`, `--source-file`, `domain cert-upload --cert-file` and `--key-file`, and `secret create` or `secret update --private-key-file`. Through MCP the agent passes the content inline instead, for example with `env set`, `--source-code`, `--cert` and `--key`, or `--private-key`. Following logs with `service logs -f` also needs the terminal; through MCP the agent reads the recent lines.
+- Commands that read local files need the terminal [abcli](api-keys.md#install-abcli): `env import <file>`, `--source-file`, `domain cert-upload --cert-file` and `--key-file`, and `secret create` or `secret update --private-key-file`. Through MCP the agent passes the content inline instead, for example with `env set`, `--source-code`, `--cert` and `--key`, or `--private-key`. Following logs with `service logs -f` and opening an interactive shell with `service shell` also need the terminal; through MCP the agent reads the recent lines, or runs single commands with `service exec`.
 - Actions taken through MCP appear on the namespace [Activity](activity.md) feed, like any other change.

@@ -42,10 +42,22 @@ MariaDB lets you create users and databases from the service's **Actions** tab. 
 - **Create database**: Database name, and an optional username to grant access.
 - **Delete database**: Database name. This permanently deletes the data. User accounts are kept.
 
+## Run SQL
+
+For anything the Actions tab doesn't cover, such as grants or a quick query, open the service's [Shell](../services/service-page.md#shell) tab and run `mariadb`. It connects as `root` without a password. You can also run SQL from your terminal with `abcli service exec`:
+
+```sh
+abcli service exec database -- "mariadb -e 'SHOW DATABASES'"
+abcli service exec database -- "mariadb-dump mydb" > mydb.sql
+abcli service exec database -- mariadb mydb < mydb.sql
+```
+
+Input and output are each limited to 1 MB this way. Use the Shell tab for larger dumps and imports, and for statements that contain a password, since commands run with `abcli service exec` appear on the [Activity](../activity.md) feed.
+
 ## Backups
 
 Snapshot the volume from [Snapshots](../backups.md#snapshots), or schedule that from [Scheduled jobs](../scheduled-jobs.md). A snapshot of a running database is crash-consistent, not a logical dump. For a restore you attach the snapshot as a new volume.
 
 ## Good to know
 
-MariaDB keeps database privileges after a database is deleted. If you create a database with the same name again, users who had access to the old one can use the new one. Active sessions block deleting a user or a database, so close them first.
+MariaDB keeps database privileges after a database is deleted. If you create a database with the same name again, users who had access to the old one can use the new one. Active sessions block deleting a user or a database, so close them first. `SHOW PROCESSLIST` lists them and `KILL <id>` ends one.

@@ -42,6 +42,18 @@ PostgreSQL lets you create users and databases from the service's **Actions** ta
 - **Create database**: Database name, optional Owner (an existing user).
 - **Delete database**: Database name. This permanently deletes the data. Close active connections first; the owner user is kept.
 
+## Run SQL
+
+For anything the Actions tab doesn't cover, such as grants, ownership changes, or a quick query, open the service's [Shell](../services/service-page.md#shell) tab and run `psql`. It connects as `postgres` without a password. You can also run SQL from your terminal with `abcli service exec`:
+
+```sh
+abcli service exec database -- "psql -c 'SELECT version()'"
+abcli service exec database -- "pg_dump mydb" > mydb.sql
+abcli service exec database -- psql mydb < mydb.sql
+```
+
+Input and output are each limited to 1 MB this way. Use the Shell tab for larger dumps and imports, and for statements that contain a password, since commands run with `abcli service exec` appear on the [Activity](../activity.md) feed.
+
 ## Backups
 
 Snapshot the volume from [Snapshots](../backups.md#snapshots), or schedule that from [Scheduled jobs](../scheduled-jobs.md). A snapshot of a running database is crash-consistent, not a logical dump. For a restore you attach the snapshot as a new volume.
