@@ -93,7 +93,7 @@ Rolling back code doesn't undo database migrations or restore volume data.
 
 Without a volume, new cells start on the new release before the old ones stop, so there's no downtime. A volume can only be mounted by one cell at a time, so a service with a volume stops its old cell before the new one starts. Expect a short interruption when you deploy a stateful service.
 
-A sleeping [On-demand](scaling.md#on-demand) service can still deploy. The build finishes and the new release becomes current without starting a cell. The next public request, **Shell** session, or application action wakes the service on that release.
+A sleeping [On-demand](scaling.md#on-demand) service is woken by a deploy or a runtime update. The build finishes, the new release becomes current, and a cell starts so the new release is ready to serve. The deployment completes once that cell is running. If the service was stopped or scaled to **0**, the release is activated without starting a cell. In every case a stopped service stays stopped until you start it.
 
 ## Reset the stored repository
 

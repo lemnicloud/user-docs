@@ -77,7 +77,7 @@ The **Networks** page is `/app/ns/<namespace>/networks`.
 
 ![Create a network dialog with the name placeholder and suggested IP range 10.10.0.0/16](/img/networking/create-network.png)
 
-For a service named `database` on network `backend`, the hostname is `database.backend.internal`. Use this name instead of a cell's IP address: addresses can change during deployments. For PostgreSQL, an application connection string might use `database.backend.internal:5432` as the host and port. A sleeping [On-demand](services/scaling.md#on-demand) service is not reachable at its private hostname until a public request or the **Shell** tab wakes it.
+For a service named `database` on network `backend`, the hostname is `database.backend.internal`. Use this name instead of a cell's IP address: addresses can change during deployments. For PostgreSQL, an application connection string might use `database.backend.internal:5432` as the host and port. A sleeping [On-demand](services/scaling.md#on-demand) service is not reachable at its private hostname until a public request, a deployment, or the **Shell** tab wakes it.
 
 Each service joins at most one network. Names resolve only inside that network, and all ports between its members are reachable. Keep application authentication enabled and join staging services only when they should reach the network's other services.
 

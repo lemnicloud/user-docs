@@ -34,8 +34,8 @@ On the Services page, the counters at the top (**All services**, **Ready**, **Sl
 | --- | --- |
 | Ready | Every configured cell is running. |
 | Deploying | A deployment is in progress, or cells are still starting. |
-| Sleeping | An [On-demand](../services/scaling.md#on-demand) service is asleep, with no cell running. The next request wakes it. |
-| Waking | An On-demand service is starting a cell to answer a request. |
+| Sleeping | An [On-demand](../services/scaling.md#on-demand) service is asleep, with no cell running. The next request or deployment wakes it. |
+| Waking | An On-demand service is starting a cell to answer a request or run a deployment. |
 | Degraded | Some cells are running, but fewer than configured. |
 | Failed | The latest deployment failed and the service isn't fully running. |
 | Stopped | The service is scaled to zero cells. |

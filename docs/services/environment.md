@@ -1,6 +1,6 @@
 ---
 title: Environment and secrets
-description: "Set run and build variables for an angelbase service, roll them out without waking a sleeping On-demand service, mark values as write-only secrets, and see the variables the platform sets."
+description: "Set run and build variables for an angelbase service, roll them out and wake a sleeping On-demand service, mark values as write-only secrets, and see the variables the platform sets."
 ---
 
 A service has two sets of variables:
@@ -14,7 +14,7 @@ A service has two sets of variables:
 2. Use **Add variable**, or **Paste .env** to import `KEY=value` lines. Comments and blank lines are skipped, and keys that already exist are replaced.
 3. Choose **Save and roll**.
 
-Saving creates a new release from the code that's already running and rolls the cells onto it. Nothing is rebuilt, and services without a volume see no downtime. The change shows up on the **Deployments** tab as "Environment variables changed". If the service is [On-demand](scaling.md#on-demand) and sleeping, the new release is saved without starting a cell, and the updated variables apply on the next wake.
+Saving creates a new release from the code that's already running and rolls the cells onto it. Nothing is rebuilt, and services without a volume see no downtime. The change shows up on the **Deployments** tab as "Environment variables changed". If the service is [On-demand](scaling.md#on-demand) and sleeping, saving wakes it and starts a cell on the new release. If the service is stopped, the release is saved without starting a cell and the variables apply when you start it.
 
 Keys are uppercase letters, digits, and underscores. Lowercase letters and other characters are converted as you type.
 

@@ -23,7 +23,7 @@ Capacity allocation and storage usage are different: a volume's configured size 
 
 Creating or increasing paid compute requires enough balance for the one-hour forecast of the resulting running services and current storage. Creating a volume requires a balance above zero. A change that reduces a service's hourly compute price is allowed even when the namespace is short of credits.
 
-When a namespace's combined balance falls below zero, paid cells stop and S3 and the file manager block uploads and downloads. Listing, metadata checks, and deletion remain available. Configured scale and stored data remain. Bringing the balance back to zero or above allows paid cells to resume at their configured count. A paid [On-demand](services/scaling.md#on-demand) service becomes eligible to wake again, and stays sleeping until a request or the **Shell** tab needs it. Free compute tiers can remain running.
+When a namespace's combined balance falls below zero, paid cells stop and S3 and the file manager block uploads and downloads. Listing, metadata checks, and deletion remain available. Configured scale and stored data remain. Bringing the balance back to zero or above allows paid cells to resume at their configured count. A paid [On-demand](services/scaling.md#on-demand) service becomes eligible to wake again, and stays sleeping until a request, a deployment, or the **Shell** tab needs it. Free compute tiers can remain running.
 
 On-demand compute is charged only while a cell is allocated, with a one-minute minimum for each allocated cell, including failed wakes. A sleeping service still reserves one cell of CPU and memory against namespace limits, and storage charges continue. Details of idle sleep and wake are in [On-demand](services/scaling.md#on-demand).
 

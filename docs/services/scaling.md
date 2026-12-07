@@ -29,13 +29,13 @@ For an eligible public web service, the step between **0** and **1** is **On-dem
 
 The service status is **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. The **Cells** table on Overview says the service has no allocated cells while it is sleeping.
 
-After the last HTTP request or WebSocket finishes, the idle timer starts. The default is five minutes. A public request, choosing **Connect** on the **Shell** tab, or running an application action wakes the service. The first request after sleep is held until the app listens, for up to 60 seconds by default. Both timeouts are platform-wide, and your administrator can change them. If the app takes longer, the edge returns HTTP 503 with a `Retry-After` header.
+After the last HTTP request or WebSocket finishes, the idle timer starts. The default is five minutes. A public request, a new deployment, choosing **Connect** on the **Shell** tab, or running an application action wakes the service. The first request after sleep is held until the app listens, for up to 60 seconds by default. Both timeouts are platform-wide, and your administrator can change them. If the app takes longer, the edge returns HTTP 503 with a `Retry-After` header.
 
 Sleep discards the cell's temporary files, including scratch space. Volumes, the current release, environment, and domains persist.
 
 Switching a running service from **1** to **On-demand** keeps the current cell and starts the idle timer. Scaling from **On-demand** to **0** stops the service and turns On-demand off; choose **On-demand** again when you want sleep and wake back. Enabling On-demand, like other paid scale-ups, needs enough credit to cover one hour of the cell's full rate after the change. See [When scaling is refused](#when-scaling-is-refused).
 
-Deploys, environment changes, and [Stay Current](#automatic-runtime-updates) can build and activate a new release while the service is sleeping. The new release starts on the next wake. A sleeping service is not reachable at its [private hostname](../domains-and-networks.md#connect-services-privately) until a public request or the **Shell** tab wakes it.
+Deploys, environment changes, and [Stay Current](#automatic-runtime-updates) wake a sleeping service when they activate a new release, and the deployment finishes once that release is running. The service sleeps again after the usual idle timeout. A sleeping service is not reachable at its [private hostname](../domains-and-networks.md#connect-services-privately) until a public request, a deployment, or the **Shell** tab wakes it.
 
 Compute is billed only while a cell is allocated, with a one-minute minimum per cell, including failed starts. The **Estimated compute cost** on the New service form assumes the cell runs 25% of the time. Namespace **Settings** excludes On-demand from the continuous compute forecast. Storage keeps billing during sleep. See [Credits and cost](../accounts-and-billing.md#credits-and-cost).
 
@@ -56,6 +56,6 @@ If the balance drops below zero, services on paid tiers show the status Below ze
 **Stay Current**, under **Settings > Automatic deploys**, redeploys a service when a newer version of its runtime is available. It rebuilds the code that's currently deployed; it doesn't pull new commits from your branch.
 
 - It's on by default. If the switch is locked, your administrator requires it.
-- Only services configured to run are updated. Services that are stopped or scaled to **0** are left alone. A sleeping [On-demand](#on-demand) service is still updated, and the new release starts on the next wake.
+- Only services configured to run are updated. Services that are stopped or scaled to **0** are left alone. A sleeping [On-demand](#on-demand) service is still updated, and activating the new runtime wakes it and starts a cell.
 - Updates show up on the **Deployments** tab like any other deployment.
 - If the build fails on the new runtime, the previous release keeps running. Fix the problem and deploy manually to retry.
