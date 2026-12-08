@@ -83,7 +83,7 @@ ChatGPT connects to angelbase as a custom MCP server. The steps below use the cu
 1. Open ChatGPT, choose your profile icon at the bottom left, then **Settings** > **Integrations** > **Plugins** > **Browse directory**. You can also choose the **Plugins** icon in the left rail.
 2. Choose **Add**, then **Add custom MCP server**.
 3. Fill in the form:
-   - **Name:** `Angelbase`
+   - **Name:** `angelbase`
    - **Connection:** **Server URL**, with `https://angelbase.ai.id/mcp`
    - **Authentication:** `OAuth`
 4. Tick **I understand and want to continue**, then choose **Create as a plugin**.
@@ -92,18 +92,18 @@ ChatGPT connects to angelbase as a custom MCP server. The steps below use the cu
 
 ChatGPT warns that custom servers carry risk. Only connect to servers you trust, and choose a **Read** level at first. If you don't see **Add**, your ChatGPT workspace administrator may have turned off custom servers.
 
-5. Choose **Continue to Angelbase**. This opens the angelbase consent page in your browser.
+5. Choose **Continue to angelbase**. This opens the angelbase consent page in your browser.
 
-![ChatGPT dialog titled Angelbase with the Continue to Angelbase button](/img/mcp/chatgpt-continue.png)
+![ChatGPT dialog titled angelbase with the Continue to angelbase button](/img/mcp/chatgpt-continue.png)
 
 6. Sign in to angelbase if asked, choose your namespaces and access level, and choose **Allow access**. See [Connect with OAuth](#connect-with-oauth) for what each choice means.
-7. Back in ChatGPT, Angelbase appears under **Personal** > **Created by you**. Choose **Try in chat** to use it, or **Settings** to change it.
+7. Back in ChatGPT, angelbase appears under **Personal** > **Created by you**. Choose **Try in chat** to use it, or **Settings** to change it.
 
-![The Angelbase plugin page in ChatGPT, with the Settings and Try in chat buttons](/img/mcp/chatgpt-connected.png)
+![The angelbase plugin page in ChatGPT, with the Settings and Try in chat buttons](/img/mcp/chatgpt-connected.png)
 
-8. Open a new chat and ask in plain language, for example `List all my services in Angelbase`. ChatGPT calls the angelbase tools and answers from your namespaces.
+8. Open a new chat and ask in plain language, for example `List all my services in angelbase`. ChatGPT calls the angelbase tools and answers from your namespaces.
 
-![ChatGPT answering List all my services in Angelbase with a table for each service](/img/mcp/chatgpt-example.png)
+![ChatGPT answering List all my services in angelbase with a table for each service](/img/mcp/chatgpt-example.png)
 
 Disconnect ChatGPT at any time under **Profile > Connected Apps** in angelbase, or by removing the plugin in ChatGPT.
 
@@ -171,7 +171,7 @@ With an API key, let VS Code ask for it once and store it, instead of writing it
     {
       "type": "promptString",
       "id": "angelbase-key",
-      "description": "Angelbase API key",
+      "description": "angelbase API key",
       "password": true
     }
   ],
@@ -252,7 +252,7 @@ Ready-to-use applications and runtimes have their own skills too, such as `use-r
 
 ## Example prompts
 
-- "List all my services in Angelbase."
+- "List all my services in angelbase."
 - "Create a Bun web service called `hello` that returns Hello from angelbase, and deploy it."
 - "In the `hello` service, change the greeting and redeploy."
 - "The last deployment of `api` failed. Find out why and suggest a fix."

@@ -65,7 +65,7 @@ If **Connect Google Drive** isn't available, ask your administrator to turn on G
 
 ![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
 
-A new connection creates a folder in your Drive named `Angelbase exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
+A new connection creates a folder in your Drive named `angelbase exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
 
 **Disconnect** removes the account from the namespace. Existing Drive files are kept. Scheduled exports that still use that account will fail until you choose another connection. An upload already running may finish.
 
