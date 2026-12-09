@@ -35,6 +35,8 @@ Private applications such as PostgreSQL and background workers have no Traffic t
 
 ![Deployment workflow on my-app, with the repository, branch, and build script](/img/services/build-workflow.png)
 
+**Working directory** in the Source step sets which folder inside the repository is built and run. Leave it empty for the repository root. You can change it later under **Settings > Deployment workflow**.
+
 The script runs after checkout, from the working directory, with your environment variables and build variables set. Write it as you would in a shell:
 
 ```sh
