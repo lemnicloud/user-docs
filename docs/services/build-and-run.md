@@ -11,6 +11,12 @@ Every deploy goes through the same three stages, which match the numbered parts 
 
 Changes to the workflow take effect on the next deploy. They don't touch what's running.
 
+## Changing the source
+
+For a service without branches, **Settings > Deployment workflow > Source** has a **GitHub | Git** switch. Pick the new provider and repository, then **Save workflow**. The switch resets the checkout and build cache; the running cells keep the current release until you deploy again.
+
+You can't switch the source of a branch, or of a service that has branches — delete the branches first, or create a new service. You also can't switch while a deploy is running. A Git service with branches can still change the credentials its branches share.
+
 ## Ports and service types
 
 A web service needs a port. angelbase sets environment variable `PORT` to it, and your app has to listen on that port on all interfaces (`0.0.0.0`), not just `localhost`. Read the value from the environment instead of hard-coding it.
