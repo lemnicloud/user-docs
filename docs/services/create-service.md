@@ -7,7 +7,7 @@ Open **Services** and choose **New service**. Public services go through five st
 
 You can deploy three kinds of source:
 
-- A Git repository, built with a runtime.
+- A Git repository, either chosen from GitHub or pasted as a URL, built with a runtime.
 - A single file written in the code editor, built with a runtime.
 - A ready-to-use application, which needs no source at all.
 
@@ -25,9 +25,17 @@ Under **Runtime or application**, choose the **Runtime** tab for your own code o
 
 ## Step 2: Source
 
-### From a Git repository
+### From GitHub
 
-1. Choose the **Repository** tab and paste the repository URL. Use the **HTTPS** / **SSH** switch to pick the transport; switching rewrites the URL to the other form.
+Choose the **Repository** tab and select **GitHub** on the left of the source switch. The first time, choose **Connect GitHub** and approve the App in the window that opens. If the App isn't installed yet, choose **Install GitHub App** on your account or organization.
+
+Search the repositories the connected people can read and choose one. **Branch or tag** is empty by default and follows the repository's default branch; type a branch or tag, or pick one of the suggestions, to deploy something else. The service deploys again on every push to that branch unless you turn off **Automatic deploys** on its **Overview** tab.
+
+Private repositories need no credentials: the platform mints a short-lived installation token for each checkout. A namespace writer connects the account in **Settings → Integrations**; readers can't connect or change it.
+
+### From a Git URL
+
+1. Choose the **Repository** tab, select **Git**, and paste the repository URL. Use the **HTTPS** / **SSH** switch to pick the transport; switching rewrites the URL to the other form.
 2. Under **Credentials**, choose how angelbase signs in to the repository. Public HTTPS repositories need none.
 3. Set **Branch or tag**. It defaults to `master`, so change it if your repository uses `main`.
 4. Set **Working directory** if the app lives in a subdirectory, such as `apps/api` in a monorepo. Leave it empty for the repository root.
