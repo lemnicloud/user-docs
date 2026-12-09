@@ -242,6 +242,7 @@ Skills guide the agent through a whole task, so it picks the right runtime and s
 
 | Skill | For |
 | --- | --- |
+| `github` | Creating or switching a service from a GitHub repository, and checking the namespace's GitHub connection, repositories, branches, or tags |
 | `service-create` | Creating a service from a Git repository, the Code editor, or a ready-to-use application, or changing its size, repository, start command, port, or environment variables |
 | `service-deploy` | Deploying a service, following the deployment until it succeeds or fails, checking that a web service answers, and finding the cause of a failed build or release |
 | `service-investigate` | Finding out why a service is slow, failing, or unhealthy, from its logs, metrics, and deployments, and with your OK, read-only commands inside it |
@@ -254,6 +255,8 @@ Ready-to-use applications and runtimes have their own skills too, such as `use-r
 
 - "List all my services in angelbase."
 - "Create a Bun web service called `hello` that returns Hello from angelbase, and deploy it."
+- "Create a web service from my GitHub repository `acme/web` and deploy it."
+- "Switch `hello` to the `acme/api` GitHub repository."
 - "In the `hello` service, change the greeting and redeploy."
 - "The last deployment of `api` failed. Find out why and suggest a fix."
 - "Show the sizes and how many copies each service in the `acme` namespace runs."

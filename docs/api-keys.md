@@ -105,13 +105,20 @@ Commands read as `abcli <noun> <verb>`, and you refer to everything by the name 
 
 ```sh
 abcli service create web --runtime node-24 --tier x1 --repo https://github.com/acme/web
+abcli service create web --runtime node-24 --tier x1 --github-repo acme/web
 abcli service deploy web
+abcli github repositories
+abcli github refs acme/web
 abcli env set web LOG_LEVEL=debug DATABASE_URL=postgres://... --secret DATABASE_URL
 abcli service logs web -f
 abcli action run blog site.install --title "My blog" --username admin --email me@example.com
 abcli service exec web -- "ls -la /srv"
 abcli service shell web
 ```
+
+`--repo` deploys from a Git URL; `--github-repo` uses the namespace's GitHub App connection, fills the GitHub source fields, and does not need a Git secret. GitHub connections belong to the namespace. `abcli github connections` shows the linked accounts, and `github repositories` and `github refs` list what the App can read. Listing repositories and refs needs a Read + Write key. Connecting GitHub, or installing the App, needs a signed-in user in **Settings → Integrations**, not an API key.
+
+A GitHub service deploys on every push by default. Add `--auto-deploy=false` at create or update to turn that off.
 
 `service deploy` and `action run` show progress until the work finishes. Press Ctrl-C to stop watching; the work keeps going.
 
