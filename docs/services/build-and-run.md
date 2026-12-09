@@ -13,7 +13,7 @@ Changes to the workflow take effect on the next deploy. They don't touch what's 
 
 ## Changing the source
 
-For a service without branches, **Settings > Deployment workflow > Source** has a **GitHub | Git** switch. Pick the new provider and repository, then **Save workflow**. The switch resets the checkout and build cache; the running cells keep the current release until you deploy again.
+For a service without branches, **Settings > Deployment workflow > Source** has the same **GitHub** and **Git** cards as service creation. Pick the new provider and repository, then **Save workflow**. The change resets the checkout and build cache; the running cells keep the current release until you deploy again.
 
 You can't switch the source of a branch, or of a service that has branches — delete the branches first, or create a new service. You also can't switch while a deploy is running. A Git service with branches can still change the credentials its branches share.
 
