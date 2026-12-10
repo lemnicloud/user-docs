@@ -2,6 +2,7 @@
   "name": "angelcloud-user-docs",
   "version": "0.1.0",
   "private": true,
+  "license": "BSD-3-Clause",
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build && pagefind --site build",
