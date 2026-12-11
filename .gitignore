@@ -4,4 +4,5 @@ build/
 .cache-loader/
 .DS_Store
 *.log
-angelcloud-user-docs.tgz
+*.tgz
+*.tsbuildinfo
