@@ -1,6 +1,8 @@
 # Site-block excerpt for the existing angelcloud console host.
 # Keep the host's TLS, logging, and access restrictions; replace its bare
 # reverse_proxy with these directives. This is not a standalone Caddyfile.
+# Paths below are the reference deployment's APP/www/docs and the backend's
+# --http address (127.0.0.1:3000). Change them to match your own APP and backend.
 redir /docs /docs/ 308
 
 @discovery path /sitemap.xml /robots.txt
