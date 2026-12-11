@@ -29,7 +29,7 @@ Under **Runtime or application**, choose the **Runtime** tab for your own code o
 
 Choose the **Repository** tab and select **GitHub** on the left of the source switch. GitHub is connected once in **Settings → Integrations**: connect your account there and install the App on your account or organization. After that, this step only lists the repositories the namespace's connected accounts can read; choose one and continue.
 
-Search the repositories the connected people can read and choose one. **Branch or tag** is empty by default and follows the repository's default branch; type a branch or tag, or pick one of the suggestions, to deploy something else. The service deploys again on every push to that branch unless you turn off **Automatic deploys** on its **Overview** tab.
+Search the repositories the connected people can read and choose one. **Branch or tag** is empty by default and follows the repository's default branch; type a branch or tag, or pick one of the suggestions, to deploy something else. The service deploys again on every push to that branch unless you turn off **Automatic deploys** on its **Settings** tab. A tag with the same name as the branch doesn't deploy it; a service pinned to a tag deploys only when that tag is pushed.
 
 Private repositories need no credentials: the platform mints a short-lived installation token for each checkout. A namespace writer connects the account in **Settings → Integrations**; readers can't connect or change it.
 

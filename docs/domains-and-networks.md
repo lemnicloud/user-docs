@@ -54,7 +54,7 @@ Choose **Add route**, enter a path such as `/api`, and select the target service
 
 ![Add route dialog](/img/networking/route-dialog.png)
 
-Under **Options**, choose **Strip path** if the target expects `/users` instead. Choose **Exact** if only the single path should match. More specific paths take priority. Traffic that matches no route stays with the original service.
+Under **Options**, choose **Strip path** if the target expects `/users` instead. With Strip path on, a visit to `/api` is redirected to `/api/` so that relative links in the target's pages stay under `/api/`. Choose **Exact** if only the single path should match. More specific paths take priority. Traffic that matches no route stays with the original service.
 
 Routes apply to the original service's default hostname and its custom domains. Make sure the target generates links and asset URLs that work under the public path.
 

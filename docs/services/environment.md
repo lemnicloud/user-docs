@@ -50,6 +50,9 @@ These are always present and can't be overridden:
 | `ANGEL_GIT_COMMIT` | The commit of the release. |
 | `ANGEL_CELL_ID` | The cell's ID. |
 | `ANGEL_CELL_SLOT` | The cell's slot number. |
+| `ANGEL_TIER` | The name of the service's tier. |
+| `ANGEL_CPU` | The CPUs reserved for the cell, such as `0.5` or `2`. |
+| `ANGEL_MEMORY` | The memory reserved for the cell, in MiB. |
 
 Builds also get `ANGEL_BUILD_CACHE`, the path of the [build cache](build-and-run.md#build-cache).
 
