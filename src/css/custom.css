@@ -786,7 +786,7 @@ article img,
 }
 
 @keyframes night-horizon {
-  to { transform: translateX(calc(-1 * var(--horizon-tile, 240px))); }
+  to { transform: translateX(calc(-1 * var(--horizon-tile, 480px))); }
 }
 
 .night-shoot {

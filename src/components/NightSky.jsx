@@ -64,7 +64,7 @@ const TILES = [
 // and repeats sideways, so it never stretches however wide the pane is. Two layers of round
 // cumulus tops, a dim, taller one at the back and a brighter one in front with a lit rim, each
 // drifting at its own pace (custom.css).
-const HORIZON_SCALE = 2;
+const HORIZON_SCALE = 4;
 const HORIZON_W = 120;
 const HORIZON_H = 26;
 const HORIZON_BACK = [[8, 11], [29, 7], [47, 13], [69, 9], [87, 12], [107, 8]];
