@@ -563,6 +563,14 @@ article img,
   -webkit-backdrop-filter: blur(8px);
 }
 
+/* A backdrop filter makes the navbar the containing block for fixed descendants, so the open
+   mobile drawer, which lives inside it, would be cut to the navbar's 60px. Drop the blur while
+   the drawer is open. */
+.navbar.navbar-sidebar--show {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 @media (min-width: 997px) {
   .navbar {
     width: calc(100% - var(--doc-sidebar-width));
@@ -673,8 +681,10 @@ article img,
 }
 
 /* ---- Night sky (from frontend/src/styles/theme.css) ---- */
-.docs-sidebar,
-.navbar-sidebar {
+/* The star field is placed inside the pane. The mobile drawer (.navbar-sidebar) keeps
+   Docusaurus's position: fixed, which places it just as well; making it relative would drop
+   it into the navbar's flow. */
+.docs-sidebar {
   position: relative;
 }
 
