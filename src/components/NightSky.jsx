@@ -1,4 +1,6 @@
-/** A faint star field and a low pixel horizon, from frontend/src/components/night-sky.tsx. */
+import { useId } from 'react';
+
+/** A faint star field and a pixel cloud sea, from frontend/src/components/night-sky.tsx and pixel-horizon.tsx. */
 
 const LAYERS = [
   {
@@ -57,27 +59,74 @@ const TILES = [
   { dx: 160, dy: 640 },
 ];
 
-const CLOUD_BACK = [
-  { x: 0, y: 604, w: 18 },
-  { x: 22, y: 602, w: 10 },
-  { x: 36, y: 606, w: 16 },
-  { x: 58, y: 604, w: 8 },
-  { x: 70, y: 608, w: 22 },
-  { x: 96, y: 606, w: 14 },
-  { x: 114, y: 602, w: 18 },
-  { x: 136, y: 606, w: 24 },
-];
-const CLOUD_FRONT = [
-  { x: 0, y: 614, w: 28 },
-  { x: 24, y: 612, w: 14 },
-  { x: 40, y: 616, w: 20 },
-  { x: 62, y: 618, w: 30 },
-  { x: 94, y: 614, w: 16 },
-  { x: 112, y: 618, w: 48 },
-  { x: 0, y: 624, w: 160 },
-  { x: 0, y: 630, w: 160 },
-  { x: 0, y: 636, w: 160 },
-];
+// The pixel cloud sea along the bottom, a copy of frontend/src/components/pixel-horizon.tsx;
+// change both together. It is drawn at a fixed size, HORIZON_SCALE screen pixels per art pixel,
+// and repeats sideways, so it never stretches however wide the pane is. Two layers of round
+// cumulus tops, a dim, taller one at the back and a brighter one in front with a lit rim, each
+// drifting at its own pace (custom.css).
+const HORIZON_SCALE = 2;
+const HORIZON_W = 120;
+const HORIZON_H = 26;
+const HORIZON_BACK = [[8, 11], [29, 7], [47, 13], [69, 9], [87, 12], [107, 8]];
+const HORIZON_FRONT = [[0, 7], [15, 5], [27, 8], [41, 5], [54, 7], [65, 4], [77, 8], [92, 6], [103, 7], [114, 5]];
+
+/** Each column's height: a base, plus the tallest dome over it. Domes wrap at the tile's edges,
+    and each has a flat two-pixel crown. */
+function horizonHeights(bumps, base, squash) {
+  return Array.from({ length: HORIZON_W }, (_, x) => {
+    let top = 0;
+    for (const [cx, r] of bumps) {
+      const dx = Math.abs(x + 0.5 - cx);
+      const d = Math.min(dx, HORIZON_W - dx);
+      if (d < r) top = Math.max(top, Math.floor(Math.sqrt(r * r - d * d) * squash));
+    }
+    return base + top;
+  });
+}
+
+/** Columns of equal height merged into one rectangle each, down to the bottom (or `depth` deep). */
+function horizonColumns(hs, depth) {
+  let d = '';
+  for (let x = 0; x < hs.length; ) {
+    let end = x + 1;
+    while (end < hs.length && hs[end] === hs[x]) end++;
+    const w = end - x;
+    d += `M${x} ${HORIZON_H - hs[x]}h${w}v${depth ?? hs[x]}h${-w}z`;
+    x = end;
+  }
+  return d;
+}
+
+const backHeights = horizonHeights(HORIZON_BACK, 5, 1);
+const frontHeights = horizonHeights(HORIZON_FRONT, 3, 0.9);
+const HORIZON_PATHS = {
+  back: horizonColumns(backHeights),
+  front: horizonColumns(frontHeights),
+  rim: horizonColumns(frontHeights, 1),
+};
+const TILE_PX = HORIZON_W * HORIZON_SCALE;
+const HEIGHT_PX = HORIZON_H * HORIZON_SCALE;
+
+function PixelHorizon() {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const back = `${id}-horizon-back`;
+  const front = `${id}-horizon-front`;
+  return (
+    <svg className="night-horizon" height={HEIGHT_PX} shapeRendering="crispEdges" style={{ '--horizon-tile': `${TILE_PX}px` }}>
+      <defs>
+        <pattern id={back} width={TILE_PX} height={HEIGHT_PX} patternUnits="userSpaceOnUse">
+          <path className="night-cloud-back" d={HORIZON_PATHS.back} transform={`scale(${HORIZON_SCALE})`} />
+        </pattern>
+        <pattern id={front} width={TILE_PX} height={HEIGHT_PX} patternUnits="userSpaceOnUse">
+          <path className="night-cloud-front" d={HORIZON_PATHS.front} transform={`scale(${HORIZON_SCALE})`} />
+          <path className="night-cloud-rim" d={HORIZON_PATHS.rim} transform={`scale(${HORIZON_SCALE})`} />
+        </pattern>
+      </defs>
+      <rect className="night-horizon-back" width={4096 + TILE_PX} height={HEIGHT_PX} fill={`url(#${back})`} />
+      <rect className="night-horizon-front" width={4096 + TILE_PX} height={HEIGHT_PX} fill={`url(#${front})`} />
+    </svg>
+  );
+}
 
 function starStyle(s) {
   return {
@@ -122,18 +171,13 @@ export default function NightSky() {
             ))}
           </g>
         ))}
-        {CLOUD_BACK.map((c, i) => (
-          <rect key={`cb${i}`} className="night-cloud-back" x={c.x} y={c.y} width={c.w} height="4" />
-        ))}
-        {CLOUD_FRONT.map((c, i) => (
-          <rect key={`cf${i}`} className="night-cloud-front" x={c.x} y={c.y} width={c.w} height="6" />
-        ))}
         <g className="night-shoot">
           <rect x="0" y="0" width="2" height="1" opacity="0.9" />
           <rect x="-3" y="1" width="2" height="1" opacity="0.45" />
           <rect x="-6" y="2" width="1" height="1" opacity="0.2" />
         </g>
       </svg>
+      <PixelHorizon />
     </div>
   );
 }
