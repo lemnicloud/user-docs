@@ -1,153 +1,195 @@
-# angelcloud user documentation
+# angelbase user documentation
 
-The end-user documentation site for **angelcloud**, a self-hosted PaaS that runs every service in its own FreeBSD jail.
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
 
-This is an independent [Docusaurus](https://docusaurus.io/) site. It owns its Markdown content, theme, dependencies, build and deployment. It intentionally does not import the console source or the internal design documents in the `docs` repository.
+The end-user documentation for [angelbase](https://angelbase.ai.id), a fly.io/Heroku-style platform that runs every service in its own FreeBSD jail. The site is published at **[angelbase.ai.id/docs](https://angelbase.ai.id/docs/)**.
 
-The site is built as static files and can be served from any web server. In the reference deployment it lives at `/docs/` on the same origin as the console and API.
+This is a standalone [Docusaurus](https://docusaurus.io/) site. It owns its Markdown content, theme, build and deployment, and builds to static files that any web server can host. In the reference deployment it is served at `/docs/` on the same origin as the console and API.
+
+## How it fits into angelbase
+
+angelbase is split across several public repositories in the [lemnicloud](https://github.com/lemnicloud) organization:
+
+| Repository | Role |
+|---|---|
+| [backend](https://github.com/lemnicloud/backend) | Control plane: API, `abcli` CLI, MCP server. Serves this site's build at `/docs/`, `/llms.txt` and the Markdown variants. |
+| [frontend](https://github.com/lemnicloud/frontend) | Web console, landing page and legal pages |
+| [runner](https://github.com/lemnicloud/runner) | Per-host agent that runs services in FreeBSD jails |
+| [runtimes](https://github.com/lemnicloud/runtimes) | Runtime and application catalog shown in these guides |
+| [kproxy](https://github.com/lemnicloud/kproxy) | Edge proxy for service traffic |
+| [kproxy-logs-ingest](https://github.com/lemnicloud/kproxy-logs-ingest) | Ships kproxy access logs to VictoriaLogs |
+| [cli](https://github.com/lemnicloud/cli) | Command-line client referenced by the guides |
+| **user-docs** | This repository |
+
+## Features
+
+- Guides for the console: getting started, services, runtimes, applications, storage, backups, scheduled jobs, domains and networks, secrets, members, accounts and billing, settings, activity, API keys, MCP and troubleshooting.
+- Runtime and application catalog pages generated from the [runtimes](https://github.com/lemnicloud/runtimes) catalog.
+- In-browser full-text search with [Pagefind](https://pagefind.app/); no search server.
+- A Markdown copy of every page, plus `llms.txt` and `llms-full.txt`, for AI agents.
+- Sitemap, `robots.txt`, structured data and Open Graph metadata.
+- Light and dark themes that match the console.
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Site generator | Docusaurus 3, React 19 |
+| Search | Pagefind |
+| Content | Markdown and MDX |
+| Package manager | Bun 1.4.4 |
 
 ## Requirements
 
 - Node.js 20 or newer.
-- [Bun](https://bun.sh/) 1.4.4, matching the platform's other frontends.
-- Python 3 only for the optional packaging step in `make`.
+- [Bun](https://bun.sh/) 1.4.4 (pinned in `packageManager`; dependencies are locked in `bun.lock`).
+- Python 3 only for `make`, which packs the build into a tarball.
+- `ssh` and `scp` only for `make deploy`.
 
-## Develop
+## Develop locally
 
 ```sh
 bun install --frozen-lockfile
 bun run start
 ```
 
-Open `http://localhost:3000/docs/`. Changes reload live.
+Open `http://localhost:3000/docs/`. Changes reload live. The development server does not generate the search index; to test search, use `bun run build && bun run serve`.
 
-| Path | Contents |
-|---|---|
-| `docs/` | Markdown and MDX source, organized by sidebar category |
-| `sidebars.js` | Navigation order and categories |
-| `docusaurus.config.js` | Site URL, navbar, footer, plugins, theme |
-| `plugins/` | Catalog, robots, 404-noindex and `llms.txt` generators |
-| `scripts/` | Search and LLM-output checks, catalog refresh |
-| `src/` | Theme components and CSS |
-| `static/` | Images, favicon and files copied verbatim |
-| `deploy/` | Reference static-host deployment helper |
-| `build/` | Generated site (not committed) |
+### Configuration
 
-## Build
-
-```sh
-bun run build     # Docusaurus build, then Pagefind search index
-bun run serve     # serve build/ locally
-```
-
-The production build checks internal links and renders every page; broken links fail the build. The output is a static site in `build/`. Docusaurus is needed only at build time.
-
-`make` performs the full release build: locked install, Docusaurus build, search check, LLM check, and a GNU-format tarball (`angelcloud-user-docs.tgz`) without macOS metadata. The archive is what the deploy helper uploads.
-
-## Publish under /docs
-
-The intended public address is your console origin plus `/docs/`, for example `https://console.example.com/docs/`. Set `SITE_URL` at build time for any other origin:
+| Variable | Default | Used for |
+|---|---|---|
+| `SITE_URL` | `https://angelbase.ai.id` | Canonical URLs, sitemap, `robots.txt`, structured data and `llms.txt` links |
 
 ```sh
 SITE_URL=https://console.example.com bun run build
 ```
 
-`baseUrl: '/docs/'` prefixes generated asset and page URLs. The docs plugin uses `routeBasePath: '/'`, so pages do not get a second `/docs` prefix. Trailing slashes emit each article as a directory with `index.html`, allowing direct links and refreshes on a standard static server.
+The sitemap also lists the console's landing and legal pages. When a `frontend` checkout sits beside this repository (`../frontend`), their `lastmod` dates come from its files; otherwise they are omitted.
 
-Deploy from this directory:
+### Writing docs
 
-```sh
-make deploy HOST=your-host.example.com APP=/srv/apps/angelcloud-backend.service
+- Pages live in `docs/` as Markdown or MDX, grouped in folders by sidebar category.
+- Add every new page to `sidebars.js`. A page that is not listed is not checked, indexed or exported to `llms.txt`.
+- Give each page a `title` and a `description` in its front matter; the LLM check fails without a description.
+- Use ordinary Markdown, admonitions such as `:::tip` and the components the Markdown exporter supports, such as `<CatalogGrid>`. An unsupported MDX component fails the build until `scripts/llms-lib.cjs` learns to convert it.
+- Put images under `static/img/<topic>/` and link them as `/img/<topic>/<file>.png`.
+- Write for people using the console, not for operators. Use the console's current labels, explain when a change takes effect, and call out data-loss consequences where they matter. Describe shipped behavior only.
+- Never include real credentials, customer data or private hostnames.
 
-# Or build for a different public origin:
-SITE_URL=https://console.example.com make deploy HOST=your-host.example.com APP=/srv/apps/angelcloud-backend.service
-```
+Internal links are checked on every build; a broken link fails it.
 
-> The Makefile defaults describe the maintainers' development host. Pass `HOST` and `APP` for your own deployment. Pass `SITE_URL` in the environment if the build should use a different origin; the Makefile does not export its own variable.
+### Runtime catalog data
 
-The deploy script uploads the archive over SSH/SCP, extracts it beside the destination, checks for `index.html` and `assets/`, fixes ownership and permissions, then replaces the target `www/docs` directory. It keeps no previous release; run one deployment at a time. The backend and console are not restarted. To redeploy an existing archive without rebuilding:
+The runtime and application pages render `<CatalogGrid>` from catalog data that `plugins/catalog.js` loads at build time:
 
-```sh
-sh deploy/deploy.sh HOST APP angelcloud-user-docs.tgz
-```
+- If a [runtimes](https://github.com/lemnicloud/runtimes) checkout sits beside this repository (`../runtimes/catalog`), the plugin reads every enabled, non-base `runtime.json` there and copies the icons into `static/img/catalog/`.
+- Otherwise it uses the committed snapshot in `src/data/catalog.json`.
 
-### Routing
-
-The docs are static files. Serve them at `/docs/` from the same origin as the console, or from any static host. In the reference deployment, a Caddy site block in front of the backend serves `/docs/` from `www/docs` and sends `.md` requests — or requests whose `Accept` prefers Markdown — to the backend. `/docs` redirects to `/docs/`; missing files return the generated `404.html` with status 404.
-
-[`deploy/Caddyfile`](deploy/Caddyfile) records the routing directives used in that existing site block. It is a **site-block excerpt**, not a standalone server configuration. Keep the host's TLS, logging and access restrictions around it.
-
-After changing the host configuration, validate and reload it with your proxy's own tooling. For Caddy that is:
+To update the snapshot after the catalog changes, check out `runtimes` beside this repository and run:
 
 ```sh
-ssh your-host.example.com 'sudo service caddy configtest && sudo service caddy reload'
+bun run refresh:catalog
 ```
 
-Normal content updates only require `make deploy`; they do not change or reload the proxy.
+Commit the updated `src/data/catalog.json` and any new or changed icons in `static/img/catalog/`.
 
-## Search
-
-The navbar search uses [Pagefind](https://pagefind.app/). `bun run build` builds Docusaurus, then indexes the generated guide HTML into `build/pagefind/`. `pagefind.yml` limits indexing to articles, excluding navigation, popup UI and the 404 page. Titles, headings, paragraphs, tables and code are searchable.
-
-Click the navbar search button or press Cmd+K / Ctrl+K. Arrow keys select a result; Enter opens the matching section. Escape, Close, or a click on the backdrop dismisses it. The dialog traps focus and makes the page behind it inert. Search colors and fonts use the console palette; results include highlighted excerpts and support quoted exact phrases.
-
-Pagefind searches in the browser and loads index chunks on demand. `make deploy` publishes the whole search bundle; no backend or proxy change is needed. Development mode does not generate the search bundle, so test search with `bun run build && bun run serve`.
+## Build
 
 ```sh
-bun run check:search
+bun run build          # Docusaurus build, then the Pagefind index
+bun run check:search   # query the built search index
+bun run check:llms     # check the Markdown copies and llms.txt
+bun run serve          # serve build/ locally
 ```
 
-The check executes the generated Pagefind JavaScript and WASM against the built index, covering quoted phrases, environment variables, body-only text, section anchors and `/docs/` result URLs.
+The output is a static site in `build/`. `bun run clear` removes the Docusaurus cache.
 
-## Markdown for AI agents
+`make` runs the full release build: locked install, build, both checks, and a GNU-format tarball, `angelcloud-user-docs.tgz`, packed with Python's `tarfile` so FreeBSD `tar` can extract it without macOS metadata.
+
+### URLs
+
+`baseUrl: '/docs/'` prefixes every page and asset. The docs plugin uses `routeBasePath: '/'`, so pages do not get a second `/docs` prefix. With trailing slashes on, each page is a directory with an `index.html`, so direct links and refreshes work on a plain static server.
+
+### Search
+
+`bun run build` indexes the generated article HTML into `build/pagefind/`. `pagefind.yml` limits indexing to article content. The navbar search (Cmd+K / Ctrl+K) loads index chunks on demand in the browser and supports quoted exact phrases. `check:search` runs the generated Pagefind bundle against the built index to confirm that phrases, body text, section anchors and `/docs/` result URLs work.
+
+### Markdown for AI agents
 
 `plugins/llms.js` runs after each build and writes, from `docs/` and the order in `sidebars.js`:
 
-- **A Markdown copy of every page** beside its HTML: `/docs/mcp/` becomes `build/mcp.md`, `/docs/get-started/first-deploy/` becomes `build/get-started/first-deploy.md`, and `/docs/` becomes `build/index.md`. Each starts with the title and a `Source:` line. Front matter, imports and comments are dropped; admonitions become blockquotes; `<CatalogGrid>` becomes a list; links point to the other pages' `.md` copies. Any unsupported MDX component fails the build until `scripts/llms-lib.cjs` learns to convert it.
-- **`build/llms.txt`**, an index in the [llms.txt](https://llmstxt.org/) format: agent entry points (MCP server, OAuth metadata, abcli, API reference), then every sidebar category with each page's title, `.md` address and description.
-- **`build/llms-full.txt`**, every page in sidebar order in one file.
+- A Markdown copy of every page beside its HTML: `/docs/mcp/` becomes `build/mcp.md` and `/docs/` becomes `build/index.md`. Front matter, imports and comments are dropped, admonitions become blockquotes, `<CatalogGrid>` becomes a list, and links point to the other pages' `.md` copies.
+- `build/llms.txt`, an index in the [llms.txt](https://llmstxt.org/) format.
+- `build/llms-full.txt`, every page in sidebar order.
 
-Every page also gets `<link rel="alternate" type="text/markdown">` and **Copy Markdown** / **View .md** controls beside the breadcrumbs. `bun run check:llms` verifies that every sidebar page has its `.md` copy and alternate link, that every page has a description, that no MDX or `:::` fences remain, and that every docs link in the generated files resolves.
+Every page also gets a `<link rel="alternate" type="text/markdown">` and **Copy Markdown** / **View .md** controls. `check:llms` verifies the copies, links and descriptions.
 
-The backend serves `/llms.txt`, `/llms-full.txt`, `/docs.md` and `/docs/<page>.md` from the deployed `www/docs`, and answers `/` and `/docs/<page>/` with Markdown when `Accept` prefers it over HTML.
+## Project layout
 
-## Sitemap and crawler discovery
-
-Docusaurus generates `build/sitemap.xml` from the documentation routes, with the public landing page added through the sitemap plugin. It excludes the console, API and error pages. The `plugins/robots.js` build hook generates `robots.txt` from `SITE_URL` and points crawlers at the root sitemap.
-
-The reference proxy serves `/sitemap.xml` and `/robots.txt` from the docs build directory at the site root. Keep that handler when updating the host configuration. New pages enter the sitemap automatically on the next build and deploy.
-
-## Verify a release
-
-Check that:
-
-- `/docs` redirects to `/docs/`.
-- `/docs/` returns 200.
-- A deep page such as `/docs/get-started/first-deploy/` works when opened directly.
-- An asset under `/docs/assets/` has the correct content type.
-- An unknown docs path returns 404.
-- `/app/`, API requests and interactive shell connections still work through the existing proxy.
-- `bun run check:search` and `bun run check:llms` pass.
-
-## Content conventions
-
-Write for people using the console, not for operators reading the schema. Use the console's current labels, explain when a change takes effect, and call out data-loss consequences at the step where they matter. Avoid internal collection names, protocol details and proposals from the design repository. Describe shipped behavior only.
-
-- Put a `description` in each page's front matter; the LLM checks require it.
-- Use ordinary Markdown or supported MDX. Unsupported components fail the build.
-- Never include real credentials, customer data, or private hostnames.
-- Keep navigation in `sidebars.js`; an unlisted page is not checked or indexed.
-- Update the content-only examples when guide wording changes.
-
-## Related repositories
-
-| Repository | Role |
+| Path | Contents |
 |---|---|
-| `frontend` | Console and landing page |
-| `backend` | Serves the built docs at `/docs/`, `/llms.txt` and Markdown variants |
-| `docs` | Internal design documents (not this site) |
-| `cli` | Command-line client referenced by the guides |
-| `runtimes` | Runtime catalog documented in the guides |
+| `docs/` | Markdown and MDX pages |
+| `sidebars.js` | Navigation order and categories |
+| `docusaurus.config.js` | Site URL, navbar, sitemap, plugins and theme |
+| `plugins/` | Catalog data, `robots.txt`, 404 `noindex` and `llms.txt` generators |
+| `scripts/` | Search and LLM checks, catalog refresh |
+| `src/components/`, `src/theme/`, `src/css/` | Components, theme overrides and styles |
+| `src/data/catalog.json` | Committed runtime catalog snapshot |
+| `static/` | Images and files copied verbatim |
+| `deploy/` | Deploy scripts and a reference proxy excerpt |
+
+## Deployment
+
+The build is static, so you can publish `build/` to any static host under `/docs/`. With the angelbase backend running with `--consoleDir`, install it as `www/docs` in the backend's application directory, beside `www/console`, or point the backend at it with `--docsDir`. The backend then serves:
+
+- `/docs/` pages, including the generated `404.html` for unknown paths;
+- `/docs/<page>.md`, and a page's Markdown when the request's `Accept` header prefers `text/markdown`;
+- `/llms.txt`, `/llms-full.txt`, `/docs.md`, and the `llms.txt` index as Markdown at `/` when requested.
+
+The backend does not redirect `/docs` to `/docs/` or serve `/sitemap.xml` and `/robots.txt` at the site root. A reverse proxy in front of the backend can add these. [`deploy/Caddyfile`](deploy/Caddyfile) is the excerpt of a Caddy site block used for that in the reference deployment; it is not a standalone configuration, and its paths and backend address must match your own setup. After changing your proxy configuration, validate and reload it with that proxy's own tooling.
+
+### make deploy
+
+`make deploy` builds the archive, copies it and `deploy/install.sh` to the host over SSH, extracts it into a staging directory, checks for `index.html` and `assets/`, sets ownership to `root:wheel` with `sudo`, and replaces `APP/www/docs`. It keeps no previous release, and neither the backend nor the proxy is restarted or reloaded. The install script targets FreeBSD hosts.
+
+`HOST` (an SSH destination) and `APP` (the backend's application directory) are required:
+
+```sh
+make deploy HOST=deploy@backend.example.com APP=/srv/apps/angelcloud-backend.service
+```
+
+To avoid typing them each time, put them in an untracked `local.mk`, which the Makefile includes when present:
+
+```make
+HOST = deploy@backend.example.com
+APP  = /srv/apps/angelcloud-backend.service
+```
+
+`SITE_URL` is read from the environment: `SITE_URL=https://console.example.com make deploy`.
+
+To redeploy an existing archive without rebuilding:
+
+```sh
+sh deploy/deploy.sh deploy@backend.example.com /srv/apps/angelcloud-backend.service angelcloud-user-docs.tgz
+```
+
+### Verify a release
+
+- `/docs/` and a deep page such as `/docs/get-started/first-deploy/` return 200 when opened directly.
+- `/docs/get-started/first-deploy.md` returns Markdown.
+- An asset under `/docs/assets/` has the correct content type.
+- An unknown docs path returns 404 with the docs 404 page.
+- If you use a proxy for them, `/docs` redirects to `/docs/` and `/sitemap.xml` and `/robots.txt` are served.
+- `/app/` and the API still work.
+
+## Contributing
+
+Corrections and improvements are welcome as issues or pull requests. Run `bun run build`, `bun run check:search` and `bun run check:llms` before sending a change, and follow the conventions in [Writing docs](#writing-docs).
+
+## Security
+
+Please report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 
