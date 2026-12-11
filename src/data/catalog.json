@@ -235,7 +235,7 @@
       "env_reference": "https://pocket-id.org/docs/configuration/environment-variables",
       "required_envs": {
         "DB_CONNECTION_STRING": {
-          "default": "/srv/data/pocket-id.db",
+          "default": "/srv/data",
           "description": "Database URL for storing Pocket ID data, supports path for SQLite and postgresql://.",
           "immutable": false,
           "secret": false

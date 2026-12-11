@@ -17,12 +17,12 @@ Set variables in the service's [environment](../services/environment.md). Turn o
 openssl rand -base64 32
 ```
 
-`DB_CONNECTION_STRING` defaults to the SQLite file `/srv/data/pocket-id.db`. To use a [PostgreSQL](postgresql.md) service instead, set a `postgresql://` or `postgres://` URL, and store it as a secret if it includes credentials.
+`DB_CONNECTION_STRING` defaults to `/srv/data`, the folder that holds the SQLite database `pocket-id.db`. To use a [PostgreSQL](postgresql.md) service instead, set a `postgresql://` or `postgres://` URL, and store it as a secret if it includes credentials.
 
 | Variable | Value |
 | --- | --- |
 | `ENCRYPTION_KEY` | required secret, immutable |
-| `DB_CONNECTION_STRING` | `/srv/data/pocket-id.db` by default; SQLite path or a PostgreSQL URL |
+| `DB_CONNECTION_STRING` | `/srv/data` by default; the SQLite folder or a PostgreSQL URL |
 | `TRUST_PROXY` | `true` (already set; traffic reaches Pocket ID through the platform proxy) |
 | `UPLOAD_PATH` | `/srv/data/uploads` |
 
