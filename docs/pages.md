@@ -59,6 +59,6 @@ Deleting a page removes its domains. If you create a page with the same name aga
 
 ## Connect, disconnect, and delete
 
-A page serves one public, standalone volume in its own region. A volume attached to a service can't be served by a page, and a volume a page serves can't be attached to a service or deleted until the page disconnects it.
+A page serves one public, standalone volume in its own region. Several pages can share a volume: give each its own **Root folder**, such as `/blog` and `/docs`, and upload each site into its folder. A volume attached to a service can't be served by a page, and a volume pages serve can't be attached to a service or deleted until every page disconnects it.
 
 Deleting a page stops the site immediately. The volume and its public S3 access stay; delete the volume separately if you no longer need it.
