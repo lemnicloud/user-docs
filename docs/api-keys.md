@@ -22,7 +22,7 @@ You need an [approved account](get-started/create-account.md#account-approval) t
 
 A namespace key belongs to its namespace, not to the person who created it. Owners and admins create and revoke them on the namespace's **Secrets** page at `/app/ns/<namespace>/secrets`, in the **API keys** section. Other members see that the section exists but not the keys.
 
-![API keys section on the Secrets page, with no keys yet](/img/api-keys/section.png)
+![API keys section on the Secrets page, with the ci-deploy key](/img/api-keys/section.png)
 
 ### Create a key
 
@@ -38,7 +38,7 @@ The full key is shown only once, on a dialog titled with the key's name. Copy it
 
 The list later shows only a short preview and when each key was last used.
 
-![API keys list on the Secrets page, with ci-deploy, Read + Write, and a blurred preview](/img/api-keys/list.png)
+![API keys list on the Secrets page, with ci-deploy, Read + Write, and a shortened preview](/img/api-keys/list.png)
 
 A namespace key for a personal namespace stops working if your administrator disables that account.
 

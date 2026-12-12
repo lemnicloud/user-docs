@@ -1,6 +1,6 @@
 ---
 title: Applications
-description: "Packaged applications you can run on angelbase without a repository: MariaDB, PostgreSQL, WordPress, PocketBase, Pocket ID, and Vaultwarden. Public versus private apps and the Actions tab."
+description: "Packaged applications you can run on angelbase without a repository: MariaDB, PostgreSQL, WordPress, PocketBase, Pocket ID, and Vaultwarden. The setup wizard, public versus private apps, and the Actions tab."
 ---
 
 import CatalogGrid from '@site/src/components/CatalogGrid';
@@ -10,6 +10,8 @@ Applications are packaged services you run without bringing a repository. [Runti
 Create one from the **Application** tab when you [create a service](/services/create-service/). The form starts with a new volume, mounted at the path the application needs. Each application has a default port. Private applications stay on the [private network](/domains-and-networks/#connect-services-privately) and do not get a public address or Traffic.
 
 ![Create a service with the Application tab and MariaDB selected](/img/applications/create-application-picker.png)
+
+Creating an application opens **Configuring application**, a step-by-step setup wizard. It waits for the first deployment, then walks through the app's first-run actions, such as setting an administrator password. When the steps finish, **You're ready to go** links to the service. You can also skip the wizard and return at any time from the service's **Actions** tab.
 
 Most applications have an **Actions** tab on the service page, where you manage the app after you create it, for example setting a password or creating a user. [Vaultwarden](vaultwarden.md) has no Actions tab.
 

@@ -7,7 +7,7 @@ description: "Schedule recurring volume snapshots and Google Drive exports in UT
 
 Every namespace member can view schedules and history. Owners, admins, and developers with an [approved account](get-started/create-account.md#account-approval) can create, edit, pause, resume, run now, and delete them.
 
-![Scheduled jobs list with four daily volume snapshot schedules](/img/scheduled-jobs/list.png)
+![Scheduled jobs list with a daily volume snapshot schedule](/img/scheduled-jobs/list.png)
 
 You can also start from a volume's **Snapshots** tab, which opens the same editor with that volume preselected.
 
@@ -15,7 +15,7 @@ You can also start from a volume's **Snapshots** tab, which opens the same edito
 
 Open **Scheduled jobs** and choose **Create a schedule**, or start from **Snapshots** on a volume. The editor is `/app/ns/<namespace>/cron/new`.
 
-It follows four steps: Task, Schedule, Retention, and Review. One section is open at a time; completed sections show a short summary and can be reopened. **Create** is only available on Review.
+It follows four steps: Task, Schedule, Retention, and Review. One section is open at a time; completed sections show a short summary and can be reopened. **Create schedule** is only available on Review.
 
 1. **Task**: choose **Volume snapshot** or **Volume export**, and the target volume. For an export, select a connected **Google Drive account**. Connect accounts under [Settings > Integrations](backups.md#connect-google-drive).
 2. **Schedule**: hourly, daily, weekly, or a custom cron expression. Review the upcoming runs next to the form.
@@ -24,7 +24,7 @@ It follows four steps: Task, Schedule, Retention, and Review. One section is ope
 
 ![Schedule step with Daily at 00:00 UTC and the upcoming-run preview](/img/scheduled-jobs/new-schedule.png)
 
-![Review step for angelweb-data snapshots, set to keep all, ready to create](/img/scheduled-jobs/new-review.png)
+![Review step for docs-site-data snapshots, set to keep the latest 7, ready to create](/img/scheduled-jobs/new-review.png)
 
 **All schedules use UTC**, including time inputs, upcoming runs, and history. Your profile time zone is not applied here.
 
@@ -34,7 +34,7 @@ Custom cron uses five fields: minute, hour, day of month, month, and day of week
 
 Each job has a detail page at `/app/ns/<namespace>/cron/<job>`: status, next run, retention, the target volume, **Run now** / **Pause** / **Resume**, and recent run history. **Edit** opens `/app/ns/<namespace>/cron/<job>/edit` with the same stepped form.
 
-![Schedule page for angelweb-data snapshots, with run history](/img/scheduled-jobs/detail.png)
+![Schedule page for docs-site-data snapshots, with run history](/img/scheduled-jobs/detail.png)
 
 - **Run now** works even while paused and does not move the next automatic run.
 - **Pause** stops future automatic runs and retention cleanup.

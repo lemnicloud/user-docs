@@ -5,7 +5,7 @@ description: "Add people to a shared angelbase namespace and assign Owner, Admin
 
 **Members** at `/app/ns/<namespace>/members` lists the people who can access a shared namespace. Personal namespaces don't have members and don't show this item in the sidebar.
 
-![Members page of the shared namespace angel, with one owner and the role descriptions](/img/members/list.png)
+![Members page of the shared namespace angel, with an owner, a viewer, and the role descriptions](/img/members/list.png)
 
 Open **Add member**, enter an existing user's handle, and choose a role. The default role is Developer. Owners can grant any role, including Owner. Admins can add members except as Owner.
 

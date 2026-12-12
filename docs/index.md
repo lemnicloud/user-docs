@@ -1,7 +1,7 @@
 ---
 slug: /
 title: Introduction
-description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, On-demand scale, regions, tiers, releases, volumes, and branches. Start here."
+description: "What angelbase is and its core concepts: namespaces, services, runtimes, applications, cells, On-demand scale, regions, tiers, releases, volumes, branches, and pages. Start here."
 ---
 
 angelbase runs your code from a Git repository or from a single file you write in the console. It also runs ready-to-use applications such as PocketBase or PostgreSQL. You choose a runtime, how big each copy is, and how many copies to run. angelbase builds it, starts it, and puts it behind HTTPS on FreeBSD.
@@ -24,7 +24,7 @@ A service is one thing you deploy. Its type depends on its port:
 
 ### Runtime and application
 
-A runtime is the toolchain your own code builds and runs with, for example Go, Node.js, or Python. An application is packaged software that brings its own start command. See [Runtimes](/runtimes/) and [Applications](/applications/).
+A runtime is the toolchain your own code builds and runs with, for example Go, Node.js, Python, or Odoo. An application is packaged software that brings its own start command. See [Runtimes](/runtimes/) and [Applications](/applications/).
 
 ### Cell
 
@@ -49,6 +49,10 @@ A volume is persistent storage mounted into a service under `/srv/`. See [Persis
 ### Branch
 
 A branch is a second service that deploys another Git branch of a repository-backed service, for example `staging`. It has its own address, variables, data, and cost. See [Branches](services/branches.md).
+
+### Page
+
+A page publishes a public volume as a static website at its own address, with clean URLs, an optional single-page app fallback, a root folder, and custom domains. It has no build step: upload files to the volume and they are live immediately. See [Pages](pages.md).
 
 ## Next steps
 

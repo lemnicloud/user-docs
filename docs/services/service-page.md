@@ -3,7 +3,7 @@ title: The service page
 description: "Reference for every tab on an angelbase service page: Overview, Sleeping and Waking status, Logs & Monitoring, Deployments, Environment, Shell (which wakes On-demand services), Custom Domains, Traffic, and Settings."
 ---
 
-Click a service on the **Services** page to open it. The header shows its status, source, type, and region. An [On-demand](scaling.md#on-demand) service shows **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
+Click a service on the **Services** page to open it. The header shows its status and source, and its **Overview** tab starts with **Connectivity**, which shows its type and region. An [On-demand](scaling.md#on-demand) service shows **Sleeping** when no cell is allocated, **Waking** while a cell is starting, and **Ready** once the app is listening. On the right are **Visit**, which opens the public address of a web service, and **Deploy**.
 
 **Deploy** builds and rolls out the latest commit of the configured branch, or the current editor file. For repository services, the arrow next to it lets you deploy a specific branch, tag, or commit once. See [Deploy another ref](build-and-run.md#deploy-another-ref). Deploying a sleeping On-demand service wakes it, and the deployment completes once the new release is running.
 
@@ -50,7 +50,7 @@ Entries labeled "Environment variables changed" come from saving the **Environme
 
 ## Environment
 
-![Environment tab with several variables, one of them secret, and the Set by the platform panel](/img/services/service-environment.png)
+![Environment tab with two variables and the Set by the platform panel](/img/services/service-environment.png)
 
 The service's run-time variables and the variables the platform sets for you. See [Environment and secrets](environment.md).
 
@@ -79,7 +79,7 @@ Put the command after `--`. Quote it as one argument to use pipes or `&&`. A com
 
 ## Custom Domains
 
-![Custom Domains tab with the default address and one custom domain](/img/services/service-domains.png)
+![Custom Domains tab with the default address, a subdomain, and a root domain](/img/services/service-domains.png)
 
 Serve a web service on your own domain, with HTTPS. Your default address keeps working. Setting up DNS is covered in [Domains and private networks](../domains-and-networks.md#add-a-custom-domain).
 
@@ -90,7 +90,7 @@ Serve a web service on your own domain, with HTTPS. Your default address keeps w
 Available only for public web services, including public packaged applications. Private applications and workers have no Traffic tab.
 
 - **Ports:** edit the primary port (`PORT`), or expand **Additional ports** to configure up to nine stable slots (`ADDITIONAL_PORT_1` to `ADDITIONAL_PORT_9`). Save, then deploy to apply port changes.
-- **Routes:** each numbered card shows a path, the service it goes to, and the destination port, plus whether it matches exactly and strips the path. A route can target one of this service's additional ports or another web service's primary port in the same namespace. The default destination panel shows where unmatched requests go. Use **Add route** to add one.
+- **Routes:** each numbered card shows a path, the service it goes to, and the destination port, plus whether it matches exactly and strips the path. A route can target one of this service's additional ports or another web service's primary port in the same namespace. The **Default route** panel shows where unmatched requests go. Use **Add route** to add one.
 - **Public traffic:** optional HTTP protection that runs before requests reach the service. See [Public traffic](public-traffic.md).
 
 Route and Public traffic changes apply without redeploying. See [Ports and service types](build-and-run.md#ports-and-service-types) and [Routes](../domains-and-networks.md#route-a-path-to-another-service).

@@ -10,7 +10,7 @@ Signing up gives you an account and a personal namespace. Confirming your email 
 1. Open the console at `/app/login` and choose **Create account**.
 2. Fill in **Full name**, **Email address**, **Handle**, and **Password**. The password needs at least 8 characters.
 3. Optional: enter a **Redeem code** if you have one. Its credit is added to your personal namespace when you confirm your email.
-4. Choose **Create account**. You are signed in and taken to your personal namespace.
+4. Choose **Create account**. A Cloudflare check runs first; once it passes, you are signed in and taken to your personal namespace.
 
 Your handle becomes the name of your personal namespace, so it shows up in your service addresses (`<service>.<handle>.…`). It can be up to 24 lowercase letters, digits, and dashes, and can't start or end with a dash or contain two dashes in a row. The console has no way to change it later.
 

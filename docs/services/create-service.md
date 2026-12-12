@@ -74,16 +74,16 @@ These fields apply to both repository and editor sources:
 
 On the **Application** tab, the second step is called **Startup** instead of **Source**. The application brings its own command. Public applications configure their ports in the following Traffic step. Private applications keep their internal port and have no traffic controls. Some applications are private services: they have no public address and are reachable only through a private network, so pick one in the next step.
 
-![The Application tab with PocketBase selected](/img/services/new-service-application.png)
+![The Application tab with MariaDB selected](/img/services/new-service-application.png)
 
 ## Step 3: Traffic
 
-![Traffic step with a path route draft for /api to my-app](/img/services/new-service-traffic.png)
+![Traffic step with Public HTTP on, a primary port, and the default route](/img/services/new-service-traffic.png)
 
 For your own code and public applications, ports and routes have their own step. Private applications such as PostgreSQL skip it and keep their internal listener.
 
 - **Public HTTP** gives the service a public HTTPS address. Turn it off to create a background worker for queues, bots, or scheduled work.
-- **Primary port** is where your app listens, exposed as `PORT`. It starts at `3000` for your own code. The **Default destination** panel shows the public address and the listener that receives unmatched requests.
+- **Primary port** is where your app listens, exposed as `PORT`. The form fills in a port: usually `3000` for your own code, or a free port for namespace admins. Keep it or change it. The **Default route** panel shows the public address and the listener that receives unmatched requests.
 - **Additional ports** adds up to nine more HTTP listeners, exposed as `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9`.
 - **Routes** sends a path to one of this service's additional ports or to another web service's primary port. Namespace owners and admins can add them here or later on the **Traffic** tab.
 

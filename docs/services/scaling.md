@@ -51,7 +51,7 @@ If the balance drops below zero, services on paid tiers show the status Below ze
 
 ## Automatic runtime updates
 
-![Automatic deploys card with Stay Current on and an empty Webhooks list](/img/services/stay-current.png)
+![Automatic deploys card with Stay Current on and a GitHub webhook](/img/services/stay-current.png)
 
 **Stay Current**, under **Settings > Automatic deploys**, redeploys a service when a newer version of its runtime is available. It rebuilds the code that's currently deployed; it doesn't pull new commits from your branch.
 

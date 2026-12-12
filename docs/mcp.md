@@ -56,7 +56,7 @@ Start with **Read** when you are trying it out, and raise the level later by con
 
 Every client you approve appears under **Profile > Connected Apps** (`/app/account`), with its access level, its namespaces, and when it was last used. A client signed in on two computers shows two sessions.
 
-![Connected Apps on the Profile page, listing abcli, ChatGPT, and Cursor with their access levels](/img/mcp/angelbase-connected-apps.png)
+![Connected Apps on the Profile page, listing abcli, Claude Code, Gemini, Grok, and ChatGPT with their access levels](/img/mcp/angelbase-connected-apps.png)
 
 - Choose **End session** to sign out one session.
 - Choose **Revoke** in the app's menu to disconnect it everywhere. Webhooks and schedules it created stop running too. You can connect it again later.
@@ -231,8 +231,6 @@ The server gives agents five tools. Most agents choose them on their own, so you
 | `run_abcli_delete_command` | Runs commands that delete or remove something | Read + Write + Delete |
 
 The run tools take the same commands as `abcli`, as a list of arguments without `abcli` itself, for example `["service", "deploy", "web"]`. Each tool runs only its own kind of command, so clients that show tool hints can run reads without asking, confirm changes, and always ask before deleting. The agent refers to services and other resources by name. A deployment or action that's still running after about 40 seconds comes back as unfinished, with the next command to run, and the agent runs it again until the work ends.
-
-By default the agent assumes you want only the result. It chooses names, regions, tiers, and sizes itself, asks only what only you can decide, and reports plainly: the address, logins, and next steps. Once you use technical terms, such as a tier, volume, network, variable, branch, or command, it tells you what it will use before acting and asks before choices that cost money or are hard to change. Either way, it asks before deleting data you didn't ask to delete.
 
 With Read + Write access, the agent can run commands in your services with `service exec`, for example to list files, check disk space, run a database query, or use WP-CLI. It asks you first before a command that deletes or overwrites data, and it never puts passwords or tokens in a command, because every command is listed on the [Activity](activity.md) feed. Through MCP, a command stops after at most 35 seconds. For anything longer, or that needs a password, the agent asks you to use the [Shell tab](services/service-page.md#shell) or `abcli service shell`.
 

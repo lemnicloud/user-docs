@@ -5,7 +5,7 @@ description: "Deploy an angelbase Git service on every push with a GitHub, GitLa
 
 A webhook redeploys a service whenever its branch is pushed. Webhooks are under **Settings > Automatic deploys > Webhooks** and are available for services built from a Git repository, including branch services. Each service has its own webhooks, so a branch needs its own to deploy on push. [Editor services](source-editor.md) and packaged applications have no repository, so they don't have webhooks.
 
-![Automatic deploys card with Stay Current and an empty Webhooks list](/img/services/webhooks.png)
+![Automatic deploys card with Stay Current and a GitHub webhook](/img/services/webhooks.png)
 
 ## Add a webhook
 
@@ -15,7 +15,7 @@ A webhook redeploys a service whenever its branch is pushed. Webhooks are under 
 4. Copy the **Payload URL** and the **Secret**. The secret is shown only this once.
 5. Add the webhook at your Git host, following the instructions in the dialog, then choose **I've saved it**.
 
-![Your GitHub webhook is ready dialog, with the secret and webhook ID blurred](/img/services/webhook-dialog.png)
+![Your GitLab webhook is ready dialog, with the payload URL and secret blurred](/img/services/webhook-dialog.png)
 
 ## Set it up at your Git host
 

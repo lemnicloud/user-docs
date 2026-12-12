@@ -9,13 +9,13 @@ These are not for application or runtime credentials, and they never appear in a
 
 Namespace writers (owners, admins, and developers) can create, replace, and delete secrets. Viewers can see names and metadata, but not change them.
 
-![Secrets page with empty Git over HTTPS, Git over SSH, and S3 groups](/img/secrets/list.png)
+![Secrets page with Git over HTTPS, Git over SSH, S3, and API key sections](/img/secrets/list.png)
 
 ## Git over HTTPS
 
 Use this for private repositories over HTTPS. Add a **username** and a **password or access token**. Most Git hosts want a personal access token here, not your account password.
 
-![New Git over HTTPS form, with the name GitHub and empty credential fields](/img/secrets/git-https-form.png)
+![New Git over HTTPS form, with the name GitHub, the username git, and a hidden access token](/img/secrets/git-https-form.png)
 
 When you [create a service](services/create-service.md#private-repositories) from a private HTTPS repository, **New** next to Credentials opens this same flow. Secrets can be reused by other services in the namespace.
 

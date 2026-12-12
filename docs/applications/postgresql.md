@@ -11,7 +11,7 @@ Create it from the **Application** tab when you [create a service](../services/c
 
 ## First run
 
-On a fresh volume, PostgreSQL doesn't start until you set the administrator password. Use **Set admin password** on the service's **Actions** tab. It sets or changes the password for the fixed `postgres` role. Save the password.
+On a fresh volume, PostgreSQL doesn't start until you set the administrator password. The **Configuring application** wizard opens **Set admin password** after the first deployment; the same action stays on the service's **Actions** tab. It sets or changes the password for the fixed `postgres` role. Save the password.
 
 ![Set admin password after creating a new PostgreSQL service](/img/applications/postgres-post-install.png)
 

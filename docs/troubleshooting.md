@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: "Symptom and fix table for angelbase: failed builds, Git access errors, 503s and On-demand wake timeouts, volumes, S3, snapshots, schedules, domains, private networks, and credits."
+description: "Symptom and fix table for angelbase: failed builds, Git access errors, 503s and On-demand wake timeouts, volumes, S3, pages, snapshots, schedules, domains, private networks, and credits."
 ---
 
 Start with the service's **Deployments** tab. Open the failed deployment's events and build log. For a service that deployed but does not serve requests, check **Overview** for its cell state, then **Logs & Monitoring** if available.
@@ -25,7 +25,10 @@ Start with the service's **Deployments** tab. Open the failed deployment's event
 | `abcli service exec` exits with 124 | The command was stopped at its timeout (60 seconds by default). Raise `--timeout`, up to 600, or use the **Shell** tab for longer work. |
 | Application reports a read-only filesystem | Move dependency installation to the build script. Write persistent data to a mounted volume and temporary files to scratch space. |
 | A saved workflow change is not running | Choose **Deploy** after **Save workflow**. Source editor **Save** also requires a later deployment. |
-| Volume cannot attach or service cannot scale out | Check that the volume is unattached and compatible with the service's model. A service with a volume supports only one cell. |
+| Page address returns 503 or an unavailable notice | Check the page's status on its **Overview** tab. Connect a public volume in the page's region, turn S3 on for that volume, and make sure the page is enabled. |
+| Page serves the wrong site or 404s every path | Check the page's **Root folder** on **Settings**. A page with `/dist` serves files under `/dist`; leave it empty to serve the whole volume. |
+| Page's custom domain is not Ready | Confirm the CNAME points at the page address, keep the record DNS-only unless you use CNAME + TXT, and choose **Check DNS** on the **Domains** tab. |
+| Volume cannot attach or service cannot scale out | Check that the volume is unattached and compatible with the service's model. A service with a volume supports only one cell. A volume served by a page must be disconnected from the page first. |
 | Files tab is unavailable | Enable Private or Public S3 access on that volume, check that it is ready, and use an account with namespace write access. |
 | S3 says NoSuchBucket | Check the namespace endpoint, exact volume name, S3 access setting, and volume readiness. Create the volume in the console first. |
 | S3 signature fails | Check endpoint, credentials, SigV4 configuration, and the client's clock. Do not mix keys and endpoints from different namespaces. |

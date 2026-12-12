@@ -21,7 +21,7 @@ You can filter by:
 
 Choose **Load more** for older events, and **Refresh** to reload the current view.
 
-![Activity list filtered to succeeded results](/img/activity/filtered.png)
+![Activity list filtered to services and succeeded results](/img/activity/filtered.png)
 
 ## How to read results
 

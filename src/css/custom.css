@@ -621,14 +621,47 @@ article img,
   color: var(--ifm-color-primary);
 }
 
-.navbar-sidebar .docs-site-link {
-  display: block;
-  padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
+/* In the mobile drawer, API, Docs and Console are the sidebar's category rows, as in the
+   landing page's rail: 34px, 14px semibold, muted, the current site in the foreground
+   color with no fill or bar, and the 10% wash on hover. */
+.navbar-sidebar .docs-site-link,
+.navbar-sidebar .docs-site-link.menu__link {
+  display: flex;
+  align-items: center;
+  padding: 10px var(--ifm-menu-link-padding-horizontal);
+  background: transparent;
+  color: var(--docs-sidebar-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.navbar-sidebar .menu__list-item + .menu__list-item,
+.navbar-sidebar .menu__list > .docs-site-link + .docs-site-link,
+.navbar-sidebar .menu__list > * + .docs-site-link {
+  margin-top: 0.25rem;
+}
+
+.navbar-sidebar .docs-site-link.menu__link--active,
+.navbar-sidebar .docs-site-link.menu__link--active:hover {
+  background: transparent;
+  color: var(--docs-sidebar-foreground);
+  font-weight: 600;
+}
+
+.navbar-sidebar .docs-site-link.menu__link--active::before {
+  content: none;
 }
 
 .navbar-sidebar .docs-site-link:hover,
+.navbar-sidebar .docs-site-link.menu__link--active:hover {
+  background: color-mix(in oklch, var(--docs-sidebar-foreground) 10%, transparent);
+  color: var(--docs-sidebar-foreground);
+}
+
 .navbar-sidebar .docs-site-link:focus-visible {
-  background: var(--docs-sidebar-accent);
+  outline: 2px solid var(--docs-ring);
+  outline-offset: -2px;
 }
 
 /* ---- Pixel brand ---- */

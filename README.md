@@ -23,7 +23,7 @@ angelbase is split across several public repositories in the [lemnicloud](https:
 
 ## Features
 
-- Guides for the console: getting started, services, runtimes, applications, storage, backups, scheduled jobs, domains and networks, secrets, members, accounts and billing, settings, activity, API keys, MCP and troubleshooting.
+- Guides for the console: getting started, services, runtimes, applications, storage, pages, backups, scheduled jobs, domains and networks, secrets, members, accounts and billing, settings, activity, API keys, MCP and troubleshooting.
 - Runtime and application catalog pages generated from the [runtimes](https://github.com/lemnicloud/runtimes) catalog.
 - In-browser full-text search with [Pagefind](https://pagefind.app/); no search server.
 - A Markdown copy of every page, plus `llms.txt` and `llms-full.txt`, for AI agents.
@@ -185,7 +185,9 @@ sh deploy/deploy.sh deploy@backend.example.com /srv/apps/angelcloud-backend.serv
 
 ## Contributing
 
-Corrections and improvements are welcome as issues or pull requests. Run `bun run build`, `bun run check:search` and `bun run check:llms` before sending a change, and follow the conventions in [Writing docs](#writing-docs).
+This project does not accept external contributions at this time. Bug reports
+with a clear reproduction are welcome as issues; security reports should go
+through [SECURITY.md](SECURITY.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 

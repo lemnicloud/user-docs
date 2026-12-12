@@ -36,13 +36,12 @@ Copy the password somewhere safe before you continue. You'll type it again when 
 4. On **Resources**, under **Private network**, choose the same network MariaDB is on. Keep the persistent storage volume, mounted at `/srv/wp-content`, so your themes, plugins, and uploads stay put when the service is replaced. Add `WORDPRESS_TABLE_PREFIX` or another [advanced setting](#advanced-settings) here if you need one.
 5. On **Compute**, choose a model and tier if you want, then choose **Create & deploy**.
 
-![Create form with a volume, network docs-net, tier xp2, and Create & deploy](/img/applications/wordpress-create-form.png)
+![Create form with a volume, network odoo, tier x1, and Create & deploy](/img/applications/wordpress-create-form.png)
 
 ## Finish setup
 
 The console opens **Configuring application** and walks you through a few steps. The first is **Deploy**, while the service starts. If this screen doesn't move on, choose **Check again**.
 
-![Configuring application on the Deploy step, with Check again](/img/applications/wordpress-configuring.png)
 
 Your site isn't available to visitors until these steps are finished. You can choose **Skip for now** and come back later from the service's **Actions** tab.
 

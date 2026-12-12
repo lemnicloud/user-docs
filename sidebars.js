@@ -31,6 +31,7 @@ module.exports = {
         'runtimes/bun',
         'runtimes/go',
         'runtimes/node-24',
+        'runtimes/odoo-20',
         'runtimes/php-8',
         'runtimes/php-8-apache',
         'runtimes/python-3',
@@ -54,7 +55,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Data and connectivity',
-      items: ['storage', 'pages', 'backups', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
+      items: ['pages', 'storage', 'backups', 'scheduled-jobs', 'domains-and-networks', 'secrets'],
     },
     {
       type: 'category',

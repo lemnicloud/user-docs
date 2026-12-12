@@ -1,17 +1,25 @@
 ---
 title: Persistent storage and S3
-description: "Create, attach, resize, and delete angelbase volumes for data that survives deploys, browse files in the console, and reach volumes as S3 buckets with the AWS CLI or any SigV4 client."
+description: "Manage angelbase repositories, build caches, and volumes: create, attach, resize, and delete volumes, browse files, serve pages from a volume, and reach volumes as S3 buckets with the AWS CLI or any SigV4 client."
 ---
 
-**Storage** at `/app/ns/<namespace>/storage` lists repository copies, build caches, and volumes in the namespace, with usage toward the namespace's storage limits.
+**Storage** at `/app/ns/<namespace>/storage` has two usage cards at the top: **Repository & build cache storage** and **Volume storage**. Below them are three lists: **Repositories**, **Build caches**, and **Volumes**.
 
-![Storage page with several volumes and no build caches yet](/img/storage/list.png)
+![Storage page with repository, build cache, and volume lists](/img/storage/list.png)
+
+## Repositories and build caches
+
+**Repositories** lists one row for each service that builds from Git or the code editor. It shows the source, the deployed branch or editor file, the last deployment, and the disk used by angelbase's copy of the source. Open a row to open its service.
+
+**Build caches** lists the cache each service keeps between builds. The **Used by** column says whether a branch family shares the cache. **Clear** empties it after a confirmation; the next build downloads and compiles everything again. See [Build cache](services/build-and-run.md#build-cache).
+
+Repository and build-cache usage counts toward the namespace's **Repository storage** limit, not the volume limit.
 
 ## Create and attach a volume
 
 A volume keeps data across deployments and restarts. Create one from **Storage**, or add one while [creating a service](services/create-service.md#step-4-resources).
 
-![Create a volume dialog with the name data and size 1 GB](/img/storage/create-volume.png)
+![Create a volume dialog with the name uploads and size 1 GiB](/img/storage/create-volume.png)
 
 1. Choose a name, a region, capacity, and available storage model. When the volume is created along with a service, it's in the service's region.
 2. Wait for the volume to become ready.
@@ -20,7 +28,11 @@ A volume keeps data across deployments and restarts. Create one from **Storage**
 
 Mount paths are relative to `/srv`, even when your application's working directory is deeper in the repository. A mount hides any repository files at the same path; it does not copy them into the volume.
 
-A volume attaches to one service, and an attached volume limits that service to one cell. Attaching or detaching restarts the service. Detaching preserves the volume's files. A volume lives in one region and on one storage model, so it can only be attached to services in that region, and the service can only use tiers on that model. A volume can't move to another region.
+A volume attaches to at most one service, and an attached volume limits that service to one cell. Attaching or detaching restarts the service. Detaching preserves the volume's files. A volume lives in one region and on one storage model, so it can only be attached to services in that region, and the service can only use tiers on that model. A volume can't move to another region.
+
+A standalone volume can also be served by one or more [Pages](pages.md). A page serves the volume's files as a website; several pages can share a volume, each serving a different **Root folder**. A volume that a page serves can't be attached to a service until the page disconnects it.
+
+The **Volumes** list shows each volume's usage, what it is attached to, and its **S3 access** (Off, Private, or Public). **Manage credentials** opens the namespace's S3 keys on [Secrets](secrets.md#s3).
 
 ## Browse and edit files
 
@@ -30,7 +42,7 @@ The **Files** tab is `/app/ns/<namespace>/storage/<volume>/files`.
 2. Open **Files** to browse, upload, download, create folders, rename, copy, move, or delete entries.
 3. Select a small text file to edit it. Binary files and text files over 2 MiB are download-only.
 
-![Files tab of angelweb-data, with two folders and the upload controls](/img/storage/volume-files.png)
+![Files tab of docs-site-data, with two folders and the upload controls](/img/storage/volume-files.png)
 
 The file browser requires namespace write access. Viewers cannot inspect file contents. Enabling S3 can change the volume's storage rate; the console shows the current prices.
 
@@ -46,7 +58,7 @@ Each S3-enabled volume is a bucket named after the volume. Its endpoint belongs 
 2. Create an **S3** credential on the namespace's [Secrets](secrets.md) page. Save the secret access key immediately; it is shown only once.
 3. Configure an S3 client with that access key ID, secret access key, and the endpoint of the volume's region. Use AWS Signature Version 4 and region `auto`, which the console shows as **S3 region**. This is a setting for the S3 client, not the volume's region. Clients that require a conventional region can use `us-east-1` instead.
 
-![S3 tab of angelweb-data set to Private, with the namespace endpoint](/img/storage/volume-s3.png)
+![S3 tab of docs-site-data set to Public, with the namespace endpoint and public link format](/img/storage/volume-s3.png)
 
 For the AWS CLI, create a profile with `aws configure --profile angelbase`, entering the key ID, the secret, and region `auto`. Then upload a file:
 
@@ -71,6 +83,6 @@ Public access is object delivery, not static website hosting. There is no automa
 
 Use the volume's **Settings** tab at `/app/ns/<namespace>/storage/<volume>/settings` to resize it within your namespace's allowance. Retained [snapshots](backups.md#snapshots) consume space alongside live files, so deleting a live file may not immediately free the expected capacity.
 
-![Settings tab of angelweb-data, showing used capacity, the attachment, and resize](/img/storage/volume-settings.png)
+![Settings tab of docs-site-data, showing used capacity, the page that serves it, and resize](/img/storage/volume-settings.png)
 
 Before deleting a volume, detach it, pause or delete its enabled [recovery schedules](scheduled-jobs.md), and delete its snapshots. Deletion permanently removes its files. A volume pending deletion may continue to count against the namespace allocation until its data has been removed.

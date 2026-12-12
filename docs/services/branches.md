@@ -19,7 +19,7 @@ Only services built from a Git repository can have branches, and a branch can't 
 8. If the parent is in a private network, decide whether to **Join** it. This is off by default.
 9. Choose **Create and deploy**.
 
-![The New branch dialog with a name, Git branch, and Compute filled in](/img/services/branch-dialog.png)
+![The New branch dialog with the name my-app-docs, the branch docs, and Compute filled in](/img/services/branch-dialog.png)
 
 ## Volumes
 
@@ -52,4 +52,4 @@ If the Git branch is deleted from the repository, the service shows "Git branch 
 
 Delete a branch from its own **Settings** tab. A parent can only be deleted once all its branches are gone.
 
-![Branches card on the Overview tab, listing the my-app-dev branch](/img/services/branches-card.png)
+![Branches card on the Overview tab, listing the my-app-staging branch](/img/services/branches-card.png)

@@ -23,7 +23,7 @@ A web service needs a port. angelbase sets environment variable `PORT` to it, an
 
 Turn off **Public HTTP** in the creation form's **Traffic** step to create a worker, which has no public address and receives no inbound traffic. Use it for queue consumers, bots, and other background jobs.
 
-When you create a public web service, the form starts with the default port: `3000` for your own code, or the application's own port. You can change it during creation or later under **Traffic > Ports**. Save changes, then deploy to apply them. Existing cells keep their deployed ports until they are replaced.
+When you create a public web service, the form fills in a port: usually `3000` for your own code, a random free port for namespace admins, or the application's own port. You can change it during creation or later under **Traffic > Ports**. Save changes, then deploy to apply them. Existing cells keep their deployed ports until they are replaced.
 
 Expand **Additional ports** to define up to nine more HTTP listeners. Each has a stable slot, a port number, and an optional label. The app receives `ADDITIONAL_PORT_1` through `ADDITIONAL_PORT_9` for configured slots only, and deleting a port never renumbers the remaining slots. Port numbers must be unique within the service and between 1 and 65535. Listen on all interfaces for these ports too.
 

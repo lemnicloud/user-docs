@@ -5,7 +5,7 @@ description: "Edit a single-file angelbase service in the console: Save versus S
 
 Services created from the code editor keep their code in a single file that you edit in the console. The **Source editor** is on the service's **Overview** tab.
 
-![Source editor on docs-hello, with the Bun starter file index.ts loaded](/img/services/source-editor.png)
+![Source editor on docs-hello, with the Go starter file main.go loaded](/img/services/source-editor.png)
 
 ## Save vs. Save & deploy
 

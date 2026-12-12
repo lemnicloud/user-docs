@@ -26,6 +26,8 @@ The **New service** form has five steps for public services: Service, Source, Tr
 
 ![The Source step with the Code editor tab and the Go starter file](/img/get-started/new-service-editor.png)
 
+![The lower part of the Source step with the build script, compiled binary, and start command](/img/get-started/new-service-editor-build.png)
+
 ## 3. Set up traffic
 
 Leave **Public HTTP** on so the service gets a public HTTPS address. Turning it off would create a background worker with no inbound traffic.
@@ -53,7 +55,7 @@ The console opens the service page. Under **Latest activity** you can follow the
 
 Once the status next to the name says Ready and the **Cells** table shows a running cell, choose **Visit**. The starter answers with a greeting such as `Hello from angelbase!`. The exact text depends on the runtime's starter file.
 
-![Overview of docs-hello, with status Ready, release v2, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
+![Overview of docs-hello, with status Ready, release v1, Editor source, and the Source editor](/img/get-started/first-deploy-overview.png)
 
 If the deployment fails, open its **Build log** first. [Build and run](../services/build-and-run.md) explains what happens during a deploy, and [Troubleshooting](../troubleshooting.md) covers common errors.
 

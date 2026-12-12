@@ -9,7 +9,7 @@ There are two ways to protect a volume: **snapshots**, which stay with the volum
 
 A snapshot is a recovery point for a volume. Create and manage snapshots from the volume's **Snapshots** tab at `/app/ns/<namespace>/storage/<volume>/snapshots`. You need namespace write access; S3 does not need to be enabled.
 
-![Snapshots tab of angelweb-data, with ready scheduled snapshots and a daily schedule](/img/snapshots/list.png)
+![Snapshots tab of docs-site-data, with a ready scheduled snapshot and a daily schedule](/img/snapshots/list.png)
 
 ### Take a snapshot
 
@@ -17,7 +17,7 @@ A snapshot is a recovery point for a volume. Create and manage snapshots from th
 2. Wait for it to become ready. A queued request is not yet a completed recovery point.
 3. Check its timestamp and status before relying on it for recovery.
 
-![Create snapshot dialog for angelweb-data, with the optional name left blank](/img/snapshots/create.png)
+![Create snapshot dialog for docs-site-data, with the optional name filled in](/img/snapshots/create.png)
 
 A snapshot captures the stored files. For a database, use the application's backup or quiescing procedure, or stop writes first, when you need an application-consistent recovery point.
 
@@ -33,7 +33,7 @@ Restoring creates a **new volume**; it does not overwrite the current one.
 4. To switch an application to it, stop the service's cells, detach the old volume, and attach the restored volume at the application's expected path. Start the service again and verify its data.
 5. Keep the original volume until you have confirmed the recovery succeeded.
 
-![Restore into a new volume dialog, with the name restored-data and capacity 2048 MB](/img/snapshots/restore.png)
+![Restore into a new volume dialog, with the name restored-data and capacity 1024 MiB](/img/snapshots/restore.png)
 
 The restored volume is independent. A snapshot needed by an unfinished restore cannot be deleted yet. Source volume deletion also requires its snapshots to be removed.
 
@@ -63,7 +63,7 @@ Owners, admins, and developers can connect an account. Viewers can see connected
 
 If **Connect Google Drive** isn't available, ask your administrator to turn on Google Drive connections.
 
-![Integrations settings for the shared namespace angel, with a connected Google Drive account named My Google Drive](/img/backups/integrations-connected.png)
+![Integrations settings for the shared namespace angel, with a connected Google Drive account named angel](/img/backups/integrations-connected.png)
 
 A new connection creates a folder in your Drive named `angelbase exports`. Each connection gets its own folder. **Open folder** opens that folder in Drive.
 
@@ -76,7 +76,7 @@ A new connection creates a folder in your Drive named `angelbase exports`. Each 
 3. Select the source volume and a **Google Drive account**. **Manage integrations** opens Integrations in a new tab, so your unsaved schedule stays available.
 4. Choose the schedule and how many exports to keep, then review and save.
 
-![Create a schedule Task step, with Volume export selected for docs-mariadb-data and the My Google Drive account](/img/backups/schedule-export-task.png)
+![Create a schedule Task step, with Volume export selected for angelweb-data and the angel account](/img/backups/schedule-export-task.png)
 
 Export schedules appear on **Scheduled jobs**. The **Automatic snapshots** list on a volume's **Snapshots** tab shows snapshot schedules only.
 
@@ -88,7 +88,7 @@ Files are named with the volume name, a UTC timestamp, and a unique suffix, and 
 
 Successful runs in the schedule's history link to the file in Drive as **Open export**, followed by the filename. History keeps the latest 50 runs for 30 days.
 
-![Schedule page for docs-mariadb drive export, with a succeeded run and an Open export link](/img/backups/export-run-history.png)
+![Schedule page for angelweb-data exports, with a succeeded run and an Open export link](/img/backups/export-run-history.png)
 
 Storage uses your Drive quota. While an export is running, the temporary snapshot also counts toward namespace storage.
 
@@ -106,6 +106,6 @@ Deleting the schedule or disconnecting Drive keeps existing exports. Work alread
 
 Download the archive from Drive and extract it with a Zstandard-capable tar tool.
 
-![Google Drive folder containing the docs-mariadb-data export archive](/img/backups/drive-folder.png)
+![Google Drive folder containing the angelweb-data export archive](/img/backups/drive-folder.png)
 
 Putting the files back is up to you. For example, extract the archive and upload its contents to a volume with an [S3 client](storage.md#use-an-s3-client).
