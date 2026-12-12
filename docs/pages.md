@@ -16,7 +16,7 @@ A page without a volume still owns its address and answers **503** until a volum
 
 ## Upload a build
 
-The page's **Upload files** card shows the volume's S3 endpoint and the command:
+The page's **Publish an update** card shows the volume's S3 endpoint and the command:
 
 ```sh
 aws s3 sync ./dist s3://<volume> \
@@ -26,6 +26,12 @@ aws s3 sync ./dist s3://<volume> \
 You need an S3 key with write access to the namespace, from **Secrets**. Files are visible as soon as the upload finishes. Re-running the sync replaces changed files; `--delete` removes files that are no longer in the build directory.
 
 The command syncs whatever directory you give it, so be careful with files such as `.env` or `.git/`. Everything in the volume is readable by anyone who knows the address, including after the page is deleted.
+
+## Serve a folder
+
+A page serves the whole volume by default. To serve one folder of it instead, such as `/static`, set **Root folder** on the page's **Settings** tab. Every path then resolves inside that folder: `/` serves `static/index.html`, and a missing path serves `static/404.html`. Files outside the folder aren't served by the page, though they stay readable over the volume's S3 address.
+
+With a root folder set, the upload command syncs into it, for example `s3://<volume>/static`.
 
 ## How requests are served
 
