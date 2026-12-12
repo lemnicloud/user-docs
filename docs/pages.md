@@ -37,6 +37,20 @@ The command syncs whatever directory you give it, so be careful with files such 
 
 Files get their content type from their extension: HTML, CSS, JavaScript, JSON, images, fonts, and the usual media types. Unknown extensions download as `application/octet-stream`. HTML is never cached (`no-cache`), so a new deploy shows up right away; other files are cached for 60 seconds.
 
+## Custom domains
+
+A page can serve on your own hostname, exactly like a service's [custom domain](domains-and-networks.md#add-a-custom-domain). Open the page's **Domains** tab and add a domain such as `docs.example.com` or `example.com`.
+
+1. Point its CNAME at the page address shown in the console, for example `blog.acme.pages.example`. Keep the record DNS-only unless you verify with TXT.
+2. Check DNS. Once verified, the domain is served over HTTPS with the same files as the page address.
+3. To send the page address to the custom domain, choose it under **Default address**. Only one domain per page can be the redirect target, and it must be verified first. Your other domains keep serving the page.
+
+A root domain (`example.com`) uses the same CNAME flattening or ALIAS record and the `_angelbase` TXT record as a service. Verification and HTTPS work even if the page has no volume or is turned off; the domain then serves the page's unavailable notice.
+
+If you rename the page's namespace or the operator changes the region's pages domain, the page address changes. A CNAME-verified domain goes back to waiting; point it at the new address and check DNS again. A TXT-verified domain stays verified but still needs its CNAME updated.
+
+Deleting a page removes its domains. If you create a page with the same name again, it can't inherit a deleted page's DNS records; use a different name, or verify with TXT.
+
 ## Connect, disconnect, and delete
 
 A page serves one public, standalone volume in its own region. A volume attached to a service can't be served by a page, and a volume a page serves can't be attached to a service or deleted until the page disconnects it.
