@@ -16,11 +16,14 @@ function sortItems(a, b) {
 function readEntry(dir) {
   const file = path.join(dir, 'runtime.json');
   if (!fs.existsSync(file)) return null;
+  if (!fs.lstatSync(file).isFile()) throw new Error('Expected a regular runtime manifest');
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
   const r = raw.runtime;
   if (!r || r.base || r.enabled === false) return null;
 
+  if (r.name !== path.basename(dir)) throw new Error('Runtime name must match its directory');
   let iconFile = raw.icon || null;
+  if (iconFile && path.basename(iconFile) !== iconFile) throw new Error('Expected a local icon filename');
   if (iconFile && !fs.existsSync(path.join(dir, iconFile))) iconFile = null;
   if (!iconFile) {
     const found = fs.readdirSync(dir).find((name) => /^icon\./i.test(name));
@@ -31,6 +34,9 @@ function readEntry(dir) {
   let icon_source = null;
   if (iconFile) {
     icon_source = path.join(dir, iconFile);
+    if (!/\.(png|webp|svg|jpe?g|gif|avif)$/i.test(iconFile) || !fs.lstatSync(icon_source).isFile()) {
+      throw new Error('Expected a regular runtime image');
+    }
     icon = `/img/catalog/${r.name}${path.extname(iconFile).toLowerCase()}`;
   }
 
@@ -62,9 +68,9 @@ function readEntry(dir) {
 
 function buildCatalog(catalogDir = CATALOG_DIR) {
   const entries = [];
-  for (const name of fs.readdirSync(catalogDir).sort()) {
-    const dir = path.join(catalogDir, name);
-    if (!fs.statSync(dir).isDirectory()) continue;
+  for (const entryDir of fs.readdirSync(catalogDir, { withFileTypes: true })) {
+    if (!entryDir.isDirectory()) continue;
+    const dir = path.join(catalogDir, entryDir.name);
     const entry = readEntry(dir);
     if (entry) entries.push(entry);
   }
